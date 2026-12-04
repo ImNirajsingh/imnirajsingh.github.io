@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A clustering notebook that uses a controlled dataset to connect feature scaling, inertia, and the choice of k.">
+<title>Finding groups with K-means | Niraj Singh</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav"><a class="brand" href="index.html"><b>NS</b> Niraj Singh</a><nav aria-label="Primary"><a href="projects.html" aria-current="page">Projects</a><a href="about.html">About</a><a href="education.html">Education</a><a href="skills.html">Skills &amp; tools</a><a href="contact.html">Contact</a></nav><a class="resume" href="Niraj-Singh-Resume.pdf" download>Download CV</a></div></header>
+<main id="main"><div class="casehead wrap"><a class="crumb" href="projects.html">Projects</a> / <a class="crumb" href="projects.html#machine-learning">Machine learning</a><h1>Finding groups with K-means<span>.</span></h1><p class="deck">A clustering notebook that uses a controlled dataset to connect feature scaling, inertia, and the choice of k.</p></div><div class="wrap reader doc-reader"><aside class="rail docrail"><div class="article-index"><b>Contents</b><nav aria-label="Article contents"><a href="#k-means-clustering">K-Means Clustering</a><a href="#whats-in-this-repo">What's in this Repo?</a><a href="#workflow--methodology">Workflow &amp; Methodology</a><a href="#getting-started">Getting Started</a></nav></div><a class="read-source" href="markdown/kmeans-clustering-python.md" download>Download Markdown</a><a class="read-source" href="https://github.com/ImNirajsingh/kmeans-clustering-python/blob/main/Readme.md">Original on GitHub</a></aside><div class="reading-column"><article class="markdown-body" id="documentation"><h2 id="k-means-clustering">K-Means Clustering</h2>
+<p>A simple, end-to-end machine learning workflow demonstrating unsupervised clustering using <strong>K-Means</strong> in Python.</p>
+<p>This project walks through generating synthetic data, applying feature scaling, using the <strong>Elbow Method</strong> to find the optimal number of clusters (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>), and visualizing the final customer/data segments using <code>seaborn</code> and <code>matplotlib</code>.</p>
+<hr>
+<h3 id="whats-in-this-repo">What's in this Repo?</h3>
+<ul>
+<li><strong><code>k-mean_clustering.ipynb</code></strong>: The main Jupyter Notebook containing step-by-step code, model evaluation, and visualizations.</li>
+</ul>
+<hr>
+<h3 id="workflow--methodology">Workflow &amp; Methodology</h3>
+<h4 id="1-data-generation--preprocessing">1. Data Generation &amp; Preprocessing</h4>
+<p>Instead of relying on an external CSV, we generate a controlled dataset using <code>scikit-learn</code>'s <code>make_blobs</code>. This creates <strong>500 samples</strong> distributed across <strong>3 underlying centers</strong> with a standard deviation of <code>0.60</code>.</p>
+<ul>
+<li><strong>Why scale?</strong> Distance-based algorithms like K-Means are sensitive to the scale of input features. Before clustering, the dataset is normalized using <code>StandardScaler</code> so each feature contributes equally to the distance metrics.</li>
+</ul>
+<h4 id="2-finding-the-optimal-k-the-elbow-method">2. Finding the Optimal <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> (The Elbow Method)</h4>
+<p>To avoid guessing the number of clusters, we iterate over <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>1</mn><mo>,</mo><mn>10</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">k \in [1, 10]</annotation></semantics></math> and calculate the <strong>inertia</strong> (Sum of Squared Errors within clusters).</p>
+<p>Plotting inertia against <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> reveals a distinct drop that levels off—forming an "elbow"—at <strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k = 3</annotation></semantics></math></strong>.</p>
+<!-- Tip: Save your elbow plot from Out[9] as images/elbow_plot.png and link it here -->
+
+<p><em>Elbow Method Plot (image unavailable in repository)</em> <em>Notice how the inertia drops significantly up to k=3, after which adding more clusters yields minimal returns.</em></p>
+<h4 id="3-training--visualization">3. Training &amp; Visualization</h4>
+<p>Using our optimal <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k=3</annotation></semantics></math>, we fit the final <code>KMeans</code> model, assign cluster labels back to the original dataframe, and map the results.</p>
+<p>Using the <code>viridis</code> color palette, the scatter plot clearly separates our 500 data points into three distinct, non-overlapping groupings:</p>
+<!-- Tip: Save your scatter plot from Out[13] as images/cluster_results.png and link it here -->
+
+<p><em>K-Means Clustering Results (image unavailable in repository)</em></p>
+<hr>
+<h3 id="getting-started">Getting Started</h3>
+<h4 id="prerequisites">Prerequisites</h4>
+<p>Make sure you have Python installed along with the essential data science libraries:</p>
+<pre class="bash"><code>pip install pandas matplotlib seaborn scikit-learn jupyter
+</code></pre>
+</article><details class="project-note"><summary>Portfolio notes</summary><section class="entry" id="s0"><h2>Setting up the data</h2><p>The exercise generates 500 observations around three known centers. A standardized feature space puts each coordinate on a comparable scale before the distance-based model is fit.</p></section><section class="entry" id="s1"><h2>Choosing the cluster count</h2><p>The notebook fits models for k from one through ten and plots inertia. The curve bends near three clusters, matching the data generator and illustrating how to read an elbow plot.</p></section><section class="entry" id="s2"><h2>Inspecting the result</h2><p>A scatterplot maps cluster assignments back to the samples. The known centers make this a useful controlled experiment. Real segmentation problems need additional evidence that a grouping is meaningful.</p></section></details><div class="article-end"><a href="#main">Back to top</a><a href="projects.html">All projects</a></div></div></div></main>
+<footer class="wrap"><span>© 2026 Niraj Singh</span><div><a href="contact.html">Contact</a> · <a href="https://github.com/ImNirajsingh">GitHub</a> · <a href="https://www.linkedin.com/in/infoniraj/">LinkedIn</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,1595 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A regression study estimating a continuous insurance charge from historical demographic and lifestyle attributes.">
+<title>Insurance charge prediction | Niraj Singh</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav"><a class="brand" href="index.html"><b>NS</b> Niraj Singh</a><nav aria-label="Primary"><a href="projects.html" aria-current="page">Projects</a><a href="about.html">About</a><a href="education.html">Education</a><a href="skills.html">Skills &amp; tools</a><a href="contact.html">Contact</a></nav><a class="resume" href="Niraj-Singh-Resume.pdf" download>Download CV</a></div></header>
+<main id="main"><div class="casehead wrap"><a class="crumb" href="projects.html">Projects</a> / <a class="crumb" href="projects.html#machine-learning">Machine learning</a><h1>Insurance charge prediction<span>.</span></h1><p class="deck">A regression study estimating a continuous insurance charge from historical demographic and lifestyle attributes.</p></div><div class="wrap reader doc-reader"><aside class="rail docrail"><div class="article-index"><b>Contents</b><nav aria-label="Article contents"><a href="#hospital-medical-insurance-cost-prediction-using-machine-learning">🏥 Medical Insurance Cost Prediction Using Machine Learning</a><a href="#pushpin-project-overview">📌 Project Overview</a><a href="#dart-problem-statement">🎯 Problem Statement</a><a href="#bar_chart-dataset">📊 Dataset</a><a href="#dataset-features">Dataset Features</a><a href="#hammer_and_wrench-technologies-used">🛠️ Technologies Used</a><a href="#programming-language">Programming Language</a><a href="#libraries">Libraries</a><a href="#package-installation">📦 Installation</a><a href="#inbox_tray-importing-libraries">📥 Importing Libraries</a><a href="#numpy">NumPy</a><a href="#pandas">Pandas</a><a href="#matplotlib">Matplotlib</a><a href="#seaborn">Seaborn</a><a href="#warnings">Warnings</a><a href="#open_file_folder-loading-the-dataset">📂 Loading the Dataset</a><a href="#mag_right-exploratory-data-analysis">🔎 Exploratory Data Analysis</a><a href="#triangular_ruler-dataset-shape">📐 Dataset Shape</a><a href="#eyes-viewing-the-dataset">👀 Viewing the Dataset</a><a href="#mag-data-type-analysis">🔍 Data Type Analysis</a><a href="#bar_chart-statistical-summary">📊 Statistical Summary</a><a href="#x-missing-value-analysis">❌ Missing Value Analysis</a><a href="#chart_with_upwards_trend-data-visualization">📈 Data Visualization</a><a href="#1-histograms">1. Histograms</a><a href="#busts_in_silhouette-categorical-feature-analysis">👥 Categorical Feature Analysis</a><a href="#package-outlier-analysis">📦 Outlier Analysis</a><a href="#fire-correlation-analysis">🔥 Correlation Analysis</a><a href="#broom-data-cleaning">🧹 Data Cleaning</a><a href="#repeat-removing-duplicate-records">🔁 Removing Duplicate Records</a><a href="#mag-missing-values-after-cleaning">🔍 Missing Values After Cleaning</a><a href="#abc-encoding-categorical-features">🔤 Encoding Categorical Features</a><a href="#woman-encoding-gender">👩 Encoding Gender</a><a href="#smoking-encoding-smoking-status">🚬 Encoding Smoking Status</a><a href="#earth_americas-encoding-region">🌎 Encoding Region</a><a href="#brain-why-one-hot-encoding">🧠 Why One-Hot Encoding?</a><a href="#dna-feature-engineering">🧬 Feature Engineering</a><a href="#1234-one-hot-encoding-bmi-category">🔢 One-Hot Encoding BMI Category</a><a href="#straight_ruler-feature-scaling">📏 Feature Scaling</a><a href="#abacus-what-is-standardscaler">🧮 What Is StandardScaler?</a><a href="#bar_chart-pearson-correlation-analysis">📊 Pearson Correlation Analysis</a><a href="#chart_with_upwards_trend-pearson-correlation-results">📈 Pearson Correlation Results</a><a href="#test_tube-chi-square-feature-selection">🧪 Chi-Square Feature Selection</a><a href="#test_tube-chi-square-hypothesis-testing">🧪 Chi-Square Hypothesis Testing</a><a href="#bar_chart-chi-square-results">📊 Chi-Square Results</a><a href="#warning-statistical-terminology">⚠️ Statistical Terminology</a><a href="#dart-final-feature-selection">🎯 Final Feature Selection</a><a href="#dart-feature-and-target-separation">🎯 Feature and Target Separation</a><a href="#scissors-train-test-split">✂️ Train-Test Split</a><a href="#robot-machine-learning-model">🤖 Machine Learning Model</a><a href="#triangular_ruler-what-is-linear-regression">📐 What Is Linear Regression?</a><a href="#dart-model-prediction">🎯 Model Prediction</a><a href="#bar_chart-model-evaluation">📊 Model Evaluation</a><a href="#brain-what-does-r%C2%B2-mean">🧠 What Does R² Mean?</a><a href="#warning-r%C2%B2-is-not-accuracy">⚠️ R² Is NOT Accuracy</a><a href="#triangular_ruler-adjusted-r%C2%B2">📐 Adjusted R²</a><a href="#abacus-why-use-adjusted-r%C2%B2">🧮 Why Use Adjusted R²?</a><a href="#trophy-final-model-performance">🏆 Final Model Performance</a><a href="#microscope-important-model-finding">🔬 Important Model Finding</a><a href="#brain-complete-machine-learning-pipeline">🧠 Complete Machine Learning Pipeline</a><a href="#warning-data-science-considerations">⚠️ Data Science Considerations</a><a href="#1-data-leakage-during-scaling">1. Data Leakage During Scaling</a><a href="#2-avoid-converting-the-entire-dataframe-to-integer">2. Avoid Converting the Entire DataFrame to Integer</a><a href="#3-bmi-is-represented-twice">3. BMI Is Represented Twice</a><a href="#4-chi-square-with-a-continuous-target">4. Chi-Square With a Continuous Target</a><a href="#5-additional-regression-metrics">5. Additional Regression Metrics</a><a href="#mae">MAE</a><a href="#mse">MSE</a><a href="#rmse">RMSE</a><a href="#6-cross-validation">6. Cross-Validation</a><a href="#7-residual-analysis">7. Residual Analysis</a><a href="#rocket-future-improvements">🚀 Future Improvements</a><a href="#test_tube-recommended-model-comparison">🧪 Recommended Model Comparison</a><a href="#file_folder-recommended-project-structure">📁 Recommended Project Structure</a><a href="#arrow_forward-how-to-run-the-project">▶️ How to Run the Project</a><a href="#step-1--clone-the-repository">Step 1 — Clone the Repository</a><a href="#step-2--navigate-to-the-project">Step 2 — Navigate to the Project</a><a href="#step-3--install-dependencies">Step 3 — Install Dependencies</a><a href="#step-4--make-sure-the-dataset-exists">Step 4 — Make Sure the Dataset Exists</a><a href="#step-5--run-the-notebook">Step 5 — Run the Notebook</a><a href="#bar_chart-final-results">📊 Final Results</a><a href="#trophy-project-highlights">🏆 Project Highlights</a><a href="#dataset">Dataset</a><a href="#data-cleaning">Data Cleaning</a><a href="#feature-engineering">Feature Engineering</a><a href="#statistical-analysis">Statistical Analysis</a><a href="#machine-learning">Machine Learning</a><a href="#evaluation">Evaluation</a><a href="#brain-machine-learning-concepts-demonstrated">🧠 Machine Learning Concepts Demonstrated</a><a href="#mortar_board-key-learnings">🎓 Key Learnings</a><a href="#warning-disclaimer">⚠️ Disclaimer</a><a href="#pushpin-conclusion">📌 Conclusion</a><a href="#trophy-r%C2%B2--08041">🏆 R² = 0.8041</a><a href="#chart_with_upwards_trend-adjusted-r%C2%B2--07988">📈 Adjusted R² = 0.7988</a><a href="#man_technologist-project-information">👨‍💻 Project Information</a><a href="#star-if-you-found-this-project-useful">⭐ If you found this project useful</a></nav></div><a class="read-source" href="markdown/insurance-premium-predictor.md" download>Download Markdown</a><a class="read-source" href="https://github.com/ImNirajsingh/Insurance_Premium_Predictor/blob/main/Readme.md">Original on GitHub</a></aside><div class="reading-column"><article class="markdown-body" id="documentation"><h2 id="hospital-medical-insurance-cost-prediction-using-machine-learning">🏥 Medical Insurance Cost Prediction Using Machine Learning</h2>
+<p>A complete <strong>Machine Learning Regression project</strong> that analyzes medical insurance data and predicts an individual's <strong>medical insurance charges</strong> based on demographic, lifestyle, and health-related features.</p>
+<p>This project demonstrates the complete machine learning workflow, starting from raw data analysis and preprocessing to feature engineering, statistical feature selection, model training, prediction, and evaluation.</p>
+<hr>
+<h3 id="pushpin-project-overview">📌 Project Overview</h3>
+<p>The objective of this project is to build a Machine Learning model that can predict medical insurance charges using information such as:</p>
+<ul>
+<li>Age</li>
+<li>Sex</li>
+<li>BMI</li>
+<li>Number of children</li>
+<li>Smoking status</li>
+<li>Region</li>
+</ul>
+<p>The target variable is:</p>
+<pre class="text"><code>charges</code></pre>
+<p>Since <code>charges</code> is a continuous numerical value, this project is a:</p>
+<blockquote>
+<p><strong>Supervised Machine Learning Regression Problem</strong></p>
+</blockquote>
+<p>The final model used in this project is:</p>
+<blockquote>
+<p><strong>Linear Regression</strong></p>
+</blockquote>
+<hr>
+<h2 id="dart-problem-statement">🎯 Problem Statement</h2>
+<p>Medical insurance costs can vary significantly between individuals.</p>
+<p>The goal of this project is to answer the following question:</p>
+<blockquote>
+<p><strong>Can we predict an individual's medical insurance charges based on their demographic and lifestyle information?</strong></p>
+</blockquote>
+<p>For example:</p>
+<pre class="text"><code>Age          → 30
+Sex          → Female
+BMI          → 25.5
+Children     → 1
+Smoker       → No
+Region       → Southeast
+
+                ↓
+
+        Machine Learning Model
+
+                ↓
+
+    Predicted Insurance Charges</code></pre>
+<p>The model learns relationships between historical insurance data and the corresponding medical charges.</p>
+<hr>
+<h2 id="bar_chart-dataset">📊 Dataset</h2>
+<p>The dataset used in this project is:</p>
+<pre class="text"><code>insurance.csv</code></pre>
+<p>The original dataset contains:</p>
+<pre class="text"><code>1,338 rows
+7 columns</code></pre>
+<h3 id="dataset-features">Dataset Features</h3>
+<div class="wide-table" tabindex="0" role="region" aria-label="Scrollable data table"><table>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>Description</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>age</code></td>
+<td>Age of the individual</td>
+<td>Numerical</td>
+</tr>
+<tr class="even">
+<td><code>sex</code></td>
+<td>Gender of the individual</td>
+<td>Categorical</td>
+</tr>
+<tr class="odd">
+<td><code>bmi</code></td>
+<td>Body Mass Index</td>
+<td>Numerical</td>
+</tr>
+<tr class="even">
+<td><code>children</code></td>
+<td>Number of children/dependents</td>
+<td>Numerical</td>
+</tr>
+<tr class="odd">
+<td><code>smoker</code></td>
+<td>Smoking status</td>
+<td>Categorical</td>
+</tr>
+<tr class="even">
+<td><code>region</code></td>
+<td>Residential region</td>
+<td>Categorical</td>
+</tr>
+<tr class="odd">
+<td><code>charges</code></td>
+<td>Medical insurance cost</td>
+<td>Target</td>
+</tr>
+</tbody>
+</table>
+</div><hr>
+<h2 id="hammer_and_wrench-technologies-used">🛠️ Technologies Used</h2>
+<h3 id="programming-language">Programming Language</h3>
+<ul>
+<li>Python</li>
+</ul>
+<h3 id="libraries">Libraries</h3>
+<ul>
+<li>NumPy</li>
+<li>Pandas</li>
+<li>Matplotlib</li>
+<li>Seaborn</li>
+<li>SciPy</li>
+<li>Scikit-learn</li>
+</ul>
+<hr>
+<h2 id="package-installation">📦 Installation</h2>
+<p>Install the required libraries using:</p>
+<pre class="bash"><code>pip install numpy pandas matplotlib seaborn scipy scikit-learn</code></pre>
+<p>Or create a <code>requirements.txt</code> file:</p>
+<pre class="text"><code>numpy
+pandas
+matplotlib
+seaborn
+scipy
+scikit-learn</code></pre>
+<p>Then install:</p>
+<pre class="bash"><code>pip install -r requirements.txt</code></pre>
+<hr>
+<h2 id="inbox_tray-importing-libraries">📥 Importing Libraries</h2>
+<p>The project starts by importing the required Python libraries:</p>
+<pre class="python"><code>import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+import warnings
+
+warnings.filterwarnings("ignore")</code></pre>
+<h3 id="numpy">NumPy</h3>
+<pre class="python"><code>import numpy as np</code></pre>
+<p>NumPy is used for numerical operations and array-based computations.</p>
+<h3 id="pandas">Pandas</h3>
+<pre class="python"><code>import pandas as pd</code></pre>
+<p>Pandas is the primary library used for:</p>
+<ul>
+<li>Loading the dataset</li>
+<li>Data manipulation</li>
+<li>Data cleaning</li>
+<li>Data analysis</li>
+<li>Feature engineering</li>
+</ul>
+<h3 id="matplotlib">Matplotlib</h3>
+<pre class="python"><code>import matplotlib.pyplot as plt</code></pre>
+<p>Matplotlib is used to create visualizations.</p>
+<h3 id="seaborn">Seaborn</h3>
+<pre class="python"><code>import seaborn as sns</code></pre>
+<p>Seaborn is used for statistical visualizations such as:</p>
+<ul>
+<li>Histograms</li>
+<li>Boxplots</li>
+<li>Countplots</li>
+<li>Correlation heatmaps</li>
+</ul>
+<h3 id="warnings">Warnings</h3>
+<pre class="python"><code>warnings.filterwarnings("ignore")</code></pre>
+<p>This suppresses warning messages during notebook execution.</p>
+<hr>
+<h2 id="open_file_folder-loading-the-dataset">📂 Loading the Dataset</h2>
+<p>The dataset is loaded using:</p>
+<pre class="python"><code>df = pd.read_csv("insurance.csv")</code></pre>
+<p>The dataset contains:</p>
+<pre class="text"><code>1338 rows × 7 columns</code></pre>
+<hr>
+<h2 id="mag_right-exploratory-data-analysis">🔎 Exploratory Data Analysis</h2>
+<p>Exploratory Data Analysis (EDA) is performed before building the Machine Learning model.</p>
+<p>The purpose of EDA is to understand:</p>
+<ul>
+<li>Dataset structure</li>
+<li>Data types</li>
+<li>Missing values</li>
+<li>Numerical distributions</li>
+<li>Categorical distributions</li>
+<li>Outliers</li>
+<li>Relationships between features</li>
+<li>Relationships between features and the target</li>
+</ul>
+<hr>
+<h2 id="triangular_ruler-dataset-shape">📐 Dataset Shape</h2>
+<pre class="python"><code>df.shape</code></pre>
+<p>Output:</p>
+<pre class="text"><code>(1338, 7)</code></pre>
+<p>This means:</p>
+<pre class="text"><code>Rows    = 1338
+Columns = 7</code></pre>
+<hr>
+<h2 id="eyes-viewing-the-dataset">👀 Viewing the Dataset</h2>
+<p>The first few records can be viewed using:</p>
+<pre class="python"><code>df.head()</code></pre>
+<p>Example:</p>
+<div class="wide-table" tabindex="0" role="region" aria-label="Scrollable data table"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">age</th>
+<th>sex</th>
+<th style="text-align: right;">bmi</th>
+<th style="text-align: right;">children</th>
+<th>smoker</th>
+<th>region</th>
+<th style="text-align: right;">charges</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">19</td>
+<td>female</td>
+<td style="text-align: right;">27.900</td>
+<td style="text-align: right;">0</td>
+<td>yes</td>
+<td>southwest</td>
+<td style="text-align: right;">16884.924</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">18</td>
+<td>male</td>
+<td style="text-align: right;">33.770</td>
+<td style="text-align: right;">1</td>
+<td>no</td>
+<td>southeast</td>
+<td style="text-align: right;">1725.552</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">28</td>
+<td>male</td>
+<td style="text-align: right;">33.000</td>
+<td style="text-align: right;">3</td>
+<td>no</td>
+<td>southeast</td>
+<td style="text-align: right;">4449.462</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">33</td>
+<td>male</td>
+<td style="text-align: right;">22.705</td>
+<td style="text-align: right;">0</td>
+<td>no</td>
+<td>northwest</td>
+<td style="text-align: right;">21984.471</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">32</td>
+<td>male</td>
+<td style="text-align: right;">28.880</td>
+<td style="text-align: right;">0</td>
+<td>no</td>
+<td>northwest</td>
+<td style="text-align: right;">3866.856</td>
+</tr>
+</tbody>
+</table>
+</div><hr>
+<h2 id="mag-data-type-analysis">🔍 Data Type Analysis</h2>
+<p>The project uses:</p>
+<pre class="python"><code>df.info()</code></pre>
+<p>The dataset contains:</p>
+<h4 id="numerical-features">Numerical Features</h4>
+<pre class="text"><code>age
+bmi
+children
+charges</code></pre>
+<h4 id="categorical-features">Categorical Features</h4>
+<pre class="text"><code>sex
+smoker
+region</code></pre>
+<p>There are no missing values in the original dataset.</p>
+<hr>
+<h2 id="bar_chart-statistical-summary">📊 Statistical Summary</h2>
+<p>The project uses:</p>
+<pre class="python"><code>df.describe()</code></pre>
+<p>Important statistics include:</p>
+<div class="wide-table" tabindex="0" role="region" aria-label="Scrollable data table"><table>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th style="text-align: right;">Mean</th>
+<th style="text-align: right;">Standard Deviation</th>
+<th style="text-align: right;">Minimum</th>
+<th style="text-align: right;">Maximum</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Age</td>
+<td style="text-align: right;">39.21</td>
+<td style="text-align: right;">14.05</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">64</td>
+</tr>
+<tr class="even">
+<td>BMI</td>
+<td style="text-align: right;">30.66</td>
+<td style="text-align: right;">6.10</td>
+<td style="text-align: right;">15.96</td>
+<td style="text-align: right;">53.13</td>
+</tr>
+<tr class="odd">
+<td>Children</td>
+<td style="text-align: right;">1.09</td>
+<td style="text-align: right;">1.21</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="even">
+<td>Charges</td>
+<td style="text-align: right;">13270.42</td>
+<td style="text-align: right;">12110.01</td>
+<td style="text-align: right;">1121.87</td>
+<td style="text-align: right;">63770.43</td>
+</tr>
+</tbody>
+</table>
+</div><p>The <code>charges</code> variable has a large range, showing significant variation in medical insurance costs.</p>
+<hr>
+<h2 id="x-missing-value-analysis">❌ Missing Value Analysis</h2>
+<p>Missing values are checked using:</p>
+<pre class="python"><code>df.isnull().sum()</code></pre>
+<p>Result:</p>
+<pre class="text"><code>age         0
+sex         0
+bmi         0
+children    0
+smoker      0
+region      0
+charges     0</code></pre>
+<p>Therefore:</p>
+<pre class="text"><code>Missing Values = 0</code></pre>
+<p>No missing-value imputation was required.</p>
+<hr>
+<h2 id="chart_with_upwards_trend-data-visualization">📈 Data Visualization</h2>
+<p>The project uses multiple visualization techniques to understand the dataset.</p>
+<hr>
+<h3 id="1-histograms">1. Histograms</h3>
+<p>Histograms are created for numerical columns:</p>
+<pre class="python"><code>numeric_column = [
+    'age',
+    'bmi',
+    'children',
+    'charges'
+]</code></pre>
+<p>The visualization code:</p>
+<pre class="python"><code>for col in numeric_column:
+    plt.figure(figsize=(10, 5))
+    sns.histplot(df[col], kde=True)
+    plt.title(f'Distribution of {col}')
+    plt.xlabel(col)
+    plt.ylabel('Frequency')
+    plt.show()</code></pre>
+<p>Histograms help understand:</p>
+<ul>
+<li>Distribution</li>
+<li>Skewness</li>
+<li>Frequency</li>
+<li>Possible unusual observations</li>
+</ul>
+<hr>
+<h2 id="busts_in_silhouette-categorical-feature-analysis">👥 Categorical Feature Analysis</h2>
+<p>Countplots are used to analyze categorical variables.</p>
+<h4 id="children">Children</h4>
+<pre class="python"><code>sns.countplot(x=df['children'])</code></pre>
+<h4 id="sex">Sex</h4>
+<pre class="python"><code>sns.countplot(x=df['sex'])</code></pre>
+<h4 id="smoker">Smoker</h4>
+<pre class="python"><code>sns.countplot(x=df['smoker'])</code></pre>
+<p>The smoker distribution after duplicate removal was approximately:</p>
+<pre class="text"><code>No  → 1063
+Yes → 274</code></pre>
+<p>The sex distribution was approximately:</p>
+<pre class="text"><code>Male   → 675
+Female → 662</code></pre>
+<hr>
+<h2 id="package-outlier-analysis">📦 Outlier Analysis</h2>
+<p>Boxplots are used to identify potential outliers:</p>
+<pre class="python"><code>for col in numeric_column:
+    plt.figure(figsize=(10, 5))
+    sns.boxplot(x=df[col])
+    plt.title(f'Boxplot of {col}')
+    plt.xlabel(col)
+    plt.show()</code></pre>
+<p>Boxplots help identify:</p>
+<ul>
+<li>Median</li>
+<li>Quartiles</li>
+<li>Interquartile range</li>
+<li>Potential outliers</li>
+<li>Distribution spread</li>
+</ul>
+<p>Outliers are particularly important in insurance datasets because some individuals may have exceptionally high medical expenses.</p>
+<hr>
+<h2 id="fire-correlation-analysis">🔥 Correlation Analysis</h2>
+<p>A correlation heatmap is created using:</p>
+<pre class="python"><code>plt.figure(figsize=(10, 8))
+
+sns.heatmap(
+    df.corr(numeric_only=True),
+    annot=True,
+    cmap='coolwarm'
+)
+
+plt.show()</code></pre>
+<p>Correlation measures the strength and direction of a linear relationship between numerical variables.</p>
+<hr>
+<h2 id="broom-data-cleaning">🧹 Data Cleaning</h2>
+<p>A copy of the original dataset is created:</p>
+<pre class="python"><code>df_cleaned = df.copy()</code></pre>
+<p>Creating a copy ensures that the original dataset remains unchanged.</p>
+<hr>
+<h2 id="repeat-removing-duplicate-records">🔁 Removing Duplicate Records</h2>
+<p>Duplicate records are removed using:</p>
+<pre class="python"><code>df_cleaned.drop_duplicates(inplace=True)</code></pre>
+<p>The dataset changes from:</p>
+<pre class="text"><code>1338 rows</code></pre>
+<p>to:</p>
+<pre class="text"><code>1337 rows</code></pre>
+<p>Therefore:</p>
+<pre class="text"><code>1 duplicate record</code></pre>
+<p>was removed.</p>
+<hr>
+<h2 id="mag-missing-values-after-cleaning">🔍 Missing Values After Cleaning</h2>
+<p>Missing values are checked again:</p>
+<pre class="python"><code>df_cleaned.isnull().sum()</code></pre>
+<p>Result:</p>
+<pre class="text"><code>0 missing values</code></pre>
+<p>All columns remain complete.</p>
+<hr>
+<h2 id="abc-encoding-categorical-features">🔤 Encoding Categorical Features</h2>
+<p>Machine Learning algorithms generally require numerical input.</p>
+<p>Therefore, categorical features need to be converted into numerical representations.</p>
+<hr>
+<h2 id="woman-encoding-gender">👩 Encoding Gender</h2>
+<p>The original <code>sex</code> values are:</p>
+<pre class="text"><code>male
+female</code></pre>
+<p>They are converted using:</p>
+<pre class="python"><code>df_cleaned['sex'] = df_cleaned['sex'].map({
+    "male": 0,
+    "female": 1
+})</code></pre>
+<p>The resulting representation is:</p>
+<pre class="text"><code>male   → 0
+female → 1</code></pre>
+<p>The column is then renamed:</p>
+<pre class="python"><code>df_cleaned.rename(
+    columns={
+        'sex': 'is_female',
+        'smoker': 'is_smoker'
+    },
+    inplace=True
+)</code></pre>
+<p>This makes the meaning of the binary feature more explicit.</p>
+<hr>
+<h2 id="smoking-encoding-smoking-status">🚬 Encoding Smoking Status</h2>
+<p>The original values are:</p>
+<pre class="text"><code>no
+yes</code></pre>
+<p>They are converted into:</p>
+<pre class="python"><code>df_cleaned['smoker'] = df_cleaned['smoker'].map({
+    "no": 0,
+    "yes": 1
+})</code></pre>
+<p>Therefore:</p>
+<pre class="text"><code>No  → 0
+Yes → 1</code></pre>
+<p>The column is renamed:</p>
+<pre class="text"><code>is_smoker</code></pre>
+<p>So:</p>
+<pre class="text"><code>is_smoker = 0 → Non-smoker
+is_smoker = 1 → Smoker</code></pre>
+<hr>
+<h2 id="earth_americas-encoding-region">🌎 Encoding Region</h2>
+<p>The original region feature contains:</p>
+<pre class="text"><code>northeast
+northwest
+southeast
+southwest</code></pre>
+<p>One-hot encoding is applied:</p>
+<pre class="python"><code>df_cleaned = pd.get_dummies(
+    df_cleaned,
+    columns=['region'],
+    drop_first=True
+)</code></pre>
+<p>This produces:</p>
+<pre class="text"><code>region_northwest
+region_southeast
+region_southwest</code></pre>
+<p>Because:</p>
+<pre class="python"><code>drop_first=True</code></pre>
+<p>one category is used as the reference category.</p>
+<hr>
+<h2 id="brain-why-one-hot-encoding">🧠 Why One-Hot Encoding?</h2>
+<p>It would be incorrect to simply encode:</p>
+<pre class="text"><code>northeast  = 0
+northwest  = 1
+southeast  = 2
+southwest  = 3</code></pre>
+<p>because this may imply an artificial numerical relationship between regions.</p>
+<p>One-hot encoding avoids this problem.</p>
+<p>For example:</p>
+<pre class="text"><code>region_northwest
+region_southeast
+region_southwest</code></pre>
+<p>represent independent categorical indicators.</p>
+<hr>
+<h2 id="dna-feature-engineering">🧬 Feature Engineering</h2>
+<p>A new feature called:</p>
+<pre class="text"><code>bmi_category</code></pre>
+<p>is created from the BMI feature.</p>
+<p>BMI is divided into four categories:</p>
+<div class="wide-table" tabindex="0" role="region" aria-label="Scrollable data table"><table>
+<thead>
+<tr class="header">
+<th>BMI Range</th>
+<th>Category</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>&lt; 18.5</code></td>
+<td>Underweight</td>
+</tr>
+<tr class="even">
+<td><code>18.5 – 24.9</code></td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>25.0 – 29.9</code></td>
+<td>Overweight</td>
+</tr>
+<tr class="even">
+<td><code>&gt;= 30</code></td>
+<td>Obese</td>
+</tr>
+</tbody>
+</table>
+</div><p>The implementation:</p>
+<pre class="python"><code>df_cleaned['bmi_category'] = pd.cut(
+    df_cleaned['bmi'],
+    bins=[
+        0,
+        18.5,
+        24.9,
+        29.9,
+        float('inf')
+    ],
+    labels=[
+        'Underweight',
+        'Normal',
+        'Overweight',
+        'Obese'
+    ]
+)</code></pre>
+<p>This adds a categorical representation of BMI.</p>
+<hr>
+<h2 id="1234-one-hot-encoding-bmi-category">🔢 One-Hot Encoding BMI Category</h2>
+<p>The BMI category is converted into dummy variables:</p>
+<pre class="python"><code>df_cleaned = pd.get_dummies(
+    df_cleaned,
+    columns=['bmi_category'],
+    drop_first=True
+)</code></pre>
+<p>The resulting features include:</p>
+<pre class="text"><code>bmi_category_Normal
+bmi_category_Overweight
+bmi_category_Obese</code></pre>
+<p><code>Underweight</code> becomes the reference category.</p>
+<hr>
+<h2 id="straight_ruler-feature-scaling">📏 Feature Scaling</h2>
+<p>The project uses:</p>
+<pre class="python"><code>from sklearn.preprocessing import StandardScaler</code></pre>
+<p>The numerical features selected for scaling are:</p>
+<pre class="python"><code>cols = [
+    'age',
+    'bmi',
+    'children'
+]</code></pre>
+<p>A scaler is created:</p>
+<pre class="python"><code>scaler = StandardScaler()</code></pre>
+<p>and applied:</p>
+<pre class="python"><code>df_cleaned[cols] = scaler.fit_transform(
+    df_cleaned[cols]
+)</code></pre>
+<hr>
+<h2 id="abacus-what-is-standardscaler">🧮 What Is StandardScaler?</h2>
+<p>StandardScaler transforms numerical values using:</p>
+<pre class="text"><code>z = (x - μ) / σ</code></pre>
+<p>where:</p>
+<pre class="text"><code>x = Original value
+μ = Mean
+σ = Standard deviation</code></pre>
+<p>After standardization, the features approximately have:</p>
+<pre class="text"><code>Mean = 0
+Standard Deviation = 1</code></pre>
+<p>This puts numerical features on a comparable scale.</p>
+<hr>
+<h2 id="bar_chart-pearson-correlation-analysis">📊 Pearson Correlation Analysis</h2>
+<p>The project uses Pearson correlation to analyze the linear relationship between features and:</p>
+<pre class="text"><code>charges</code></pre>
+<p>The following features are analyzed:</p>
+<pre class="python"><code>[
+    'age',
+    'bmi',
+    'children',
+    'is_female',
+    'is_smoker',
+    'region_northwest',
+    'region_southeast',
+    'region_southwest',
+    'bmi_category_Normal',
+    'bmi_category_Overweight',
+    'bmi_category_Obese'
+]</code></pre>
+<p>The calculation uses:</p>
+<pre class="python"><code>from scipy.stats import pearsonr</code></pre>
+<p>and:</p>
+<pre class="python"><code>pearsonr(
+    df_cleaned[feature],
+    df_cleaned['charges']
+)[0]</code></pre>
+<hr>
+<h2 id="chart_with_upwards_trend-pearson-correlation-results">📈 Pearson Correlation Results</h2>
+<div class="wide-table" tabindex="0" role="region" aria-label="Scrollable data table"><table>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th style="text-align: right;">Pearson Correlation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>is_smoker</code></td>
+<td style="text-align: right;"><strong>0.787234</strong></td>
+</tr>
+<tr class="even">
+<td><code>age</code></td>
+<td style="text-align: right;">0.298309</td>
+</tr>
+<tr class="odd">
+<td><code>bmi_category_Obese</code></td>
+<td style="text-align: right;">0.200348</td>
+</tr>
+<tr class="even">
+<td><code>bmi</code></td>
+<td style="text-align: right;">0.196236</td>
+</tr>
+<tr class="odd">
+<td><code>region_southeast</code></td>
+<td style="text-align: right;">0.073577</td>
+</tr>
+<tr class="even">
+<td><code>children</code></td>
+<td style="text-align: right;">0.067390</td>
+</tr>
+<tr class="odd">
+<td><code>region_northwest</code></td>
+<td style="text-align: right;">-0.038695</td>
+</tr>
+<tr class="even">
+<td><code>region_southwest</code></td>
+<td style="text-align: right;">-0.043637</td>
+</tr>
+<tr class="odd">
+<td><code>is_female</code></td>
+<td style="text-align: right;">-0.058046</td>
+</tr>
+<tr class="even">
+<td><code>bmi_category_Normal</code></td>
+<td style="text-align: right;">-0.104042</td>
+</tr>
+<tr class="odd">
+<td><code>bmi_category_Overweight</code></td>
+<td style="text-align: right;">-0.120601</td>
+</tr>
+</tbody>
+</table>
+</div><p>The strongest individual correlation with insurance charges is:</p>
+<pre class="text"><code>is_smoker</code></pre>
+<p>with a Pearson correlation of approximately:</p>
+<pre class="text"><code>0.787</code></pre>
+<p>This indicates a strong positive linear association between smoking status and insurance charges in this dataset.</p>
+<blockquote>
+<p><strong>Important:</strong> Correlation does not prove causation.</p>
+</blockquote>
+<hr>
+<h2 id="test_tube-chi-square-feature-selection">🧪 Chi-Square Feature Selection</h2>
+<p>For categorical variables, the project performs a Chi-Square statistical test.</p>
+<p>The categorical features analyzed are:</p>
+<pre class="python"><code>cat_features = [
+    'is_female',
+    'is_smoker',
+    'region_northwest',
+    'region_southeast',
+    'region_southwest',
+    'bmi_category_Normal',
+    'bmi_category_Overweight',
+    'bmi_category_Obese'
+]</code></pre>
+<p>Because <code>charges</code> is a continuous target, it is divided into four groups using:</p>
+<pre class="python"><code>pd.qcut(
+    df_cleaned['charges'],
+    q=4,
+    labels=False
+)</code></pre>
+<p>This creates four charge categories based on quartiles.</p>
+<hr>
+<h2 id="test_tube-chi-square-hypothesis-testing">🧪 Chi-Square Hypothesis Testing</h2>
+<p>The significance level is:</p>
+<pre class="python"><code>alpha = 0.05</code></pre>
+<p>Decision rule:</p>
+<pre class="text"><code>p-value &lt; 0.05
+        ↓
+Statistically significant
+        ↓
+Keep Feature</code></pre>
+<p>and:</p>
+<pre class="text"><code>p-value &gt;= 0.05
+        ↓
+Not statistically significant
+        ↓
+Drop Feature</code></pre>
+<hr>
+<h2 id="bar_chart-chi-square-results">📊 Chi-Square Results</h2>
+<div class="wide-table" tabindex="0" role="region" aria-label="Scrollable data table"><table>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th style="text-align: right;">Chi-Square</th>
+<th style="text-align: right;">p-value</th>
+<th>Decision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>is_smoker</code></td>
+<td style="text-align: right;">848.219178</td>
+<td style="text-align: right;">0.000000</td>
+<td>Keep</td>
+</tr>
+<tr class="even">
+<td><code>region_southeast</code></td>
+<td style="text-align: right;">15.998167</td>
+<td style="text-align: right;">0.001135</td>
+<td>Keep</td>
+</tr>
+<tr class="odd">
+<td><code>is_female</code></td>
+<td style="text-align: right;">10.258784</td>
+<td style="text-align: right;">0.016490</td>
+<td>Keep</td>
+</tr>
+<tr class="even">
+<td><code>bmi_category_Obese</code></td>
+<td style="text-align: right;">8.515711</td>
+<td style="text-align: right;">0.036473</td>
+<td>Keep</td>
+</tr>
+<tr class="odd">
+<td><code>region_southwest</code></td>
+<td style="text-align: right;">5.091893</td>
+<td style="text-align: right;">0.165191</td>
+<td>Drop</td>
+</tr>
+<tr class="even">
+<td><code>bmi_category_Overweight</code></td>
+<td style="text-align: right;">4.251490</td>
+<td style="text-align: right;">0.235557</td>
+<td>Drop</td>
+</tr>
+<tr class="odd">
+<td><code>bmi_category_Normal</code></td>
+<td style="text-align: right;">3.708088</td>
+<td style="text-align: right;">0.294760</td>
+<td>Drop</td>
+</tr>
+<tr class="even">
+<td><code>region_northwest</code></td>
+<td style="text-align: right;">1.134240</td>
+<td style="text-align: right;">0.768815</td>
+<td>Drop</td>
+</tr>
+</tbody>
+</table>
+</div><hr>
+<h2 id="warning-statistical-terminology">⚠️ Statistical Terminology</h2>
+<p>When:</p>
+<pre class="text"><code>p-value &gt;= 0.05</code></pre>
+<p>the statistically correct terminology is:</p>
+<blockquote>
+<p><strong>Fail to Reject the Null Hypothesis</strong></p>
+</blockquote>
+<p>rather than:</p>
+<blockquote>
+<p>Accept the Null Hypothesis</p>
+</blockquote>
+<p>A non-significant result does not prove that the null hypothesis is true.</p>
+<hr>
+<h2 id="dart-final-feature-selection">🎯 Final Feature Selection</h2>
+<p>After the statistical feature-selection process, the final dataset contains:</p>
+<pre class="python"><code>final_df = df_cleaned[
+    [
+        'age',
+        'is_female',
+        'bmi',
+        'children',
+        'is_smoker',
+        'charges',
+        'region_southeast',
+        'bmi_category_Obese'
+    ]
+]</code></pre>
+<p>The final model features are:</p>
+<pre class="text"><code>age
+is_female
+bmi
+children
+is_smoker
+region_southeast
+bmi_category_Obese</code></pre>
+<p>Target:</p>
+<pre class="text"><code>charges</code></pre>
+<p>Final dataset size:</p>
+<pre class="text"><code>1337 rows × 8 columns</code></pre>
+<hr>
+<h2 id="dart-feature-and-target-separation">🎯 Feature and Target Separation</h2>
+<p>The independent variables are created using:</p>
+<pre class="python"><code>x = final_df.drop(
+    'charges',
+    axis=1
+)</code></pre>
+<p>The target variable is:</p>
+<pre class="python"><code>y = final_df['charges']</code></pre>
+<p>Therefore:</p>
+<pre class="text"><code>X = Input Features
+
+y = Insurance Charges</code></pre>
+<hr>
+<h2 id="scissors-train-test-split">✂️ Train-Test Split</h2>
+<p>The data is divided using:</p>
+<pre class="python"><code>train_test_split(
+    x,
+    y,
+    test_size=0.20,
+    random_state=42
+)</code></pre>
+<p>The dataset is split into:</p>
+<pre class="text"><code>80% → Training Data
+20% → Testing Data</code></pre>
+<p>The <code>random_state=42</code> ensures reproducibility.</p>
+<hr>
+<h2 id="robot-machine-learning-model">🤖 Machine Learning Model</h2>
+<p>The final model used is:</p>
+<pre class="python"><code>from sklearn.linear_model import LinearRegression</code></pre>
+<p>The model is initialized:</p>
+<pre class="python"><code>model = LinearRegression()</code></pre>
+<p>and trained using:</p>
+<pre class="python"><code>model.fit(
+    x_train,
+    y_train
+)</code></pre>
+<hr>
+<h2 id="triangular_ruler-what-is-linear-regression">📐 What Is Linear Regression?</h2>
+<p>Linear Regression attempts to model the relationship between input variables and a continuous target variable.</p>
+<p>Conceptually, the model can be represented as:</p>
+<pre class="text"><code>Predicted Charges =
+β₀
++ β₁(Age)
++ β₂(Is Female)
++ β₃(BMI)
++ β₄(Children)
++ β₅(Is Smoker)
++ β₆(Region Southeast)
++ β₇(BMI Obese)</code></pre>
+<p>where:</p>
+<pre class="text"><code>β₀ = Intercept
+
+β₁ ... β₇ = Learned coefficients</code></pre>
+<p>The model learns these coefficients from the training dataset.</p>
+<hr>
+<h2 id="dart-model-prediction">🎯 Model Prediction</h2>
+<p>After training, predictions are generated using:</p>
+<pre class="python"><code>y_pred = model.predict(x_test)</code></pre>
+<p>The prediction pipeline is:</p>
+<pre class="text"><code>Test Features
+      ↓
+Trained Linear Regression
+      ↓
+Predicted Insurance Charges</code></pre>
+<hr>
+<h2 id="bar_chart-model-evaluation">📊 Model Evaluation</h2>
+<p>The project uses the:</p>
+<blockquote>
+<p><strong>R² Score</strong></p>
+</blockquote>
+<p>The implementation:</p>
+<pre class="python"><code>from sklearn.metrics import r2_score
+
+r2 = r2_score(
+    y_test,
+    y_pred
+)</code></pre>
+<p>The model achieved:</p>
+<pre class="text"><code>R² = 0.8040712413347118</code></pre>
+<p>Approximately:</p>
+<pre class="text"><code>R² = 0.8041</code></pre>
+<p>or:</p>
+<pre class="text"><code>80.41%</code></pre>
+<hr>
+<h2 id="brain-what-does-r²-mean">🧠 What Does R² Mean?</h2>
+<p>R² is called the:</p>
+<blockquote>
+<p><strong>Coefficient of Determination</strong></p>
+</blockquote>
+<p>It measures how much variation in the target variable can be explained by the model.</p>
+<p>The formula is:</p>
+<pre class="text"><code>             Σ(yᵢ - ŷᵢ)²
+R² = 1 - ─────────────────────
+             Σ(yᵢ - ȳ)²</code></pre>
+<p>where:</p>
+<pre class="text"><code>yᵢ  = Actual value
+ŷᵢ  = Predicted value
+ȳ   = Mean actual value</code></pre>
+<p>In this project:</p>
+<pre class="text"><code>R² ≈ 0.8041</code></pre>
+<p>This means the model explains approximately:</p>
+<pre class="text"><code>80.41%</code></pre>
+<p>of the variation in insurance charges in the test dataset.</p>
+<p>The remaining approximately:</p>
+<pre class="text"><code>19.59%</code></pre>
+<p>is not explained by the model.</p>
+<hr>
+<h2 id="warning-r²-is-not-accuracy">⚠️ R² Is NOT Accuracy</h2>
+<p>This is a regression problem.</p>
+<p>Therefore, it is technically incorrect to say:</p>
+<pre class="text"><code>Model Accuracy = 80.41%</code></pre>
+<p>The correct terminology is:</p>
+<pre class="text"><code>R² Score = 0.8041</code></pre>
+<p>or:</p>
+<pre class="text"><code>Coefficient of Determination = 0.8041</code></pre>
+<p>Accuracy is generally used for classification problems.</p>
+<p>For regression, common evaluation metrics include:</p>
+<pre class="text"><code>R²
+Adjusted R²
+MAE
+MSE
+RMSE</code></pre>
+<hr>
+<h2 id="triangular_ruler-adjusted-r²">📐 Adjusted R²</h2>
+<p>The project also calculates Adjusted R² manually.</p>
+<p>The formula used is:</p>
+<pre class="python"><code>n = x_test.shape[0]
+p = x_test.shape[1]
+
+adjusted_r2 = 1 - (
+    (1 - r2) *
+    (n - 1) /
+    (n - p - 1)
+)</code></pre>
+<p>The result is:</p>
+<pre class="text"><code>Adjusted R² = 0.7987962362937232</code></pre>
+<p>Approximately:</p>
+<pre class="text"><code>Adjusted R² = 0.7988</code></pre>
+<p>or:</p>
+<pre class="text"><code>79.88%</code></pre>
+<hr>
+<h2 id="abacus-why-use-adjusted-r²">🧮 Why Use Adjusted R²?</h2>
+<p>Ordinary R² generally increases or remains the same when additional predictors are added.</p>
+<p>This can make R² misleading when unnecessary features are included.</p>
+<p>Adjusted R² introduces a penalty for additional predictors.</p>
+<p>Formula:</p>
+<pre class="text"><code>Adjusted R² =
+1 - [(1 - R²)(n - 1) / (n - p - 1)]</code></pre>
+<p>where:</p>
+<pre class="text"><code>n = Number of observations
+p = Number of predictors</code></pre>
+<p>In this project:</p>
+<pre class="text"><code>R²          = 0.8041
+Adjusted R² = 0.7988</code></pre>
+<hr>
+<h2 id="trophy-final-model-performance">🏆 Final Model Performance</h2>
+<div class="wide-table" tabindex="0" role="region" aria-label="Scrollable data table"><table>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th style="text-align: right;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Problem Type</td>
+<td style="text-align: right;">Regression</td>
+</tr>
+<tr class="even">
+<td>Model</td>
+<td style="text-align: right;">Linear Regression</td>
+</tr>
+<tr class="odd">
+<td>Training Data</td>
+<td style="text-align: right;">80%</td>
+</tr>
+<tr class="even">
+<td>Testing Data</td>
+<td style="text-align: right;">20%</td>
+</tr>
+<tr class="odd">
+<td>Random State</td>
+<td style="text-align: right;">42</td>
+</tr>
+<tr class="even">
+<td>R² Score</td>
+<td style="text-align: right;"><strong>0.8041</strong></td>
+</tr>
+<tr class="odd">
+<td>R² Percentage</td>
+<td style="text-align: right;"><strong>80.41%</strong></td>
+</tr>
+<tr class="even">
+<td>Adjusted R²</td>
+<td style="text-align: right;"><strong>0.7988</strong></td>
+</tr>
+<tr class="odd">
+<td>Adjusted R² Percentage</td>
+<td style="text-align: right;"><strong>79.88%</strong></td>
+</tr>
+</tbody>
+</table>
+</div><hr>
+<h2 id="microscope-important-model-finding">🔬 Important Model Finding</h2>
+<p>The most notable feature identified during statistical analysis is:</p>
+<pre class="text"><code>is_smoker</code></pre>
+<p>Its Pearson correlation with insurance charges is approximately:</p>
+<pre class="text"><code>0.787</code></pre>
+<p>This is considerably stronger than the individual correlations of most other features.</p>
+<p>The Chi-Square analysis also found:</p>
+<pre class="text"><code>Chi-Square = 848.219178
+p-value ≈ 0</code></pre>
+<p>for <code>is_smoker</code>.</p>
+<p>This indicates a strong statistical association between smoking status and the distribution of insurance charge categories in this dataset.</p>
+<blockquote>
+<p>This statistical association should not be interpreted as proof of causation.</p>
+</blockquote>
+<hr>
+<h2 id="brain-complete-machine-learning-pipeline">🧠 Complete Machine Learning Pipeline</h2>
+<p>The complete workflow can be summarized as:</p>
+<pre class="text"><code>                    insurance.csv
+                         │
+                         ▼
+                  Load Dataset
+                         │
+                         ▼
+              Exploratory Data Analysis
+                         │
+          ┌──────────────┼──────────────┐
+          ▼              ▼              ▼
+      Statistics     Missing Data    Visualization
+          │              │              │
+          └──────────────┼──────────────┘
+                         ▼
+                  Remove Duplicates
+                         │
+                         ▼
+                Encode Categorical Data
+                         │
+          ┌──────────────┴──────────────┐
+          ▼                             ▼
+    Binary Encoding              One-Hot Encoding
+    Sex / Smoker                     Region
+          │                             │
+          └──────────────┬──────────────┘
+                         ▼
+                  Feature Engineering
+                         │
+                         ▼
+                   BMI Categories
+                         │
+                         ▼
+                  One-Hot Encoding
+                         │
+                         ▼
+                    Feature Scaling
+                         │
+                         ▼
+             Statistical Feature Selection
+                         │
+               ┌─────────┴─────────┐
+               ▼                   ▼
+       Pearson Correlation     Chi-Square
+               │                   │
+               └─────────┬─────────┘
+                         ▼
+                  Final Features
+                         │
+                         ▼
+                  Train/Test Split
+                         │
+                         ▼
+                  Linear Regression
+                         │
+                         ▼
+                     Prediction
+                         │
+                         ▼
+                  Model Evaluation
+                         │
+              ┌──────────┴──────────┐
+              ▼                     ▼
+             R²                 Adjusted R²
+           0.8041                 0.7988</code></pre>
+<hr>
+<h2 id="warning-data-science-considerations">⚠️ Data Science Considerations</h2>
+<p>Although the model performs reasonably well, there are several improvements that can make this project more robust.</p>
+<hr>
+<h3 id="1-data-leakage-during-scaling">1. Data Leakage During Scaling</h3>
+<p>The current workflow applies:</p>
+<pre class="python"><code>scaler.fit_transform(...)</code></pre>
+<p>before the train/test split.</p>
+<p>This means the scaler can learn statistics from the entire dataset, including the test data.</p>
+<p>This is a form of:</p>
+<blockquote>
+<p><strong>Data Leakage</strong></p>
+</blockquote>
+<p>A better approach is:</p>
+<pre class="text"><code>Training Data
+      ↓
+Fit Scaler
+      ↓
+Transform Training Data
+
+Test Data
+      ↓
+Transform Using Training Scaler</code></pre>
+<p>The test dataset should never influence preprocessing parameters.</p>
+<p>A production-quality implementation should use:</p>
+<pre class="python"><code>Pipeline</code></pre>
+<p>and:</p>
+<pre class="python"><code>ColumnTransformer</code></pre>
+<p>where appropriate.</p>
+<hr>
+<h2 id="2-avoid-converting-the-entire-dataframe-to-integer">2. Avoid Converting the Entire DataFrame to Integer</h2>
+<p>If the workflow contains:</p>
+<pre class="python"><code>df_cleaned = df_cleaned.astype(int)</code></pre>
+<p>this should be avoided for the complete DataFrame.</p>
+<p>The original dataset contains floating-point values for:</p>
+<pre class="text"><code>BMI
+Charges</code></pre>
+<p>Converting them to integers can unnecessarily remove decimal precision.</p>
+<p>For example:</p>
+<pre class="text"><code>27.900</code></pre>
+<p>could become:</p>
+<pre class="text"><code>27</code></pre>
+<p>which loses information.</p>
+<p>Only columns that genuinely require integer conversion should be converted.</p>
+<hr>
+<h2 id="3-bmi-is-represented-twice">3. BMI Is Represented Twice</h2>
+<p>The final model uses:</p>
+<pre class="text"><code>bmi</code></pre>
+<p>and:</p>
+<pre class="text"><code>bmi_category_Obese</code></pre>
+<p>These features contain related information.</p>
+<p>This is not necessarily incorrect, but it can introduce redundancy.</p>
+<p>A useful experiment would be to compare:</p>
+<pre class="text"><code>Model A:
+BMI only</code></pre>
+<p>against:</p>
+<pre class="text"><code>Model B:
+BMI + BMI Category</code></pre>
+<p>and compare their cross-validation performance.</p>
+<hr>
+<h2 id="4-chi-square-with-a-continuous-target">4. Chi-Square With a Continuous Target</h2>
+<p>The target variable:</p>
+<pre class="text"><code>charges</code></pre>
+<p>is continuous.</p>
+<p>The project converts it into four categories using:</p>
+<pre class="python"><code>pd.qcut(
+    df_cleaned['charges'],
+    q=4
+)</code></pre>
+<p>and then applies a Chi-Square test.</p>
+<p>This is useful for exploratory statistical analysis, but it changes the continuous regression target into categorical bins for the purpose of the test.</p>
+<p>Alternative feature-selection techniques for regression include:</p>
+<ul>
+<li>Mutual Information Regression</li>
+<li>F-Test</li>
+<li>Permutation Importance</li>
+<li>Lasso Regression</li>
+<li>Ridge Regression</li>
+<li>Recursive Feature Elimination</li>
+<li>Model-based feature importance</li>
+</ul>
+<hr>
+<h2 id="5-additional-regression-metrics">5. Additional Regression Metrics</h2>
+<p>The current project primarily evaluates the model using:</p>
+<pre class="text"><code>R²
+Adjusted R²</code></pre>
+<p>A stronger regression evaluation should also include:</p>
+<pre class="text"><code>MAE
+MSE
+RMSE</code></pre>
+<hr>
+<h3 id="mae">MAE</h3>
+<p>Mean Absolute Error:</p>
+<pre class="text"><code>MAE = Mean(|Actual - Predicted|)</code></pre>
+<p>MAE represents the average absolute prediction error.</p>
+<p>One advantage is that it remains in the same unit as the target variable.</p>
+<hr>
+<h3 id="mse">MSE</h3>
+<p>Mean Squared Error:</p>
+<pre class="text"><code>MSE = Mean((Actual - Predicted)²)</code></pre>
+<p>MSE penalizes larger errors more heavily than smaller errors.</p>
+<hr>
+<h3 id="rmse">RMSE</h3>
+<p>Root Mean Squared Error:</p>
+<pre class="text"><code>RMSE = √MSE</code></pre>
+<p>RMSE is also expressed in the same units as the target variable.</p>
+<p>It can be particularly useful when large prediction errors are important.</p>
+<hr>
+<h2 id="6-cross-validation">6. Cross-Validation</h2>
+<p>The current model uses one train/test split:</p>
+<pre class="text"><code>80% Training
+20% Testing</code></pre>
+<p>A stronger evaluation approach would use:</p>
+<pre class="text"><code>K-Fold Cross Validation</code></pre>
+<p>For example:</p>
+<pre class="text"><code>5-Fold Cross Validation</code></pre>
+<p>This allows the model to be evaluated across multiple train/validation splits.</p>
+<p>Example:</p>
+<pre class="text"><code>Fold 1 → Train / Validation
+Fold 2 → Train / Validation
+Fold 3 → Train / Validation
+Fold 4 → Train / Validation
+Fold 5 → Train / Validation</code></pre>
+<p>The average score provides a more reliable estimate of model performance.</p>
+<hr>
+<h2 id="7-residual-analysis">7. Residual Analysis</h2>
+<p>Regression models should also be evaluated using residual analysis.</p>
+<p>Residual:</p>
+<pre class="text"><code>Residual = Actual Value - Predicted Value</code></pre>
+<p>Useful plots include:</p>
+<pre class="text"><code>Residual vs Predicted
+Residual Distribution
+Actual vs Predicted</code></pre>
+<p>These can reveal:</p>
+<ul>
+<li>Non-linear relationships</li>
+<li>Heteroscedasticity</li>
+<li>Outliers</li>
+<li>Systematic prediction errors</li>
+</ul>
+<hr>
+<h2 id="rocket-future-improvements">🚀 Future Improvements</h2>
+<p>The project can be extended with the following improvements:</p>
+<ul class="task-list">
+<li><label><input type="checkbox">Add MAE</label></li>
+<li><label><input type="checkbox">Add MSE</label></li>
+<li><label><input type="checkbox">Add RMSE</label></li>
+<li><label><input type="checkbox">Add residual analysis</label></li>
+<li><label><input type="checkbox">Add actual vs predicted visualization</label></li>
+<li><label><input type="checkbox">Add cross-validation</label></li>
+<li><label><input type="checkbox">Fix preprocessing leakage</label></li>
+<li><label><input type="checkbox">Use <code>Pipeline</code></label></li>
+<li><label><input type="checkbox">Use <code>ColumnTransformer</code></label></li>
+<li><label><input type="checkbox">Compare Linear Regression with Ridge Regression</label></li>
+<li><label><input type="checkbox">Compare Linear Regression with Lasso Regression</label></li>
+<li><label><input type="checkbox">Compare Random Forest Regressor</label></li>
+<li><label><input type="checkbox">Compare Gradient Boosting</label></li>
+<li><label><input type="checkbox">Try XGBoost</label></li>
+<li><label><input type="checkbox">Perform hyperparameter tuning</label></li>
+<li><label><input type="checkbox">Perform feature importance analysis</label></li>
+<li><label><input type="checkbox">Save the trained model</label></li>
+<li><label><input type="checkbox">Build a prediction interface</label></li>
+<li><label><input type="checkbox">Deploy using Streamlit</label></li>
+<li><label><input type="checkbox">Create a REST API using FastAPI</label></li>
+</ul>
+<hr>
+<h2 id="test_tube-recommended-model-comparison">🧪 Recommended Model Comparison</h2>
+<p>A future version of this project can compare:</p>
+<pre class="text"><code>                    Regression Models
+                           │
+        ┌──────────────────┼──────────────────┐
+        ▼                  ▼                  ▼
+ Linear Regression       Ridge              Lasso
+        │                  │                  │
+        └──────────────────┼──────────────────┘
+                           ▼
+                  Tree-Based Models
+                           │
+              ┌────────────┴────────────┐
+              ▼                         ▼
+        Random Forest          Gradient Boosting
+              │                         │
+              └────────────┬────────────┘
+                           ▼
+                    Model Comparison
+                           │
+                           ▼
+                  Best Generalization</code></pre>
+<p>The models can be compared using:</p>
+<pre class="text"><code>R²
+Adjusted R²
+MAE
+RMSE
+Cross-Validation Score</code></pre>
+<hr>
+<h2 id="file_folder-recommended-project-structure">📁 Recommended Project Structure</h2>
+<p>A clean GitHub project structure could be:</p>
+<pre class="text"><code>Insurance-Cost-Prediction/
+│
+├── data/
+│   └── insurance.csv
+│
+├── notebooks/
+│   └── insurance_analysis.ipynb
+│
+├── models/
+│   └── insurance_model.pkl
+│
+├── README.md
+│
+├── requirements.txt
+│
+└── .gitignore</code></pre>
+<hr>
+<h2 id="arrow_forward-how-to-run-the-project">▶️ How to Run the Project</h2>
+<h3 id="step-1--clone-the-repository">Step 1 — Clone the Repository</h3>
+<pre class="bash"><code>git clone &lt;your-repository-url&gt;</code></pre>
+<h3 id="step-2--navigate-to-the-project">Step 2 — Navigate to the Project</h3>
+<pre class="bash"><code>cd Insurance-Cost-Prediction</code></pre>
+<h3 id="step-3--install-dependencies">Step 3 — Install Dependencies</h3>
+<pre class="bash"><code>pip install -r requirements.txt</code></pre>
+<h3 id="step-4--make-sure-the-dataset-exists">Step 4 — Make Sure the Dataset Exists</h3>
+<p>Make sure the following file is available:</p>
+<pre class="text"><code>insurance.csv</code></pre>
+<h3 id="step-5--run-the-notebook">Step 5 — Run the Notebook</h3>
+<p>Open:</p>
+<pre class="text"><code>insurance_analysis.ipynb</code></pre>
+<p>using:</p>
+<ul>
+<li>Jupyter Notebook</li>
+<li>JupyterLab</li>
+<li>VS Code</li>
+</ul>
+<p>Run the cells sequentially.</p>
+<hr>
+<h2 id="bar_chart-final-results">📊 Final Results</h2>
+<p>The final Linear Regression model achieved:</p>
+<pre class="text"><code>R² Score = 0.8040712413</code></pre>
+<p>Approximately:</p>
+<pre class="text"><code>R² = 80.41%</code></pre>
+<p>Adjusted R²:</p>
+<pre class="text"><code>0.7987962363</code></pre>
+<p>Approximately:</p>
+<pre class="text"><code>Adjusted R² = 79.88%</code></pre>
+<p>Therefore, the model explains approximately:</p>
+<pre class="text"><code>80.41%</code></pre>
+<p>of the variation in insurance charges in the test dataset.</p>
+<hr>
+<h2 id="trophy-project-highlights">🏆 Project Highlights</h2>
+<h3 id="dataset">Dataset</h3>
+<pre class="text"><code>Original Dataset
+1,338 rows × 7 columns</code></pre>
+<h3 id="data-cleaning">Data Cleaning</h3>
+<pre class="text"><code>1 duplicate removed
+0 missing values</code></pre>
+<h3 id="feature-engineering">Feature Engineering</h3>
+<pre class="text"><code>Binary Encoding
+One-Hot Encoding
+BMI Categorization
+Feature Scaling</code></pre>
+<h3 id="statistical-analysis">Statistical Analysis</h3>
+<pre class="text"><code>Pearson Correlation
+Chi-Square Test</code></pre>
+<h3 id="machine-learning">Machine Learning</h3>
+<pre class="text"><code>Linear Regression</code></pre>
+<h3 id="evaluation">Evaluation</h3>
+<pre class="text"><code>R² = 0.8041
+Adjusted R² = 0.7988</code></pre>
+<hr>
+<h2 id="brain-machine-learning-concepts-demonstrated">🧠 Machine Learning Concepts Demonstrated</h2>
+<p>This project demonstrates practical understanding of:</p>
+<ul>
+<li>Exploratory Data Analysis</li>
+<li>Data cleaning</li>
+<li>Duplicate detection</li>
+<li>Missing-value analysis</li>
+<li>Numerical feature analysis</li>
+<li>Categorical feature analysis</li>
+<li>Binary encoding</li>
+<li>One-hot encoding</li>
+<li>Feature engineering</li>
+<li>BMI categorization</li>
+<li>Feature scaling</li>
+<li>Standardization</li>
+<li>Pearson correlation</li>
+<li>Chi-Square statistical testing</li>
+<li>Statistical feature selection</li>
+<li>Train-test splitting</li>
+<li>Supervised learning</li>
+<li>Regression</li>
+<li>Linear Regression</li>
+<li>Model prediction</li>
+<li>R² score</li>
+<li>Adjusted R²</li>
+<li>Model evaluation</li>
+<li>Data leakage awareness</li>
+<li>Feature selection</li>
+<li>Regression model improvement</li>
+</ul>
+<hr>
+<h2 id="mortar_board-key-learnings">🎓 Key Learnings</h2>
+<p>This project demonstrates that Machine Learning is not only about training a model.</p>
+<p>A complete ML workflow involves:</p>
+<pre class="text"><code>Raw Data
+    ↓
+Understand the Data
+    ↓
+Clean the Data
+    ↓
+Explore the Data
+    ↓
+Visualize the Data
+    ↓
+Engineer Features
+    ↓
+Encode Categorical Variables
+    ↓
+Scale Features
+    ↓
+Select Useful Features
+    ↓
+Split Data
+    ↓
+Train Model
+    ↓
+Generate Predictions
+    ↓
+Evaluate Model
+    ↓
+Improve Model</code></pre>
+<p>One of the most important findings from the analysis is the strong statistical relationship between smoking status and insurance charges.</p>
+<p>The project also demonstrates the importance of distinguishing between:</p>
+<pre class="text"><code>Classification Accuracy</code></pre>
+<p>and:</p>
+<pre class="text"><code>Regression R²</code></pre>
+<p>Since insurance cost prediction is a regression problem, <strong>R² should be reported instead of calling the score "accuracy."</strong></p>
+<hr>
+<h2 id="warning-disclaimer">⚠️ Disclaimer</h2>
+<p>This project is created for:</p>
+<ul>
+<li>Educational purposes</li>
+<li>Machine Learning practice</li>
+<li>Data Science practice</li>
+<li>Regression modeling practice</li>
+<li>Portfolio development</li>
+</ul>
+<p>The model's predictions should <strong>not</strong> be considered actual medical, insurance, financial, or underwriting advice.</p>
+<p>The dataset represents historical observations and may not contain every factor that affects real-world insurance costs.</p>
+<hr>
+<h2 id="pushpin-conclusion">📌 Conclusion</h2>
+<p>This project demonstrates a complete Machine Learning workflow for predicting medical insurance charges.</p>
+<p>Starting from:</p>
+<pre class="text"><code>insurance.csv</code></pre>
+<p>the project performs:</p>
+<pre class="text"><code>Data Loading
+     ↓
+EDA
+     ↓
+Data Cleaning
+     ↓
+Categorical Encoding
+     ↓
+Feature Engineering
+     ↓
+Feature Scaling
+     ↓
+Pearson Correlation
+     ↓
+Chi-Square Feature Selection
+     ↓
+Train/Test Split
+     ↓
+Linear Regression
+     ↓
+Prediction
+     ↓
+Model Evaluation</code></pre>
+<p>The final model achieved:</p>
+<h2 id="trophy-r²--08041">🏆 R² = 0.8041</h2>
+<p>and:</p>
+<h2 id="chart_with_upwards_trend-adjusted-r²--07988">📈 Adjusted R² = 0.7988</h2>
+<p>The analysis identified:</p>
+<pre class="text"><code>is_smoker</code></pre>
+<p>as the strongest individual feature in the Pearson correlation analysis, with a correlation of approximately:</p>
+<pre class="text"><code>0.787</code></pre>
+<p>The project provides a solid foundation for progressing toward more advanced Machine Learning workflows involving:</p>
+<pre class="text"><code>Cross Validation
+        ↓
+Multiple Models
+        ↓
+Hyperparameter Tuning
+        ↓
+Production Pipelines
+        ↓
+Model Deployment</code></pre>
+<hr>
+<h2 id="man_technologist-project-information">👨‍💻 Project Information</h2>
+<div class="wide-table" tabindex="0" role="region" aria-label="Scrollable data table"><table>
+<thead>
+<tr class="header">
+<th>Information</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Project</td>
+<td>Medical Insurance Cost Prediction</td>
+</tr>
+<tr class="even">
+<td>Problem Type</td>
+<td>Supervised Regression</td>
+</tr>
+<tr class="odd">
+<td>Dataset</td>
+<td><code>insurance.csv</code></td>
+</tr>
+<tr class="even">
+<td>Original Dataset</td>
+<td>1,338 × 7</td>
+</tr>
+<tr class="odd">
+<td>Final Dataset</td>
+<td>1,337 × 8</td>
+</tr>
+<tr class="even">
+<td>Model</td>
+<td>Linear Regression</td>
+</tr>
+<tr class="odd">
+<td>Training Split</td>
+<td>80%</td>
+</tr>
+<tr class="even">
+<td>Testing Split</td>
+<td>20%</td>
+</tr>
+<tr class="odd">
+<td>Random State</td>
+<td>42</td>
+</tr>
+<tr class="even">
+<td>Feature Selection</td>
+<td>Pearson Correlation + Chi-Square</td>
+</tr>
+<tr class="odd">
+<td>R² Score</td>
+<td><strong>0.8041</strong></td>
+</tr>
+<tr class="even">
+<td>Adjusted R²</td>
+<td><strong>0.7988</strong></td>
+</tr>
+<tr class="odd">
+<td>Status</td>
+<td>✅ Completed</td>
+</tr>
+</tbody>
+</table>
+</div><hr>
+<h3 id="star-if-you-found-this-project-useful">⭐ If you found this project useful</h3>
+<p>Feel free to explore the notebook, experiment with different regression algorithms, and improve the preprocessing and evaluation pipeline.</p>
+<p><strong>Next step:</strong> Build a production-ready version using <code>Pipeline</code>, cross-validation, MAE/RMSE, and multiple regression algorithms.</p>
+<p>Niraj Singh - IIT Guwahati's - 2024-28</p>
+</article><details class="project-note"><summary>Portfolio notes</summary><section class="entry" id="s0"><h2>The prediction target</h2><p>The dataset contains 1,338 observations and seven columns. The target is charges. Inputs include age, BMI, number of children, smoking status, sex, and region. The notebook explores how these attributes relate to variation in the target.</p></section><section class="entry" id="s1"><h2>Modeling workflow</h2><p>The analysis moves through preprocessing, feature engineering, statistical feature selection, and linear regression. Encoding categories makes them usable alongside numerical features in the model.</p></section><section class="entry" id="s2"><h2>Reading the score</h2><p>The README reports R² of 0.8041 and adjusted R² of 0.7988. These describe explained variation under the project’s evaluation setup. An error metric in currency units would answer a different question about the typical size of a missed estimate.</p></section></details><div class="article-end"><a href="#main">Back to top</a><a href="projects.html">All projects</a></div></div></div></main>
+<footer class="wrap"><span>© 2026 Niraj Singh</span><div><a href="contact.html">Contact</a> · <a href="https://github.com/ImNirajsingh">GitHub</a> · <a href="https://www.linkedin.com/in/infoniraj/">LinkedIn</a></div></footer>
+</body>
+</html>

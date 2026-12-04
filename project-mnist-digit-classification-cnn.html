@@ -1,0 +1,1607 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A convolutional model that identifies handwritten digits while preserving their two-dimensional structure.">
+<title>Handwritten digits with a CNN | Niraj Singh</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav"><a class="brand" href="index.html"><b>NS</b> Niraj Singh</a><nav aria-label="Primary"><a href="projects.html" aria-current="page">Projects</a><a href="about.html">About</a><a href="education.html">Education</a><a href="skills.html">Skills &amp; tools</a><a href="contact.html">Contact</a></nav><a class="resume" href="Niraj-Singh-Resume.pdf" download>Download CV</a></div></header>
+<main id="main"><div class="casehead wrap"><a class="crumb" href="projects.html">Projects</a> / <a class="crumb" href="projects.html#deep-learning">Deep learning</a><h1>Handwritten digits with a CNN<span>.</span></h1><p class="deck">A convolutional model that identifies handwritten digits while preserving their two-dimensional structure.</p></div><div class="wrap reader doc-reader"><aside class="rail docrail"><div class="article-index"><b>Contents</b><nav aria-label="Article contents"><a href="#mnist-digit-classification-using-cnn">MNIST Digit Classification Using CNN</a><a href="#project-overview">Project Overview</a><a href="#objective">Objective</a><a href="#dataset">Dataset</a><a href="#input-image-format">Input Image Format</a><a href="#technologies-used">Technologies Used</a><a href="#programming-language">Programming Language</a><a href="#deep-learning-framework">Deep Learning Framework</a><a href="#computer-vision">Computer Vision</a><a href="#visualization">Visualization</a><a href="#hardware-acceleration">Hardware Acceleration</a><a href="#libraries-used">Libraries Used</a><a href="#library-explanation">Library Explanation</a><a href="#pytorch">PyTorch</a><a href="#pytorch-neural-network-module">PyTorch Neural Network Module</a><a href="#pytorch-optimizer">PyTorch Optimizer</a><a href="#torchvision">Torchvision</a><a href="#dataloader">DataLoader</a><a href="#matplotlib">Matplotlib</a><a href="#device-selection">Device Selection</a><a href="#cpu-vs-gpu">CPU vs GPU</a><a href="#image-transformation">Image Transformation</a><a href="#loading-mnist">Loading MNIST</a><a href="#creating-dataloaders">Creating DataLoaders</a><a href="#why-shuffle-training-data">Why Shuffle Training Data?</a><a href="#cnn-architecture">CNN Architecture</a><a href="#architecture-overview">Architecture Overview</a><a href="#layer-by-layer-explanation">Layer-by-Layer Explanation</a><a href="#1-first-convolution-layer">1. First Convolution Layer</a><a href="#what-does-convolution-do">What Does Convolution Do?</a><a href="#2-relu-activation">2. ReLU Activation</a><a href="#3-max-pooling">3. Max Pooling</a><a href="#second-convolution-layer">Second Convolution Layer</a><a href="#second-relu">Second ReLU</a><a href="#second-max-pooling">Second Max Pooling</a><a href="#flattening">Flattening</a><a href="#fully-connected-classifier">Fully Connected Classifier</a><a href="#first-linear-layer">First Linear Layer</a><a href="#classifier-relu">Classifier ReLU</a><a href="#output-layer">Output Layer</a><a href="#logits">Logits</a><a href="#prediction">Prediction</a><a href="#loss-function">Loss Function</a><a href="#cross-entropy-concept">Cross-Entropy Concept</a><a href="#optimizer">Optimizer</a><a href="#what-does-the-optimizer-do">What Does the Optimizer Do?</a><a href="#training-process">Training Process</a><a href="#training-loop">Training Loop</a><a href="#training-loop-explained">Training Loop Explained</a><a href="#step-1--training-mode">Step 1 — Training Mode</a><a href="#step-2--move-data-to-device">Step 2 — Move Data to Device</a><a href="#step-3--clear-gradients">Step 3 — Clear Gradients</a><a href="#step-4--forward-pass">Step 4 — Forward Pass</a><a href="#step-5--calculate-loss">Step 5 — Calculate Loss</a><a href="#step-6--backpropagation">Step 6 — Backpropagation</a><a href="#step-7--update-weights">Step 7 — Update Weights</a><a href="#training-loss">Training Loss</a><a href="#understanding-the-loss-values">Understanding the Loss Values</a><a href="#model-evaluation">Model Evaluation</a><a href="#test-prediction">Test Prediction</a><a href="#accuracy-calculation">Accuracy Calculation</a><a href="#what-does-9865-accuracy-mean">What Does 98.65% Accuracy Mean?</a><a href="#final-model-performance">Final Model Performance</a><a href="#saving-the-model">Saving the Model</a><a href="#what-is-state_dict">What Is state_dict()?</a><a href="#loading-the-model-later">Loading the Model Later</a><a href="#prediction-visualization">Prediction Visualization</a><a href="#why-cpu">Why .cpu()?</a><a href="#why-squeeze">Why .squeeze()?</a><a href="#prediction-example">Prediction Example</a><a href="#cnn-vs-snn--important-note">CNN vs SNN — Important Note</a><a href="#cnn-feature-extraction">CNN Feature Extraction</a><a href="#tensor-shape-flow">Tensor Shape Flow</a><a href="#number-of-trainable-parameters">Number of Trainable Parameters</a><a href="#first-convolution">First Convolution</a><a href="#second-convolution">Second Convolution</a><a href="#first-linear-layer-1">First Linear Layer</a><a href="#final-linear-layer">Final Linear Layer</a><a href="#total-trainable-parameters">Total Trainable Parameters</a><a href="#training-loss-trend">Training Loss Trend</a><a href="#loss-vs-accuracy">Loss vs Accuracy</a><a href="#loss">Loss</a><a href="#accuracy">Accuracy</a><a href="#current-evaluation-limitation">Current Evaluation Limitation</a><a href="#recommended-future-evaluation">Recommended Future Evaluation</a><a href="#possible-improvements">Possible Improvements</a><a href="#cnn-baseline-for-future-snn-experiments">CNN Baseline for Future SNN Experiments</a><a href="#file_folder-recommended-project-structure">📁 Recommended Project Structure</a><a href="#package-requirements">📦 Requirements</a><a href="#how-to-run">How to Run</a><a href="#step-1--clone-the-repository">Step 1 — Clone the Repository</a><a href="#step-2--navigate-to-the-project">Step 2 — Navigate to the Project</a><a href="#step-3--install-dependencies">Step 3 — Install Dependencies</a><a href="#step-4--run-the-notebook">Step 4 — Run the Notebook</a><a href="#generated-model">Generated Model</a><a href="#results">Results</a><a href="#final-results-summary">Final Results Summary</a><a href="#key-deep-learning-concepts-demonstrated">Key Deep Learning Concepts Demonstrated</a><a href="#what-i-learned-from-this-project">What I Learned From This Project</a><a href="#important-technical-notes">Important Technical Notes</a><a href="#future-roadmap">Future Roadmap</a><a href="#conclusion">Conclusion</a><a href="#9865-test-accuracy">98.65% Test Accuracy</a><a href="#project-information">Project Information</a><a href="#project-status">Project Status</a></nav></div><a class="read-source" href="markdown/mnist-digit-classification-cnn.md" download>Download Markdown</a><a class="read-source" href="https://github.com/ImNirajsingh/MNIST_digit_classification_cnn/blob/main/README.md">Original on GitHub</a></aside><div class="reading-column"><article class="markdown-body" id="documentation"><h2 id="mnist-digit-classification-using-cnn">MNIST Digit Classification Using CNN</h2>
+<p>A Deep Learning project for handwritten digit classification using the <strong>MNIST dataset</strong> and a custom <strong>Convolutional Neural Network (CNN)</strong> implemented with <strong>PyTorch</strong>.</p>
+<p>The model is trained to recognize handwritten digits from:</p>
+<pre class="text"><code>0 → 9</code></pre>
+<p>The trained model achieved:</p>
+<blockquote>
+<p><strong>98.65% test accuracy after only 5 epochs</strong></p>
+</blockquote>
+<p>The project also demonstrates GPU acceleration using CUDA, model training, evaluation, model saving, and visualization of a prediction.</p>
+<hr>
+<h2 id="project-overview">Project Overview</h2>
+<p>Handwritten digit recognition is one of the classic introductory Computer Vision problems.</p>
+<p>In this project, a CNN is trained on the <strong>MNIST handwritten digit dataset</strong>.</p>
+<p>The complete workflow is:</p>
+<pre class="text"><code>MNIST Dataset
+      ↓
+Image Transformation
+      ↓
+DataLoader
+      ↓
+CNN Architecture
+      ↓
+Forward Pass
+      ↓
+Cross-Entropy Loss
+      ↓
+Backpropagation
+      ↓
+Adam Optimizer
+      ↓
+5 Training Epochs
+      ↓
+Test Evaluation
+      ↓
+98.65% Accuracy
+      ↓
+Save Trained Model
+      ↓
+Visualize Prediction</code></pre>
+<hr>
+<h2 id="objective">Objective</h2>
+<p>The objective is to build a neural network that takes a handwritten digit image as input and predicts which digit it represents.</p>
+<p>For example:</p>
+<pre class="text"><code>Input Image
+
+┌───────────────────┐
+│                   │
+│       ███         │
+│         ██        │
+│          █        │
+│          █        │
+│         ██        │
+│        ██         │
+│       ██          │
+│                   │
+└───────────────────┘
+
+        ↓
+
+       CNN
+
+        ↓
+
+Predicted Digit: 7</code></pre>
+<hr>
+<h2 id="dataset">Dataset</h2>
+<p>The project uses the:</p>
+<blockquote>
+<p><strong>MNIST Handwritten Digit Dataset</strong></p>
+</blockquote>
+<p>MNIST contains grayscale images of handwritten digits from <code>0</code> to <code>9</code>.</p>
+<p>Each image has a resolution of:</p>
+<pre class="text"><code>28 × 28 pixels</code></pre>
+<p>Each image contains:</p>
+<pre class="text"><code>28 × 28 = 784 pixels</code></pre>
+<p>The dataset is divided into:</p>
+<pre class="text"><code>Training Set → 60,000 images
+Test Set     → 10,000 images</code></pre>
+<hr>
+<h2 id="input-image-format">Input Image Format</h2>
+<p>Each MNIST image is:</p>
+<pre class="text"><code>Height = 28
+Width  = 28
+Channels = 1</code></pre>
+<p>Therefore, the PyTorch input shape is:</p>
+<pre class="text"><code>[Batch Size, 1, 28, 28]</code></pre>
+<p>For example, with a batch size of 64:</p>
+<pre class="text"><code>[64, 1, 28, 28]</code></pre>
+<hr>
+<h2 id="technologies-used">Technologies Used</h2>
+<h3 id="programming-language">Programming Language</h3>
+<pre class="text"><code>Python</code></pre>
+<h3 id="deep-learning-framework">Deep Learning Framework</h3>
+<pre class="text"><code>PyTorch</code></pre>
+<h3 id="computer-vision">Computer Vision</h3>
+<pre class="text"><code>Torchvision</code></pre>
+<h3 id="visualization">Visualization</h3>
+<pre class="text"><code>Matplotlib</code></pre>
+<h3 id="hardware-acceleration">Hardware Acceleration</h3>
+<pre class="text"><code>CUDA / NVIDIA GPU</code></pre>
+<hr>
+<h2 id="libraries-used">Libraries Used</h2>
+<p>The project imports:</p>
+<pre class="python"><code>import torch
+import torch.nn as nn
+import torch.optim as optim
+
+from torchvision.datasets import MNIST
+from torchvision import transforms
+
+from torch.utils.data import DataLoader
+
+import matplotlib.pyplot as plt</code></pre>
+<hr>
+<h2 id="library-explanation">Library Explanation</h2>
+<h3 id="pytorch">PyTorch</h3>
+<pre class="python"><code>import torch</code></pre>
+<p>PyTorch is the main Deep Learning framework used to:</p>
+<ul>
+<li>Create tensors</li>
+<li>Perform mathematical operations</li>
+<li>Run neural networks</li>
+<li>Calculate gradients</li>
+<li>Train the model</li>
+<li>Use GPU acceleration</li>
+</ul>
+<hr>
+<h3 id="pytorch-neural-network-module">PyTorch Neural Network Module</h3>
+<pre class="python"><code>import torch.nn as nn</code></pre>
+<p><code>torch.nn</code> provides building blocks for neural networks.</p>
+<p>Examples used in this project:</p>
+<pre class="text"><code>nn.Module
+nn.Conv2d
+nn.ReLU
+nn.MaxPool2d
+nn.Linear
+nn.CrossEntropyLoss</code></pre>
+<hr>
+<h3 id="pytorch-optimizer">PyTorch Optimizer</h3>
+<pre class="python"><code>import torch.optim as optim</code></pre>
+<p>This module provides optimization algorithms.</p>
+<p>The project uses:</p>
+<pre class="text"><code>Adam</code></pre>
+<hr>
+<h3 id="torchvision">Torchvision</h3>
+<pre class="python"><code>from torchvision.datasets import MNIST
+from torchvision import transforms</code></pre>
+<p>Torchvision provides:</p>
+<ul>
+<li>Computer Vision datasets</li>
+<li>Image transformations</li>
+<li>Computer Vision utilities</li>
+</ul>
+<p>The MNIST dataset is loaded directly through torchvision.</p>
+<hr>
+<h3 id="dataloader">DataLoader</h3>
+<pre class="python"><code>from torch.utils.data import DataLoader</code></pre>
+<p><code>DataLoader</code> creates batches of data and handles iteration over the dataset.</p>
+<p>Instead of training on all 60,000 images simultaneously, the model processes:</p>
+<pre class="text"><code>64 images per batch</code></pre>
+<hr>
+<h3 id="matplotlib">Matplotlib</h3>
+<pre class="python"><code>import matplotlib.pyplot as plt</code></pre>
+<p>Matplotlib is used to display an MNIST image and its predicted label.</p>
+<hr>
+<h2 id="device-selection">Device Selection</h2>
+<p>The project automatically checks whether CUDA is available:</p>
+<pre class="python"><code>device = torch.device(
+    'cuda' if torch.cuda.is_available() else 'cpu'
+)
+
+print("Using device : ", device)</code></pre>
+<p>The output from this project was:</p>
+<pre class="text"><code>Using device : cuda</code></pre>
+<p>This means the model was trained using an NVIDIA CUDA-compatible GPU.</p>
+<hr>
+<h2 id="cpu-vs-gpu">CPU vs GPU</h2>
+<p>PyTorch can execute tensor operations on:</p>
+<pre class="text"><code>CPU</code></pre>
+<p>or:</p>
+<pre class="text"><code>GPU</code></pre>
+<p>For Deep Learning workloads, GPUs can significantly accelerate:</p>
+<ul>
+<li>Matrix multiplication</li>
+<li>Convolution</li>
+<li>Neural network training</li>
+<li>Backpropagation</li>
+</ul>
+<p>The code automatically selects the best available device:</p>
+<pre class="text"><code>CUDA available
+      ↓
+Use GPU
+
+CUDA unavailable
+      ↓
+Use CPU</code></pre>
+<p>This makes the notebook portable between systems.</p>
+<hr>
+<h2 id="image-transformation">Image Transformation</h2>
+<p>The project uses:</p>
+<pre class="python"><code>transform = transforms.ToTensor()</code></pre>
+<p><code>ToTensor()</code> converts the image into a PyTorch tensor.</p>
+<p>It also scales standard image pixel values from approximately:</p>
+<pre class="text"><code>0 – 255</code></pre>
+<p>to:</p>
+<pre class="text"><code>0.0 – 1.0</code></pre>
+<p>Therefore, instead of:</p>
+<pre class="text"><code>Pixel = 255</code></pre>
+<p>the tensor contains approximately:</p>
+<pre class="text"><code>Pixel = 1.0</code></pre>
+<p>This normalization makes the input more suitable for neural network training.</p>
+<hr>
+<h2 id="loading-mnist">Loading MNIST</h2>
+<p>Training dataset:</p>
+<pre class="python"><code>train_dataset = MNIST(
+    root='./data',
+    train=True,
+    transform=transform,
+    download=True
+)</code></pre>
+<p>Testing dataset:</p>
+<pre class="python"><code>test_dataset = MNIST(
+    root='./data',
+    train=False,
+    transform=transform,
+    download=True
+)</code></pre>
+<p>The parameters mean:</p>
+<pre class="text"><code>root='./data'</code></pre>
+<p>stores the dataset inside the <code>data</code> directory.</p>
+<pre class="text"><code>train=True</code></pre>
+<p>loads the training dataset.</p>
+<pre class="text"><code>train=False</code></pre>
+<p>loads the test dataset.</p>
+<pre class="text"><code>download=True</code></pre>
+<p>automatically downloads the dataset if it is not already available.</p>
+<hr>
+<h2 id="creating-dataloaders">Creating DataLoaders</h2>
+<p>Training DataLoader:</p>
+<pre class="python"><code>train_loader = DataLoader(
+    train_dataset,
+    batch_size=64,
+    shuffle=True
+)</code></pre>
+<p>Testing DataLoader:</p>
+<pre class="python"><code>test_loader = DataLoader(
+    test_dataset,
+    batch_size=64,
+    shuffle=False
+)</code></pre>
+<hr>
+<h2 id="why-shuffle-training-data">Why Shuffle Training Data?</h2>
+<p>The training loader uses:</p>
+<pre class="python"><code>shuffle=True</code></pre>
+<p>This randomly changes the order of training examples between epochs.</p>
+<p>This helps prevent the model from learning unwanted patterns from the ordering of the dataset.</p>
+<p>For example:</p>
+<pre class="text"><code>Epoch 1:
+Image A → B → C → D
+
+Epoch 2:
+Image C → A → D → B</code></pre>
+<p>The test loader uses:</p>
+<pre class="python"><code>shuffle=False</code></pre>
+<p>because the order of test samples does not need to be randomized for evaluation.</p>
+<hr>
+<h2 id="cnn-architecture">CNN Architecture</h2>
+<p>The model is defined as:</p>
+<pre class="python"><code>class simpleCNN(nn.Module):
+    def __init__(self):
+        super(simpleCNN, self).__init__()
+
+        self.features = nn.Sequential(
+            nn.Conv2d(1, 8, kernel_size=3, padding=1),
+            nn.ReLU(inplace=True),
+            nn.MaxPool2d(2),
+
+            nn.Conv2d(8, 16, kernel_size=3, padding=1),
+            nn.ReLU(inplace=True),
+            nn.MaxPool2d(2)
+        )
+
+        self.classifier = nn.Sequential(
+            nn.Linear(16 * 7 * 7, 64),
+            nn.ReLU(inplace=True),
+            nn.Linear(64, 10)
+        )
+
+    def forward(self, x):
+        x = self.features(x)
+        x = x.view(x.size(0), -1)
+        x = self.classifier(x)
+        return x</code></pre>
+<hr>
+<h2 id="architecture-overview">Architecture Overview</h2>
+<p>The network can be represented as:</p>
+<pre class="text"><code>Input Image
+    │
+    │
+    ▼
+28 × 28 × 1
+    │
+    ▼
+Conv2D
+1 → 8 channels
+3 × 3 kernel
+    │
+    ▼
+ReLU
+    │
+    ▼
+MaxPool
+2 × 2
+    │
+    ▼
+14 × 14 × 8
+    │
+    ▼
+Conv2D
+8 → 16 channels
+3 × 3 kernel
+    │
+    ▼
+ReLU
+    │
+    ▼
+MaxPool
+2 × 2
+    │
+    ▼
+7 × 7 × 16
+    │
+    ▼
+Flatten
+    │
+    ▼
+784 features
+    │
+    ▼
+Linear
+784 → 64
+    │
+    ▼
+ReLU
+    │
+    ▼
+Linear
+64 → 10
+    │
+    ▼
+10 Output Logits
+    │
+    ▼
+Predicted Digit
+0 – 9</code></pre>
+<hr>
+<h2 id="layer-by-layer-explanation">Layer-by-Layer Explanation</h2>
+<h3 id="1-first-convolution-layer">1. First Convolution Layer</h3>
+<pre class="python"><code>nn.Conv2d(
+    1,
+    8,
+    kernel_size=3,
+    padding=1
+)</code></pre>
+<p>Parameters:</p>
+<pre class="text"><code>Input Channels  = 1
+Output Channels = 8
+Kernel Size     = 3 × 3
+Padding         = 1</code></pre>
+<p>The input MNIST image contains one grayscale channel:</p>
+<pre class="text"><code>1 × 28 × 28</code></pre>
+<p>The convolution creates 8 feature maps:</p>
+<pre class="text"><code>8 × 28 × 28</code></pre>
+<p>Because:</p>
+<pre class="text"><code>kernel_size = 3
+padding = 1</code></pre>
+<p>the spatial dimensions remain:</p>
+<pre class="text"><code>28 × 28</code></pre>
+<hr>
+<h2 id="what-does-convolution-do">What Does Convolution Do?</h2>
+<p>A convolution applies learnable filters to the image.</p>
+<p>For example, a filter may gradually learn to detect:</p>
+<pre class="text"><code>Edges
+Corners
+Curves
+Lines
+Digit strokes</code></pre>
+<p>The network learns these filters automatically during training.</p>
+<hr>
+<h2 id="2-relu-activation">2. ReLU Activation</h2>
+<pre class="python"><code>nn.ReLU(inplace=True)</code></pre>
+<p>ReLU means:</p>
+<blockquote>
+<p>Rectified Linear Unit</p>
+</blockquote>
+<p>The mathematical function is:</p>
+<pre class="text"><code>ReLU(x) = max(0, x)</code></pre>
+<p>Therefore:</p>
+<pre class="text"><code>Negative value → 0
+Positive value → unchanged</code></pre>
+<p>Example:</p>
+<pre class="text"><code>Input:
+[-3, -1, 0, 2, 5]
+
+ReLU:
+[ 0,  0, 0, 2, 5]</code></pre>
+<p>ReLU introduces non-linearity into the network.</p>
+<hr>
+<h2 id="3-max-pooling">3. Max Pooling</h2>
+<pre class="python"><code>nn.MaxPool2d(2)</code></pre>
+<p>This performs 2 × 2 max pooling.</p>
+<p>It reduces the spatial dimensions by a factor of 2.</p>
+<p>Before pooling:</p>
+<pre class="text"><code>8 × 28 × 28</code></pre>
+<p>After pooling:</p>
+<pre class="text"><code>8 × 14 × 14</code></pre>
+<p>Max pooling keeps the maximum value from each 2 × 2 region.</p>
+<p>It helps:</p>
+<ul>
+<li>Reduce computation</li>
+<li>Reduce spatial dimensions</li>
+<li>Preserve strong features</li>
+<li>Provide some translation robustness</li>
+</ul>
+<hr>
+<h2 id="second-convolution-layer">Second Convolution Layer</h2>
+<pre class="python"><code>nn.Conv2d(
+    8,
+    16,
+    kernel_size=3,
+    padding=1
+)</code></pre>
+<p>The second convolution receives:</p>
+<pre class="text"><code>8 feature maps</code></pre>
+<p>and produces:</p>
+<pre class="text"><code>16 feature maps</code></pre>
+<p>Before the second convolution:</p>
+<pre class="text"><code>8 × 14 × 14</code></pre>
+<p>After convolution:</p>
+<pre class="text"><code>16 × 14 × 14</code></pre>
+<hr>
+<h2 id="second-relu">Second ReLU</h2>
+<pre class="python"><code>nn.ReLU(inplace=True)</code></pre>
+<p>Again, ReLU introduces non-linearity.</p>
+<p>The network can now learn more complex patterns from the features produced by the first convolution.</p>
+<hr>
+<h2 id="second-max-pooling">Second Max Pooling</h2>
+<pre class="python"><code>nn.MaxPool2d(2)</code></pre>
+<p>The spatial dimensions are reduced:</p>
+<pre class="text"><code>16 × 14 × 14</code></pre>
+<p>to:</p>
+<pre class="text"><code>16 × 7 × 7</code></pre>
+<hr>
+<h2 id="flattening">Flattening</h2>
+<p>After the convolutional feature extractor:</p>
+<pre class="text"><code>16 × 7 × 7</code></pre>
+<p>The model uses:</p>
+<pre class="python"><code>x = x.view(x.size(0), -1)</code></pre>
+<p>This converts the feature maps into a one-dimensional vector.</p>
+<p>Calculation:</p>
+<pre class="text"><code>16 × 7 × 7 = 784</code></pre>
+<p>Therefore:</p>
+<pre class="text"><code>16 × 7 × 7</code></pre>
+<p>becomes:</p>
+<pre class="text"><code>784</code></pre>
+<p>features per image.</p>
+<p>For a batch of 64 images:</p>
+<pre class="text"><code>[64, 16, 7, 7]</code></pre>
+<p>becomes:</p>
+<pre class="text"><code>[64, 784]</code></pre>
+<hr>
+<h2 id="fully-connected-classifier">Fully Connected Classifier</h2>
+<p>The classifier is:</p>
+<pre class="python"><code>self.classifier = nn.Sequential(
+    nn.Linear(16 * 7 * 7, 64),
+    nn.ReLU(inplace=True),
+    nn.Linear(64, 10)
+)</code></pre>
+<hr>
+<h2 id="first-linear-layer">First Linear Layer</h2>
+<pre class="python"><code>nn.Linear(16 * 7 * 7, 64)</code></pre>
+<p>Since:</p>
+<pre class="text"><code>16 × 7 × 7 = 784</code></pre>
+<p>the layer is:</p>
+<pre class="text"><code>784 → 64</code></pre>
+<p>It takes 784 extracted features and learns how they contribute to digit classification.</p>
+<hr>
+<h2 id="classifier-relu">Classifier ReLU</h2>
+<pre class="python"><code>nn.ReLU(inplace=True)</code></pre>
+<p>This introduces another non-linear transformation.</p>
+<hr>
+<h2 id="output-layer">Output Layer</h2>
+<pre class="python"><code>nn.Linear(64, 10)</code></pre>
+<p>The final layer contains:</p>
+<pre class="text"><code>10 output neurons</code></pre>
+<p>because MNIST has 10 possible classes:</p>
+<pre class="text"><code>0
+1
+2
+3
+4
+5
+6
+7
+8
+9</code></pre>
+<p>The output is therefore:</p>
+<pre class="text"><code>10 logits</code></pre>
+<hr>
+<h2 id="logits">Logits</h2>
+<p>The final layer does not directly output probabilities.</p>
+<p>For example, it may produce:</p>
+<pre class="text"><code>[-2.1, -1.4, 0.5, -3.0, 1.2, -2.5, -1.0, 8.7, -2.2, -1.8]</code></pre>
+<p>The largest value is:</p>
+<pre class="text"><code>8.7</code></pre>
+<p>at index:</p>
+<pre class="text"><code>7</code></pre>
+<p>Therefore:</p>
+<pre class="text"><code>Predicted Digit = 7</code></pre>
+<hr>
+<h2 id="prediction">Prediction</h2>
+<p>The project uses:</p>
+<pre class="python"><code>predictions = outputs.argmax(dim=1)</code></pre>
+<p><code>argmax()</code> returns the index of the largest logit.</p>
+<p>For example:</p>
+<pre class="text"><code>Output:
+
+Digit:       0    1    2    3    4    5    6    7    8    9
+Logit:      -2.1 -1.4 0.5 -3.0 1.2 -2.5 -1.0 8.7 -2.2 -1.8
+
+                                      ↑
+                                   Maximum
+
+Prediction = 7</code></pre>
+<hr>
+<h2 id="loss-function">Loss Function</h2>
+<p>The project uses:</p>
+<pre class="python"><code>loss = nn.CrossEntropyLoss()</code></pre>
+<p>Cross-Entropy Loss is commonly used for multi-class classification.</p>
+<p>The model outputs:</p>
+<pre class="text"><code>10 logits</code></pre>
+<p>and the target is:</p>
+<pre class="text"><code>One integer class label</code></pre>
+<p>For example:</p>
+<pre class="text"><code>Output → 10 logits
+Label  → 7</code></pre>
+<hr>
+<h2 id="cross-entropy-concept">Cross-Entropy Concept</h2>
+<p>Conceptually, Cross-Entropy Loss encourages the model to assign a high probability to the correct class.</p>
+<p>For one sample:</p>
+<pre class="text"><code>Loss = -log(P(correct class))</code></pre>
+<p>If the model gives the correct class a high probability:</p>
+<pre class="text"><code>P(correct) → 1</code></pre>
+<p>then:</p>
+<pre class="text"><code>Loss → 0</code></pre>
+<p>If the model gives the correct class a low probability:</p>
+<pre class="text"><code>P(correct) → 0</code></pre>
+<p>then:</p>
+<pre class="text"><code>Loss → large</code></pre>
+<p>Therefore:</p>
+<pre class="text"><code>Better Prediction
+      ↓
+Lower Loss</code></pre>
+<hr>
+<h2 id="optimizer">Optimizer</h2>
+<p>The project uses:</p>
+<pre class="python"><code>optimizer = optim.Adam(
+    model.parameters(),
+    lr=0.001
+)</code></pre>
+<p>The optimizer is:</p>
+<blockquote>
+<p>Adam — Adaptive Moment Estimation</p>
+</blockquote>
+<p>Learning rate:</p>
+<pre class="text"><code>0.001</code></pre>
+<hr>
+<h2 id="what-does-the-optimizer-do">What Does the Optimizer Do?</h2>
+<p>During training:</p>
+<pre class="text"><code>Prediction
+    ↓
+Loss Calculation
+    ↓
+Backpropagation
+    ↓
+Gradients
+    ↓
+Adam Optimizer
+    ↓
+Update Model Parameters</code></pre>
+<p>The optimizer changes the model's weights to reduce the loss.</p>
+<hr>
+<h2 id="training-process">Training Process</h2>
+<p>The model is trained for:</p>
+<pre class="python"><code>epochs = 5</code></pre>
+<p>Each epoch processes the entire training dataset once.</p>
+<p>Since the training dataset contains approximately:</p>
+<pre class="text"><code>60,000 images</code></pre>
+<p>and batch size is:</p>
+<pre class="text"><code>64</code></pre>
+<p>the model performs roughly:</p>
+<pre class="text"><code>60,000 / 64
+≈ 938 batches</code></pre>
+<p>per epoch.</p>
+<p>Across 5 epochs, this is roughly:</p>
+<pre class="text"><code>938 × 5
+≈ 4,690 training batches</code></pre>
+<hr>
+<h2 id="training-loop">Training Loop</h2>
+<p>The training loop is:</p>
+<pre class="python"><code>for epoch in range(epochs):
+
+    model.train()
+
+    total_loss = 0
+
+    for images, labels in train_loader:
+
+        images, labels = images.to(device), labels.to(device)
+
+        optimizer.zero_grad()
+
+        outputs = model(images)
+
+        loss_value = loss(outputs, labels)
+
+        loss_value.backward()
+
+        optimizer.step()
+
+        total_loss += loss_value.item()</code></pre>
+<hr>
+<h2 id="training-loop-explained">Training Loop Explained</h2>
+<h3 id="step-1--training-mode">Step 1 — Training Mode</h3>
+<pre class="python"><code>model.train()</code></pre>
+<p>This tells PyTorch that the model is being trained.</p>
+<p>This becomes particularly important for layers such as:</p>
+<pre class="text"><code>Dropout
+BatchNorm</code></pre>
+<p>This particular CNN does not contain those layers, but using <code>model.train()</code> is still the correct training practice.</p>
+<hr>
+<h2 id="step-2--move-data-to-device">Step 2 — Move Data to Device</h2>
+<pre class="python"><code>images, labels = images.to(device), labels.to(device)</code></pre>
+<p>If CUDA is available:</p>
+<pre class="text"><code>Images → GPU
+Labels → GPU</code></pre>
+<p>This ensures the model and data are operating on the same device.</p>
+<hr>
+<h2 id="step-3--clear-gradients">Step 3 — Clear Gradients</h2>
+<pre class="python"><code>optimizer.zero_grad()</code></pre>
+<p>PyTorch accumulates gradients by default.</p>
+<p>Therefore, gradients from the previous batch need to be cleared before calculating new gradients.</p>
+<hr>
+<h2 id="step-4--forward-pass">Step 4 — Forward Pass</h2>
+<pre class="python"><code>outputs = model(images)</code></pre>
+<p>The images pass through:</p>
+<pre class="text"><code>Conv
+ ↓
+ReLU
+ ↓
+MaxPool
+ ↓
+Conv
+ ↓
+ReLU
+ ↓
+MaxPool
+ ↓
+Flatten
+ ↓
+Linear
+ ↓
+ReLU
+ ↓
+Linear</code></pre>
+<p>The result is:</p>
+<pre class="text"><code>10 logits per image</code></pre>
+<hr>
+<h2 id="step-5--calculate-loss">Step 5 — Calculate Loss</h2>
+<pre class="python"><code>loss_value = loss(outputs, labels)</code></pre>
+<p>The predictions are compared with the actual labels.</p>
+<p>Example:</p>
+<pre class="text"><code>Predicted → 7
+Actual    → 7
+
+Good prediction
+↓
+Lower loss</code></pre>
+<hr>
+<h2 id="step-6--backpropagation">Step 6 — Backpropagation</h2>
+<pre class="python"><code>loss_value.backward()</code></pre>
+<p>Backpropagation calculates gradients for the model's learnable parameters.</p>
+<p>Conceptually:</p>
+<pre class="text"><code>Loss
+ ↓
+Calculate Gradients
+ ↓
+Determine how each weight affected the error</code></pre>
+<hr>
+<h2 id="step-7--update-weights">Step 7 — Update Weights</h2>
+<pre class="python"><code>optimizer.step()</code></pre>
+<p>Adam uses the calculated gradients to update the model's parameters.</p>
+<p>The goal is:</p>
+<pre class="text"><code>Minimize Loss</code></pre>
+<hr>
+<h2 id="training-loss">Training Loss</h2>
+<p>The training results were:</p>
+<div class="wide-table" tabindex="0" role="region" aria-label="Scrollable data table"><table>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Epoch</th>
+<th style="text-align: right;">Training Loss</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">281.6750</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">84.0372</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">60.4121</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">47.7313</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">37.6779</td>
+</tr>
+</tbody>
+</table>
+</div><p>The loss decreased significantly:</p>
+<pre class="text"><code>Epoch 1
+281.6750
+
+       ↓
+
+Epoch 5
+37.6779</code></pre>
+<p>This indicates that the model was learning from the training data.</p>
+<hr>
+<h2 id="understanding-the-loss-values">Understanding the Loss Values</h2>
+<p>The code prints:</p>
+<pre class="python"><code>total_loss += loss_value.item()</code></pre>
+<p>and then:</p>
+<pre class="python"><code>print(
+    f"Epoch {epoch + 1}/{epochs}, "
+    f"Loss: {total_loss:.4f}"
+)</code></pre>
+<p>Therefore, the reported value is the <strong>sum of the batch losses across the epoch</strong>, not the average loss per batch.</p>
+<p>This is important when interpreting the numbers.</p>
+<p>The reported loss:</p>
+<pre class="text"><code>281.6750</code></pre>
+<p>should not be interpreted as:</p>
+<pre class="text"><code>Average loss = 281.6750</code></pre>
+<p>It is the accumulated batch loss according to the current implementation.</p>
+<p>A more comparable metric would be the average batch loss:</p>
+<pre class="python"><code>average_loss = total_loss / len(train_loader)</code></pre>
+<hr>
+<h2 id="model-evaluation">Model Evaluation</h2>
+<p>After training, the model is switched to evaluation mode:</p>
+<pre class="python"><code>model.eval()</code></pre>
+<p>Then gradients are disabled:</p>
+<pre class="python"><code>with torch.no_grad():</code></pre>
+<p>This is useful because gradients are not required during testing.</p>
+<p>It:</p>
+<ul>
+<li>Reduces memory usage</li>
+<li>Avoids unnecessary gradient calculations</li>
+<li>Makes inference more efficient</li>
+</ul>
+<hr>
+<h2 id="test-prediction">Test Prediction</h2>
+<p>For every test batch:</p>
+<pre class="python"><code>outputs = model(images)</code></pre>
+<p>The predicted class is obtained using:</p>
+<pre class="python"><code>predictions = outputs.argmax(dim=1)</code></pre>
+<p>Then predictions are compared with the actual labels:</p>
+<pre class="python"><code>predictions == labels</code></pre>
+<p>Correct predictions are counted using:</p>
+<pre class="python"><code>correct += (
+    predictions == labels
+).sum().item()</code></pre>
+<hr>
+<h2 id="accuracy-calculation">Accuracy Calculation</h2>
+<p>The final accuracy is calculated using:</p>
+<pre class="python"><code>100 * correct / total</code></pre>
+<p>The project achieved:</p>
+<pre class="text"><code>Accuracy on the test set: 98.65%</code></pre>
+<p>Therefore:</p>
+<pre class="text"><code>Test Accuracy = 98.65%</code></pre>
+<hr>
+<h2 id="what-does-9865-accuracy-mean">What Does 98.65% Accuracy Mean?</h2>
+<p>Accuracy is:</p>
+<pre class="text"><code>Correct Predictions
+──────────────────── × 100
+Total Predictions</code></pre>
+<p>For example, if the model correctly classifies approximately 9,865 out of 10,000 test images:</p>
+<pre class="text"><code>9,865
+────── × 100
+10,000</code></pre>
+<p>would be:</p>
+<pre class="text"><code>98.65%</code></pre>
+<p>Therefore, approximately:</p>
+<pre class="text"><code>98.65% → Correct
+1.35%  → Incorrect</code></pre>
+<p>The exact count should be taken from the runtime values of <code>correct</code> and <code>total</code> rather than inferred solely from the rounded percentage.</p>
+<hr>
+<h2 id="final-model-performance">Final Model Performance</h2>
+<div class="wide-table" tabindex="0" role="region" aria-label="Scrollable data table"><table>
+<thead>
+<tr class="header">
+<th>Metric</th>
+<th style="text-align: right;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dataset</td>
+<td style="text-align: right;">MNIST</td>
+</tr>
+<tr class="even">
+<td>Problem</td>
+<td style="text-align: right;">Image Classification</td>
+</tr>
+<tr class="odd">
+<td>Classes</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="even">
+<td>Model</td>
+<td style="text-align: right;">Custom CNN</td>
+</tr>
+<tr class="odd">
+<td>Epochs</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr class="even">
+<td>Batch Size</td>
+<td style="text-align: right;">64</td>
+</tr>
+<tr class="odd">
+<td>Optimizer</td>
+<td style="text-align: right;">Adam</td>
+</tr>
+<tr class="even">
+<td>Learning Rate</td>
+<td style="text-align: right;">0.001</td>
+</tr>
+<tr class="odd">
+<td>Loss Function</td>
+<td style="text-align: right;">CrossEntropyLoss</td>
+</tr>
+<tr class="even">
+<td>Device</td>
+<td style="text-align: right;">CUDA</td>
+</tr>
+<tr class="odd">
+<td>Test Accuracy</td>
+<td style="text-align: right;"><strong>98.65%</strong></td>
+</tr>
+</tbody>
+</table>
+</div><hr>
+<h2 id="saving-the-model">Saving the Model</h2>
+<p>The trained model is saved using:</p>
+<pre class="python"><code>torch.save(
+    model.state_dict(),
+    'simpleCNN_mnist.pth'
+)</code></pre>
+<p>The output file is:</p>
+<pre class="text"><code>simpleCNN_mnist.pth</code></pre>
+<hr>
+<h2 id="what-is-state_dict">What Is <code>state_dict()</code>?</h2>
+<p>A PyTorch model contains learnable parameters such as:</p>
+<pre class="text"><code>Weights
+Biases</code></pre>
+<p><code>state_dict()</code> contains these learned parameters.</p>
+<p>Instead of saving the entire Python object, this project saves the model's learned weights.</p>
+<hr>
+<h2 id="loading-the-model-later">Loading the Model Later</h2>
+<p>To load the trained model:</p>
+<pre class="python"><code>model = simpleCNN().to(device)
+
+model.load_state_dict(
+    torch.load(
+        'simpleCNN_mnist.pth',
+        map_location=device
+    )
+)
+
+model.eval()</code></pre>
+<p>The architecture must match the architecture used during training.</p>
+<hr>
+<h2 id="prediction-visualization">Prediction Visualization</h2>
+<p>The project displays an image from the test batch:</p>
+<pre class="python"><code>plt.imshow(
+    images[0].cpu().squeeze(),
+    cmap='gray'
+)
+
+plt.title(
+    f"Predicted: {predictions[0].item()}"
+)
+
+plt.axis('off')
+plt.show()</code></pre>
+<hr>
+<h2 id="why-cpu">Why <code>.cpu()</code>?</h2>
+<p>If the tensor is stored on the GPU:</p>
+<pre class="text"><code>CUDA Tensor</code></pre>
+<p>Matplotlib generally requires the data to be moved to CPU memory.</p>
+<p>Therefore:</p>
+<pre class="python"><code>images[0].cpu()</code></pre>
+<p>moves the image tensor from:</p>
+<pre class="text"><code>GPU → CPU</code></pre>
+<hr>
+<h2 id="why-squeeze">Why <code>.squeeze()</code>?</h2>
+<p>The image originally has a channel dimension:</p>
+<pre class="text"><code>1 × 28 × 28</code></pre>
+<p>For visualization, we want:</p>
+<pre class="text"><code>28 × 28</code></pre>
+<p>Therefore:</p>
+<pre class="python"><code>.squeeze()</code></pre>
+<p>removes dimensions of size 1.</p>
+<hr>
+<h2 id="prediction-example">Prediction Example</h2>
+<p>The project visualizes a handwritten digit and displays:</p>
+<pre class="text"><code>Predicted: &lt;digit&gt;</code></pre>
+<p>The visualization helps verify that the model's prediction corresponds to the displayed image.</p>
+<p>You can add the generated screenshot to your repository, for example:</p>
+<pre class="text"><code>images/
+└── prediction.png</code></pre>
+<p>Then display it in this README using:</p>
+<pre class="markdown"><code>![MNIST Prediction](images/prediction.png)</code></pre>
+<hr>
+<h2 id="cnn-vs-snn--important-note">CNN vs SNN — Important Note</h2>
+<p>The project folder may be named:</p>
+<pre class="text"><code>snn_vision</code></pre>
+<p>However, based on the provided implementation, this model is a:</p>
+<blockquote>
+<p><strong>Conventional Convolutional Neural Network (CNN)</strong></p>
+</blockquote>
+<p>It is <strong>not currently a Spiking Neural Network (SNN)</strong>.</p>
+<p>The code uses:</p>
+<pre class="python"><code>nn.Conv2d
+nn.ReLU
+nn.MaxPool2d
+nn.Linear</code></pre>
+<p>A typical SNN implementation would additionally involve concepts such as:</p>
+<pre class="text"><code>Spiking Neurons
+Membrane Potential
+Spike Generation
+Discrete Timesteps
+Surrogate Gradients
+Spike Trains</code></pre>
+<p>None of these are present in the provided implementation.</p>
+<p>Therefore, the technically correct description of this project is:</p>
+<pre class="text"><code>MNIST Image Classification
+using a Convolutional Neural Network
+implemented in PyTorch</code></pre>
+<p>If the goal of the project is specifically to learn <strong>SNN-based computer vision</strong>, this CNN can serve as a useful baseline for comparison against a future SNN implementation.</p>
+<hr>
+<h2 id="cnn-feature-extraction">CNN Feature Extraction</h2>
+<p>The network can conceptually be divided into two parts:</p>
+<pre class="text"><code>                CNN
+                 │
+       ┌─────────┴─────────┐
+       │                   │
+       ▼                   ▼
+ Feature Extractor     Classifier
+       │                   │
+       ▼                   ▼
+ Conv + ReLU + Pool    Linear + ReLU
+ Conv + ReLU + Pool    Linear
+       │                   │
+       └─────────┬─────────┘
+                 ▼
+             10 Classes</code></pre>
+<p>The convolutional layers learn visual features.</p>
+<p>The fully connected layers use those features for classification.</p>
+<hr>
+<h2 id="tensor-shape-flow">Tensor Shape Flow</h2>
+<p>One of the most important parts of understanding CNNs is tracking tensor dimensions.</p>
+<p>The input:</p>
+<pre class="text"><code>[Batch, 1, 28, 28]</code></pre>
+<p>After first convolution:</p>
+<pre class="text"><code>[Batch, 8, 28, 28]</code></pre>
+<p>After first max pooling:</p>
+<pre class="text"><code>[Batch, 8, 14, 14]</code></pre>
+<p>After second convolution:</p>
+<pre class="text"><code>[Batch, 16, 14, 14]</code></pre>
+<p>After second max pooling:</p>
+<pre class="text"><code>[Batch, 16, 7, 7]</code></pre>
+<p>After flattening:</p>
+<pre class="text"><code>[Batch, 784]</code></pre>
+<p>After first Linear layer:</p>
+<pre class="text"><code>[Batch, 64]</code></pre>
+<p>After final Linear layer:</p>
+<pre class="text"><code>[Batch, 10]</code></pre>
+<p>Therefore:</p>
+<pre class="text"><code>1 × 28 × 28
+      ↓
+8 × 28 × 28
+      ↓
+8 × 14 × 14
+      ↓
+16 × 14 × 14
+      ↓
+16 × 7 × 7
+      ↓
+784
+      ↓
+64
+      ↓
+10</code></pre>
+<hr>
+<h2 id="number-of-trainable-parameters">Number of Trainable Parameters</h2>
+<p>The model contains learnable parameters in its convolutional and linear layers.</p>
+<h3 id="first-convolution">First Convolution</h3>
+<pre class="text"><code>Input Channels = 1
+Output Channels = 8
+Kernel = 3 × 3</code></pre>
+<p>Weights:</p>
+<pre class="text"><code>8 × 1 × 3 × 3 = 72</code></pre>
+<p>Bias:</p>
+<pre class="text"><code>8</code></pre>
+<p>Total:</p>
+<pre class="text"><code>80</code></pre>
+<hr>
+<h3 id="second-convolution">Second Convolution</h3>
+<pre class="text"><code>Input Channels = 8
+Output Channels = 16
+Kernel = 3 × 3</code></pre>
+<p>Weights:</p>
+<pre class="text"><code>16 × 8 × 3 × 3 = 1152</code></pre>
+<p>Bias:</p>
+<pre class="text"><code>16</code></pre>
+<p>Total:</p>
+<pre class="text"><code>1168</code></pre>
+<hr>
+<h3 id="first-linear-layer-1">First Linear Layer</h3>
+<p>Input:</p>
+<pre class="text"><code>784</code></pre>
+<p>Output:</p>
+<pre class="text"><code>64</code></pre>
+<p>Weights:</p>
+<pre class="text"><code>784 × 64 = 50,176</code></pre>
+<p>Bias:</p>
+<pre class="text"><code>64</code></pre>
+<p>Total:</p>
+<pre class="text"><code>50,240</code></pre>
+<hr>
+<h3 id="final-linear-layer">Final Linear Layer</h3>
+<p>Input:</p>
+<pre class="text"><code>64</code></pre>
+<p>Output:</p>
+<pre class="text"><code>10</code></pre>
+<p>Weights:</p>
+<pre class="text"><code>64 × 10 = 640</code></pre>
+<p>Bias:</p>
+<pre class="text"><code>10</code></pre>
+<p>Total:</p>
+<pre class="text"><code>650</code></pre>
+<hr>
+<h2 id="total-trainable-parameters">Total Trainable Parameters</h2>
+<p>Therefore:</p>
+<pre class="text"><code>First Conv       = 80
+Second Conv      = 1,168
+First Linear     = 50,240
+Final Linear     = 650
+--------------------------------
+Total            = 52,138</code></pre>
+<p>The network has approximately:</p>
+<pre class="text"><code>52.1K trainable parameters</code></pre>
+<p>This is a relatively small CNN, which makes it suitable for learning and experimentation.</p>
+<hr>
+<h2 id="training-loss-trend">Training Loss Trend</h2>
+<p>The reported loss decreases across the five epochs:</p>
+<pre class="text"><code>281.6750
+    ↓
+84.0372
+    ↓
+60.4121
+    ↓
+47.7313
+    ↓
+37.6779</code></pre>
+<p>This generally indicates successful optimization.</p>
+<p>However, training loss alone does not tell us whether the model generalizes well.</p>
+<p>For that reason, test-set evaluation is important.</p>
+<hr>
+<h2 id="loss-vs-accuracy">Loss vs Accuracy</h2>
+<p>Loss and accuracy measure different things.</p>
+<h3 id="loss">Loss</h3>
+<p>Loss measures how wrong the model's predictions are according to the chosen objective function.</p>
+<p>This project uses:</p>
+<pre class="text"><code>CrossEntropyLoss</code></pre>
+<h3 id="accuracy">Accuracy</h3>
+<p>Accuracy measures:</p>
+<pre class="text"><code>How many predictions are exactly correct</code></pre>
+<p>A model can sometimes have:</p>
+<pre class="text"><code>Lower Loss</code></pre>
+<p>without a large increase in:</p>
+<pre class="text"><code>Accuracy</code></pre>
+<p>because the model can become more confident in predictions that were already correct.</p>
+<p>Therefore, both training loss and validation/test performance should be monitored.</p>
+<hr>
+<h2 id="current-evaluation-limitation">Current Evaluation Limitation</h2>
+<p>The current implementation evaluates only:</p>
+<pre class="text"><code>Test Accuracy</code></pre>
+<p>It does not calculate:</p>
+<pre class="text"><code>Test Loss
+Precision
+Recall
+F1 Score
+Confusion Matrix
+Per-Class Accuracy</code></pre>
+<p>For a more complete Computer Vision evaluation, these metrics can be added.</p>
+<hr>
+<h2 id="recommended-future-evaluation">Recommended Future Evaluation</h2>
+<p>A more complete evaluation pipeline could include:</p>
+<pre class="text"><code>Accuracy
+    ↓
+Confusion Matrix
+    ↓
+Precision
+    ↓
+Recall
+    ↓
+F1 Score
+    ↓
+Per-Class Accuracy</code></pre>
+<p>For MNIST, a confusion matrix can help identify which digits the model confuses most frequently.</p>
+<p>For example:</p>
+<pre class="text"><code>3 ↔ 5
+4 ↔ 9
+7 ↔ 1</code></pre>
+<p>The actual confusion patterns should be calculated from the trained model rather than assumed.</p>
+<hr>
+<h2 id="possible-improvements">Possible Improvements</h2>
+<p>The current CNN achieves:</p>
+<pre class="text"><code>98.65% test accuracy</code></pre>
+<p>after only:</p>
+<pre class="text"><code>5 epochs</code></pre>
+<p>Possible improvements include:</p>
+<h4 id="1-increase-training-epochs">1. Increase Training Epochs</h4>
+<p>Try:</p>
+<pre class="text"><code>10
+15
+20</code></pre>
+<p>epochs.</p>
+<p>However, more epochs do not automatically guarantee better test performance.</p>
+<hr>
+<h4 id="2-add-batch-normalization">2. Add Batch Normalization</h4>
+<p>Example:</p>
+<pre class="python"><code>nn.BatchNorm2d(8)</code></pre>
+<p>Batch normalization can help stabilize training.</p>
+<hr>
+<h4 id="3-add-dropout">3. Add Dropout</h4>
+<p>Example:</p>
+<pre class="python"><code>nn.Dropout(0.5)</code></pre>
+<p>Dropout can help reduce overfitting.</p>
+<hr>
+<h4 id="4-data-augmentation">4. Data Augmentation</h4>
+<p>For image classification, transformations such as:</p>
+<pre class="text"><code>Random Rotation
+Random Affine
+Random Crop</code></pre>
+<p>can be experimented with.</p>
+<p>However, augmentation should preserve the identity of the digit.</p>
+<hr>
+<h4 id="5-learning-rate-experiments">5. Learning Rate Experiments</h4>
+<p>Current:</p>
+<pre class="text"><code>0.001</code></pre>
+<p>Possible experiments:</p>
+<pre class="text"><code>0.0001
+0.0005
+0.001
+0.005</code></pre>
+<p>The best value should be selected based on validation performance.</p>
+<hr>
+<h4 id="6-model-architecture-improvements">6. Model Architecture Improvements</h4>
+<p>The network could be expanded:</p>
+<pre class="text"><code>1 → 16 → 32 → 64</code></pre>
+<p>instead of:</p>
+<pre class="text"><code>1 → 8 → 16</code></pre>
+<p>However, increasing model size also increases computational cost and the number of parameters.</p>
+<hr>
+<h2 id="cnn-baseline-for-future-snn-experiments">CNN Baseline for Future SNN Experiments</h2>
+<p>If the ultimate objective is to study:</p>
+<blockquote>
+<p><strong>Spiking Neural Networks for Vision</strong></p>
+</blockquote>
+<p>this CNN is a useful baseline.</p>
+<p>You can compare:</p>
+<pre class="text"><code>                  MNIST
+                    │
+          ┌─────────┴─────────┐
+          ▼                   ▼
+      Standard CNN          SNN
+          │                   │
+          ▼                   ▼
+     Accuracy              Accuracy
+          │                   │
+          ▼                   ▼
+   Training Time          Training Time
+          │                   │
+          ▼                   ▼
+    Parameters             Parameters
+          │                   │
+          ▼                   ▼
+     Energy Cost            Energy Cost</code></pre>
+<p>A future SNN implementation could replace conventional ReLU activations with spiking neuron models and process inputs across discrete timesteps.</p>
+<p>This would allow a meaningful comparison between conventional Deep Learning and neuromorphic/spiking approaches.</p>
+<hr>
+<h2 id="file_folder-recommended-project-structure">📁 Recommended Project Structure</h2>
+<p>A clean GitHub structure could be:</p>
+<pre class="text"><code>snn_vision/
+│
+├── data/
+│   └── MNIST/
+│
+├── images/
+│   └── prediction.png
+│
+├── simpleCNN_mnist.pth
+│
+├── mnist_cnn.ipynb
+│
+├── README.md
+│
+├── requirements.txt
+│
+└── .gitignore</code></pre>
+<hr>
+<h2 id="package-requirements">📦 Requirements</h2>
+<p>Example <code>requirements.txt</code>:</p>
+<pre class="text"><code>torch
+torchvision
+matplotlib</code></pre>
+<p>If CUDA-specific PyTorch installation is required, the correct PyTorch build should be selected according to the installed NVIDIA driver and CUDA compatibility.</p>
+<hr>
+<h2 id="how-to-run">How to Run</h2>
+<h3 id="step-1--clone-the-repository">Step 1 — Clone the Repository</h3>
+<pre class="bash"><code>git clone &lt;your-repository-url&gt;</code></pre>
+<h3 id="step-2--navigate-to-the-project">Step 2 — Navigate to the Project</h3>
+<pre class="bash"><code>cd snn_vision</code></pre>
+<h3 id="step-3--install-dependencies">Step 3 — Install Dependencies</h3>
+<pre class="bash"><code>pip install torch torchvision matplotlib</code></pre>
+<h3 id="step-4--run-the-notebook">Step 4 — Run the Notebook</h3>
+<p>Open the notebook in:</p>
+<pre class="text"><code>Jupyter Notebook</code></pre>
+<p>or:</p>
+<pre class="text"><code>VS Code</code></pre>
+<p>Run the cells sequentially.</p>
+<p>The MNIST dataset will automatically download into:</p>
+<pre class="text"><code>./data</code></pre>
+<hr>
+<h2 id="generated-model">Generated Model</h2>
+<p>After training, the following model file is created:</p>
+<pre class="text"><code>simpleCNN_mnist.pth</code></pre>
+<p>This file contains the learned weights of the CNN.</p>
+<hr>
+<h2 id="results">Results</h2>
+<p>The model produced the following training results:</p>
+<pre class="text"><code>Epoch 1/5, Loss: 281.6750
+Epoch 2/5, Loss: 84.0372
+Epoch 3/5, Loss: 60.4121
+Epoch 4/5, Loss: 47.7313
+Epoch 5/5, Loss: 37.6779</code></pre>
+<p>Final test performance:</p>
+<pre class="text"><code>Accuracy on the test set: 98.65%</code></pre>
+<p>Model status:</p>
+<pre class="text"><code>Model saved successfully. ✅</code></pre>
+<hr>
+<h2 id="final-results-summary">Final Results Summary</h2>
+<div class="wide-table" tabindex="0" role="region" aria-label="Scrollable data table"><table>
+<thead>
+<tr class="header">
+<th>Category</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dataset</td>
+<td>MNIST</td>
+</tr>
+<tr class="even">
+<td>Task</td>
+<td>Handwritten Digit Classification</td>
+</tr>
+<tr class="odd">
+<td>Input Size</td>
+<td>28 × 28</td>
+</tr>
+<tr class="even">
+<td>Channels</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Number of Classes</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>Architecture</td>
+<td>CNN</td>
+</tr>
+<tr class="odd">
+<td>Conv Layers</td>
+<td>2</td>
+</tr>
+<tr class="even">
+<td>Fully Connected Layers</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td>Activation</td>
+<td>ReLU</td>
+</tr>
+<tr class="even">
+<td>Pooling</td>
+<td>Max Pooling</td>
+</tr>
+<tr class="odd">
+<td>Optimizer</td>
+<td>Adam</td>
+</tr>
+<tr class="even">
+<td>Learning Rate</td>
+<td>0.001</td>
+</tr>
+<tr class="odd">
+<td>Loss</td>
+<td>CrossEntropyLoss</td>
+</tr>
+<tr class="even">
+<td>Batch Size</td>
+<td>64</td>
+</tr>
+<tr class="odd">
+<td>Epochs</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Device</td>
+<td>CUDA</td>
+</tr>
+<tr class="odd">
+<td>Trainable Parameters</td>
+<td>52,138</td>
+</tr>
+<tr class="even">
+<td>Test Accuracy</td>
+<td><strong>98.65%</strong></td>
+</tr>
+<tr class="odd">
+<td>Saved Model</td>
+<td><code>simpleCNN_mnist.pth</code></td>
+</tr>
+</tbody>
+</table>
+</div><hr>
+<h2 id="key-deep-learning-concepts-demonstrated">Key Deep Learning Concepts Demonstrated</h2>
+<p>This project demonstrates practical understanding of:</p>
+<ul>
+<li>PyTorch</li>
+<li>Tensor operations</li>
+<li>CUDA acceleration</li>
+<li>MNIST</li>
+<li>Computer Vision</li>
+<li>CNNs</li>
+<li>Convolution</li>
+<li>Feature extraction</li>
+<li>ReLU activation</li>
+<li>Max pooling</li>
+<li>Flattening</li>
+<li>Fully connected layers</li>
+<li>Logits</li>
+<li>Cross-Entropy Loss</li>
+<li>Backpropagation</li>
+<li>Gradient descent</li>
+<li>Adam optimizer</li>
+<li>Learning rate</li>
+<li>Mini-batch training</li>
+<li>Epochs</li>
+<li>Model evaluation</li>
+<li>Classification accuracy</li>
+<li>Model serialization</li>
+<li>GPU inference</li>
+<li>Image visualization</li>
+</ul>
+<hr>
+<h2 id="what-i-learned-from-this-project">What I Learned From This Project</h2>
+<p>The project demonstrates the fundamental workflow of training a Computer Vision model:</p>
+<pre class="text"><code>Raw Images
+     ↓
+Tensor Conversion
+     ↓
+Batching
+     ↓
+CNN Feature Extraction
+     ↓
+Classification
+     ↓
+Loss Calculation
+     ↓
+Backpropagation
+     ↓
+Parameter Update
+     ↓
+Repeated Training
+     ↓
+Testing
+     ↓
+Prediction</code></pre>
+<p>The key idea behind CNN-based image classification is that the network automatically learns useful visual features rather than requiring us to manually define features.</p>
+<p>The early convolutional layers can learn simple visual patterns, while deeper layers combine those patterns into more useful representations for classification.</p>
+<hr>
+<h2 id="important-technical-notes">Important Technical Notes</h2>
+<h4 id="1-this-is-a-cnn-not-an-snn">1. This is a CNN, not an SNN</h4>
+<p>Although the project may be part of a repository named:</p>
+<pre class="text"><code>snn_vision</code></pre>
+<p>the provided model is a conventional CNN.</p>
+<p>There are no spiking neuron layers or temporal spike-processing mechanisms in the current implementation.</p>
+<hr>
+<h4 id="2-accuracy-is-appropriate-here">2. Accuracy Is Appropriate Here</h4>
+<p>Unlike regression projects where metrics such as R² are commonly used, this project is a classification problem.</p>
+<p>Therefore:</p>
+<pre class="text"><code>Accuracy = Appropriate Metric</code></pre>
+<p>The model achieved:</p>
+<pre class="text"><code>98.65% Test Accuracy</code></pre>
+<hr>
+<h4 id="3-training-loss-is-accumulated">3. Training Loss Is Accumulated</h4>
+<p>The code currently reports:</p>
+<pre class="python"><code>total_loss += loss_value.item()</code></pre>
+<p>so the printed loss is the sum of batch losses.</p>
+<p>For an average loss, use:</p>
+<pre class="python"><code>average_loss = total_loss / len(train_loader)</code></pre>
+<hr>
+<h4 id="4-test-accuracy-does-not-guarantee-perfect-generalization">4. Test Accuracy Does Not Guarantee Perfect Generalization</h4>
+<p>A 98.65% test accuracy is excellent for this small CNN on MNIST, but it does not mean the model will achieve the same performance on:</p>
+<pre class="text"><code>Real handwritten images
+Different image sizes
+Different backgrounds
+Different writing styles
+Camera photographs
+Scanned documents</code></pre>
+<p>MNIST is a relatively clean benchmark dataset.</p>
+<hr>
+<h2 id="future-roadmap">Future Roadmap</h2>
+<pre class="text"><code>                    Current CNN
+                         │
+                         ▼
+                  98.65% Accuracy
+                         │
+            ┌────────────┴────────────┐
+            ▼                         ▼
+      Improve CNN                Build SNN
+            │                         │
+            ▼                         ▼
+     BatchNorm                  Spiking Neurons
+     Dropout                    Timesteps
+     Augmentation               Membrane Potential
+     More Layers                Surrogate Gradient
+            │                         │
+            └────────────┬────────────┘
+                         ▼
+                   Model Comparison
+                         │
+          ┌──────────────┼──────────────┐
+          ▼              ▼              ▼
+       Accuracy       Efficiency       Energy
+          │              │              │
+          └──────────────┼──────────────┘
+                         ▼
+                Vision Model Analysis</code></pre>
+<hr>
+<h2 id="conclusion">Conclusion</h2>
+<p>This project implements a lightweight Convolutional Neural Network using PyTorch for handwritten digit classification on MNIST.</p>
+<p>The network consists of:</p>
+<pre class="text"><code>2 Convolutional Layers
+        +
+2 Max Pooling Layers
+        +
+2 Fully Connected Layers
+        +
+ReLU Activations</code></pre>
+<p>The model was trained using:</p>
+<pre class="text"><code>Optimizer      → Adam
+Learning Rate  → 0.001
+Loss Function  → CrossEntropyLoss
+Batch Size     → 64
+Epochs         → 5</code></pre>
+<p>The model achieved:</p>
+<h2 id="9865-test-accuracy">98.65% Test Accuracy</h2>
+<p>with approximately:</p>
+<pre class="text"><code>52,138 trainable parameters</code></pre>
+<p>The trained model was saved as:</p>
+<pre class="text"><code>simpleCNN_mnist.pth</code></pre>
+<p>This project provides a strong foundation for moving from conventional CNN-based Computer Vision toward <strong>Spiking Neural Networks (SNNs)</strong> and neuromorphic vision systems.</p>
+<hr>
+<h2 id="project-information">Project Information</h2>
+<div class="wide-table" tabindex="0" role="region" aria-label="Scrollable data table"><table>
+<thead>
+<tr class="header">
+<th>Information</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Project</td>
+<td>MNIST Digit Classification</td>
+</tr>
+<tr class="even">
+<td>Domain</td>
+<td>Computer Vision</td>
+</tr>
+<tr class="odd">
+<td>Framework</td>
+<td>PyTorch</td>
+</tr>
+<tr class="even">
+<td>Dataset</td>
+<td>MNIST</td>
+</tr>
+<tr class="odd">
+<td>Model</td>
+<td>Custom CNN</td>
+</tr>
+<tr class="even">
+<td>Hardware</td>
+<td>CUDA GPU</td>
+</tr>
+<tr class="odd">
+<td>Epochs</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td>Batch Size</td>
+<td>64</td>
+</tr>
+<tr class="odd">
+<td>Optimizer</td>
+<td>Adam</td>
+</tr>
+<tr class="even">
+<td>Learning Rate</td>
+<td>0.001</td>
+</tr>
+<tr class="odd">
+<td>Loss Function</td>
+<td>CrossEntropyLoss</td>
+</tr>
+<tr class="even">
+<td>Test Accuracy</td>
+<td><strong>98.65%</strong></td>
+</tr>
+<tr class="odd">
+<td>Parameters</td>
+<td><strong>52,138</strong></td>
+</tr>
+<tr class="even">
+<td>Model File</td>
+<td><code>simpleCNN_mnist.pth</code></td>
+</tr>
+<tr class="odd">
+<td>Status</td>
+<td>✅ Completed</td>
+</tr>
+</tbody>
+</table>
+</div><hr>
+<h3 id="project-status">Project Status</h3>
+<pre class="text"><code>✅ Dataset Loaded
+✅ GPU Acceleration
+✅ CNN Implemented
+✅ Model Trained
+✅ Model Evaluated
+✅ 98.65% Test Accuracy
+✅ Model Saved
+✅ Prediction Visualized</code></pre>
+<p>Niraj Singh</p>
+</article><details class="project-note"><summary>Portfolio notes</summary><section class="entry" id="s0"><h2>A spatial model</h2><p>Handwritten threes can differ in width, slant, and stroke position. Convolutional filters look for local patterns across different parts of a 28 × 28 image. A classifier then maps the learned features to one of ten digits.</p></section><section class="entry" id="s1"><h2>Training and evaluation</h2><p>Torchvision supplies separate training and test sets. A DataLoader batches images for the training loop, with CUDA acceleration available. The project README reports 98.65% test accuracy after five epochs. This result describes that run on MNIST.</p></section><section class="entry" id="s2"><h2>Connection to the baseline</h2><p>The fully connected project flattens each image first. This implementation retains the image grid through its convolutional layers. The two notebooks make that architectural choice visible from input tensor to prediction.</p></section></details><div class="article-end"><a href="#main">Back to top</a><a href="projects.html">All projects</a></div></div></div></main>
+<footer class="wrap"><span>© 2026 Niraj Singh</span><div><a href="contact.html">Contact</a> · <a href="https://github.com/ImNirajsingh">GitHub</a> · <a href="https://www.linkedin.com/in/infoniraj/">LinkedIn</a></div></footer>
+</body>
+</html>

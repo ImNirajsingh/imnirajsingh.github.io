@@ -1,0 +1,2470 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A video and meeting assistant that turns recordings into searchable transcripts, meeting notes, decisions, and follow-up actions.">
+<title>VidIntel | Niraj Singh</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav"><a class="brand" href="index.html"><b>NS</b> Niraj Singh</a><nav aria-label="Primary"><a href="projects.html" aria-current="page">Projects</a><a href="about.html">About</a><a href="education.html">Education</a><a href="skills.html">Skills &amp; tools</a><a href="contact.html">Contact</a></nav><a class="resume" href="Niraj-Singh-Resume.pdf" download>Download CV</a></div></header>
+<main id="main"><div class="casehead wrap"><a class="crumb" href="projects.html">Projects</a> / <a class="crumb" href="projects.html#applied-ai">Applied AI</a><h1>VidIntel<span>.</span></h1><p class="deck">A video and meeting assistant that turns recordings into searchable transcripts, meeting notes, decisions, and follow-up actions.</p></div><div class="wrap reader doc-reader"><aside class="rail docrail"><div class="article-index"><b>Contents</b><nav aria-label="Article contents"><a href="#vidintel--ai-video-intelligence--rag-assistant">VidIntel : AI Video Intelligence &amp; RAG Assistant</a><a href="#project-overview">Project Overview</a><a href="#main-objectives">Main Objectives</a><a href="#key-ai-concepts-used">Key AI Concepts Used</a><a href="#technology-stack">Technology Stack</a><a href="#file_folder-project-structure">📁 Project Structure</a><a href="#component-architecture">Component Architecture</a><a href="#open_file_folder-module-1--utilsaudio_processorpy">📂 Module 1 — utils/audio_processor.py</a><a href="#youtube-audio-download">YouTube Audio Download</a><a href="#why-yt-dlp">Why yt-dlp?</a><a href="#browser-cookie-support">Browser Cookie Support</a><a href="#local-file-processing">Local File Processing</a><a href="#why-mono-audio">Why Mono Audio?</a><a href="#why-16-khz">Why 16 kHz?</a><a href="#audio-chunking">Audio Chunking</a><a href="#why-chunk-long-audio">Why Chunk Long Audio?</a><a href="#open_file_folder-process_input">📂 process_input()</a><a href="#module-2--coretranscriberpy">Module 2 — core/transcriber.py</a><a href="#whisper">Whisper</a><a href="#gear-whisper-model-loading">⚙️ Whisper Model Loading</a><a href="#whisper-transcription">Whisper Transcription</a><a href="#language-routing">Language Routing</a><a href="#uk-english-mode">🇬🇧 English Mode</a><a href="#india-hinglish-mode">🇮🇳 Hinglish Mode</a><a href="#sarvam-api-audio-limitation">Sarvam API Audio Limitation</a><a href="#sarvam-processing-flow">Sarvam Processing Flow</a><a href="#pencil-full-transcription">📝 Full Transcription</a><a href="#books-module-3--coresummerizedpy">📚 Module 3 — core/summerized.py</a><a href="#summary-chunking">Summary Chunking</a><a href="#why-use-chunking-for-summarization">Why Use Chunking for Summarization?</a><a href="#map-phase">Map Phase</a><a href="#reduce-phase">Reduce Phase</a><a href="#automatic-title-generation">Automatic Title Generation</a><a href="#module-4--coreextractorpy">Module 4 — core/extractor.py</a><a href="#common-llm-chain">Common LLM Chain</a><a href="#white_check_mark-action-item-extraction">✅ Action Item Extraction</a><a href="#pushpin-example-action-item-structure">📌 Example Action Item Structure</a><a href="#key-key-decision-extraction">🔑 Key Decision Extraction</a><a href="#open-question-extraction">Open Question Extraction</a><a href="#why-information-extraction-is-useful">Why Information Extraction Is Useful</a><a href="#module-5--corevector_storepy">Module 5 — core/vector_store.py</a><a href="#embedding-model">Embedding Model</a><a href="#why-embeddings">Why Embeddings?</a><a href="#vector-store-configuration">Vector Store Configuration</a><a href="#rag-chunking">RAG Chunking</a><a href="#why-chunk-overlap">Why Chunk Overlap?</a><a href="#page_facing_up-langchain-documents">📄 LangChain Documents</a><a href="#building-the-vector-store">Building the Vector Store</a><a href="#persistent-vector-database">Persistent Vector Database</a><a href="#retriever">Retriever</a><a href="#why-top-k-retrieval">Why Top-K Retrieval?</a><a href="#robot-module-6--corerag_enginepy">🤖 Module 6 — core/rag_engine.py</a><a href="#rag-architecture">RAG Architecture</a><a href="#building-the-rag-chain">Building the RAG Chain</a><a href="#llm-used">LLM Used</a><a href="#hallucination-control">Hallucination Control</a><a href="#why-rag-instead-of-normal-llm-chat">Why RAG Instead of Normal LLM Chat?</a><a href="#lcel-rag-pipeline">LCEL RAG Pipeline</a><a href="#page_facing_up-document-formatting">📄 Document Formatting</a><a href="#asking-questions">Asking Questions</a><a href="#complete-rag-example">Complete RAG Example</a><a href="#module-7--mainpy">Module 7 — main.py</a><a href="#complete-pipeline">Complete Pipeline</a><a href="#pipeline-output">Pipeline Output</a><a href="#end-to-end-system">End-to-End System</a><a href="#chunking-strategy">Chunking Strategy</a><a href="#why-different-chunk-sizes">Why Different Chunk Sizes?</a><a href="#audio">Audio</a><a href="#sarvam">Sarvam</a><a href="#summarization-1">Summarization</a><a href="#rag">RAG</a><a href="#prompt-engineering">Prompt Engineering</a><a href="#closed_lock_with_key-grounded-question-answering">🔐 Grounded Question Answering</a><a href="#chart_with_upwards_trend-accuracy">📈 Accuracy</a><a href="#transcription-quality">Transcription Quality</a><a href="#better-transcription-evaluation">Better Transcription Evaluation</a><a href="#rag-evaluation">RAG Evaluation</a><a href="#example-evaluation-dataset">Example Evaluation Dataset</a><a href="#warning-current-limitations">⚠️ Current Limitations</a><a href="#1-no-ground-truth-accuracy-dataset">1. No Ground-Truth Accuracy Dataset</a><a href="#2-no-speaker-diarization">2. No Speaker Diarization</a><a href="#3-no-timestamps-in-final-transcript">3. No Timestamps in Final Transcript</a><a href="#4-no-advanced-rag-reranking">4. No Advanced RAG Reranking</a><a href="#5-vector-database-management">5. Vector Database Management</a><a href="#6-single-collection-design">6. Single Collection Design</a><a href="#lock-security-considerations">🔒 Security Considerations</a><a href="#environment-variables">Environment Variables</a><a href="#environment-variable-explanation">Environment Variable Explanation</a><a href="#groq_api_key">GROQ_API_KEY</a><a href="#sarvam_api_key">SARVAM_API_KEY</a><a href="#whisper_model">WHISPER_MODEL</a><a href="#sarvam_stt_model">SARVAM_STT_MODEL</a><a href="#ytdlp_browser">YTDLP_BROWSER</a><a href="#installation">Installation</a><a href="#1-clone-the-repository">1. Clone the Repository</a><a href="#2-create-a-virtual-environment">2. Create a Virtual Environment</a><a href="#3-install-python-dependencies">3. Install Python Dependencies</a><a href="#4-install-ffmpeg">4. Install FFmpeg</a><a href="#5-nodejs-requirement">5. Node.js Requirement</a><a href="#6-configure-env">6. Configure .env</a><a href="#running-the-backend-pipeline">Running the Backend Pipeline</a><a href="#testing-the-pipeline">Testing the Pipeline</a><a href="#requirements">Requirements</a><a href="#gpu-support">GPU Support</a><a href="#performance-considerations">Performance Considerations</a><a href="#api-cost-considerations">API Cost Considerations</a><a href="#approximate-llm-call-pattern">Approximate LLM Call Pattern</a><a href="#ai-architecture-summary">AI Architecture Summary</a><a href="#production-architecture">Production Architecture</a><a href="#future-improvements">Future Improvements</a><a href="#1-speaker-diarization">1. Speaker Diarization</a><a href="#2-timestamp-aware-transcript">2. Timestamp-Aware Transcript</a><a href="#3-better-rag-retrieval">3. Better RAG Retrieval</a><a href="#4-metadata-filtering">4. Metadata Filtering</a><a href="#5-multi-video-knowledge-base">5. Multi-Video Knowledge Base</a><a href="#6-structured-json-outputs">6. Structured JSON Outputs</a><a href="#7-evaluation-framework">7. Evaluation Framework</a><a href="#8-background-job-processing">8. Background Job Processing</a><a href="#9-database-for-metadata">9. Database for Metadata</a><a href="#test_tube-example-end-to-end-usage">🧪 Example End-to-End Usage</a><a href="#bar_chart-project-capabilities">📊 Project Capabilities</a><a href="#brain-key-ai-engineering-lessons">🧠 Key AI Engineering Lessons</a><a href="#why-rag-is-important">Why RAG Is Important</a><a href="#project-highlights">Project Highlights</a><a href="#important-technical-clarification">Important Technical Clarification</a><a href="#what-makes-this-an-ai-engineering-project">What Makes This an AI Engineering Project?</a><a href="#important-code-level-notes">Important Code-Level Notes</a><a href="#summerizedpy">summerized.py</a><a href="#unused-imports">Unused Imports</a><a href="#recommended-code-quality-improvements">Recommended Code Quality Improvements</a><a href="#testing-strategy">Testing Strategy</a><a href="#error-handling-improvements">Error Handling Improvements</a><a href="#future-version-architecture">Future Version Architecture</a><a href="#pushpin-conclusion">📌 Conclusion</a><a href="#trophy-project-summary">🏆 Project Summary</a><a href="#star-project-status">⭐ Project Status</a><a href="#skills-demonstrated">Skills Demonstrated</a><a href="#one-line-project-description">One-Line Project Description</a><a href="#scroll-license">📜 License</a></nav></div><a class="read-source" href="markdown/vidintel.md" download>Download Markdown</a><a class="read-source" href="https://github.com/ImNirajsingh/VidIntel/blob/main/README.md">Original on GitHub</a></aside><div class="reading-column"><article class="markdown-body" id="documentation"><h2 id="vidintel--ai-video-intelligence--rag-assistant">VidIntel : AI Video Intelligence &amp; RAG Assistant</h2>
+<blockquote>
+<p><strong>VidIntel</strong> is an AI-powered video intelligence system that converts long-form video/audio content into structured, searchable knowledge.</p>
+</blockquote>
+<p>The system can process a <strong>YouTube video or local audio/video file</strong>, convert it into audio chunks, transcribe the content using <strong>Whisper or Sarvam AI</strong>, generate an intelligent meeting/video summary, extract <strong>action items, key decisions, and unresolved questions</strong>, and finally create a <strong>Retrieval-Augmented Generation (RAG)</strong> pipeline for context-aware question answering.</p>
+<p>The project is built using <strong>Python, PyTorch, OpenAI Whisper, LangChain, Groq, Hugging Face Sentence Transformers, ChromaDB, FFmpeg, Pydub, and yt-dlp</strong>.</p>
+<hr>
+<h2 id="project-overview">Project Overview</h2>
+<p>Traditional video files contain a large amount of information, but searching and understanding that information manually can be difficult.</p>
+<p>VidIntel transforms unstructured video/audio into structured and queryable information.</p>
+<pre class="text"><code>YouTube URL / Local Video / Audio
+                │
+                ▼
+        Audio Extraction
+                │
+                ▼
+       WAV Conversion
+                │
+                ▼
+        Audio Chunking
+                │
+                ▼
+        Speech-to-Text
+       ┌────────┴────────┐
+       │                 │
+    English           Hinglish
+       │                 │
+       ▼                 ▼
+    Whisper           Sarvam AI
+       │                 │
+       └────────┬────────┘
+                ▼
+           Transcript
+                │
+        ┌───────┼────────┐
+        │       │        │
+        ▼       ▼        ▼
+      Title   Summary  Extraction
+                        │
+                 ┌──────┼──────┐
+                 ▼      ▼      ▼
+              Actions Decisions Questions
+                        │
+                        ▼
+                 Vector Embeddings
+                        │
+                        ▼
+                    ChromaDB
+                        │
+                        ▼
+                     Retriever
+                        │
+                        ▼
+                  Relevant Context
+                        │
+                        ▼
+                    Groq LLM
+                        │
+                        ▼
+                  Context-Aware QA</code></pre>
+<hr>
+<h2 id="main-objectives">Main Objectives</h2>
+<p>VidIntel is designed to solve several problems associated with long-form video and meeting content:</p>
+<ul>
+<li>Convert video/audio into text</li>
+<li>Handle long audio files through chunking</li>
+<li>Support English transcription</li>
+<li>Support Hinglish-to-English transcription</li>
+<li>Generate professional summaries</li>
+<li>Generate a meaningful title</li>
+<li>Extract action items</li>
+<li>Extract responsible owners and deadlines when mentioned</li>
+<li>Extract key decisions</li>
+<li>Identify unresolved questions</li>
+<li>Store transcript information as vector embeddings</li>
+<li>Perform semantic search over the transcript</li>
+<li>Answer questions using RAG</li>
+<li>Reduce hallucination by restricting answers to transcript context</li>
+<li>Provide a reusable backend pipeline that can be connected to a UI</li>
+</ul>
+<hr>
+<h2 id="key-ai-concepts-used">Key AI Concepts Used</h2>
+<p>This project demonstrates several important AI Engineering concepts:</p>
+<pre class="text"><code>Speech-to-Text
+        ↓
+Large Language Models
+        ↓
+Prompt Engineering
+        ↓
+Text Chunking
+        ↓
+Embeddings
+        ↓
+Vector Database
+        ↓
+Semantic Retrieval
+        ↓
+Retrieval-Augmented Generation
+        ↓
+AI Question Answering</code></pre>
+<p>The project is therefore more than a simple chatbot.</p>
+<p>It combines:</p>
+<pre class="text"><code>Computer/Audio Processing
++
+Speech Recognition
++
+LLM Applications
++
+Information Extraction
++
+Vector Search
++
+RAG</code></pre>
+<hr>
+<h2 id="technology-stack">Technology Stack</h2>
+<div class="wide-table" tabindex="0" role="region" aria-label="Scrollable data table"><table>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Technology</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Language</td>
+<td>Python</td>
+</tr>
+<tr class="even">
+<td>AI/ML Framework</td>
+<td>PyTorch</td>
+</tr>
+<tr class="odd">
+<td>Speech-to-Text</td>
+<td>OpenAI Whisper</td>
+</tr>
+<tr class="even">
+<td>Hinglish Translation + STT</td>
+<td>Sarvam AI</td>
+</tr>
+<tr class="odd">
+<td>LLM</td>
+<td>Groq + <code>openai/gpt-oss-20b</code></td>
+</tr>
+<tr class="even">
+<td>LLM Framework</td>
+<td>LangChain</td>
+</tr>
+<tr class="odd">
+<td>Prompt Pipeline</td>
+<td>LangChain LCEL</td>
+</tr>
+<tr class="even">
+<td>Embeddings</td>
+<td><code>all-MiniLM-L6-v2</code></td>
+</tr>
+<tr class="odd">
+<td>Embedding Framework</td>
+<td>Sentence Transformers / Hugging Face</td>
+</tr>
+<tr class="even">
+<td>Vector Database</td>
+<td>ChromaDB</td>
+</tr>
+<tr class="odd">
+<td>Audio Processing</td>
+<td>Pydub</td>
+</tr>
+<tr class="even">
+<td>Video/Audio Download</td>
+<td>yt-dlp</td>
+</tr>
+<tr class="odd">
+<td>Media Conversion</td>
+<td>FFmpeg</td>
+</tr>
+<tr class="even">
+<td>Environment Management</td>
+<td>python-dotenv</td>
+</tr>
+<tr class="odd">
+<td>UI</td>
+<td>Streamlit</td>
+</tr>
+<tr class="even">
+<td>PDF Generation Dependency</td>
+<td>ReportLab</td>
+</tr>
+<tr class="odd">
+<td>Data Utilities</td>
+<td>Pandas</td>
+</tr>
+<tr class="even">
+<td>GPU Acceleration</td>
+<td>CUDA / PyTorch</td>
+</tr>
+</tbody>
+</table>
+</div><blockquote>
+<p><strong>Note:</strong> The Streamlit UI implementation in <code>app.py</code> is intentionally not documented here. This README focuses on the AI/backend architecture.</p>
+</blockquote>
+<hr>
+<h2 id="file_folder-project-structure">📁 Project Structure</h2>
+<pre class="text"><code>VidIntel-main/
+│
+├── core/
+│   ├── extractor.py
+│   ├── rag_engine.py
+│   ├── summerized.py
+│   ├── transcriber.py
+│   └── vector_store.py
+│
+├── utils/
+│   └── audio_processor.py
+│
+├── main.py
+├── test.py
+├── requirements.txt
+├── .gitignore
+├── README.md
+│
+├── downloads/          # Generated at runtime
+├── vector_db/          # Generated ChromaDB storage
+└── data/               # Optional local data</code></pre>
+<hr>
+<h2 id="component-architecture">Component Architecture</h2>
+<p>The project is divided into several logical components.</p>
+<pre class="text"><code>                    main.py
+                       │
+                       ▼
+              run_pipeline()
+                       │
+       ┌───────────────┼────────────────┐
+       │               │                │
+       ▼               ▼                ▼
+ audio_processor   transcriber      LLM Modules
+       │               │                │
+       │               │        ┌───────┼────────┐
+       │               │        ▼       ▼        ▼
+       │               │     summary  extractor  title
+       │               │
+       │               ▼
+       │          transcript
+       │               │
+       └───────────────┼─────────────────────┐
+                       │                     │
+                       ▼                     ▼
+                 vector_store          rag_engine
+                       │                     │
+                       ▼                     ▼
+                    Chroma                Groq
+                       │                     │
+                       └─────────┬───────────┘
+                                 ▼
+                            Question Answer</code></pre>
+<hr>
+<h2 id="open_file_folder-module-1--utilsaudio_processorpy">📂 Module 1 — <code>utils/audio_processor.py</code></h2>
+<p>This module is responsible for converting the original input into manageable WAV audio chunks.</p>
+<p>It handles:</p>
+<pre class="text"><code>YouTube URL
+     OR
+Local Audio/Video
+     ↓
+WAV Audio
+     ↓
+10-minute Chunks</code></pre>
+<hr>
+<h2 id="youtube-audio-download">YouTube Audio Download</h2>
+<p>The function:</p>
+<pre class="python"><code>def download_yt_audio(url: str) -&gt; str:</code></pre>
+<p>uses:</p>
+<pre class="python"><code>yt_dlp</code></pre>
+<p>to download the best available audio stream.</p>
+<p>The configuration selects:</p>
+<pre class="python"><code>"format": "bestaudio[ext=m4a]/bestaudio/best"</code></pre>
+<p>This tells yt-dlp to prefer an audio-only stream.</p>
+<p>The downloaded media is then processed through FFmpeg:</p>
+<pre class="python"><code>"postprocessors": [
+    {
+        "key": "FFmpegExtractAudio",
+        "preferredcodec": "wav",
+        "preferredquality": "192",
+    }
+]</code></pre>
+<p>The result is a WAV file.</p>
+<hr>
+<h2 id="why-yt-dlp">Why yt-dlp?</h2>
+<p><code>yt-dlp</code> is used to retrieve audio from supported online video platforms.</p>
+<p>The important advantage for this project is that VidIntel does not need to process the complete video frames.</p>
+<p>Instead:</p>
+<pre class="text"><code>Video
+  ↓
+Audio
+  ↓
+Speech Recognition</code></pre>
+<p>This significantly simplifies the AI pipeline because the primary information source is speech.</p>
+<hr>
+<h2 id="browser-cookie-support">Browser Cookie Support</h2>
+<p>The code optionally supports browser cookies:</p>
+<pre class="python"><code>browser = os.getenv("YTDLP_BROWSER", "").strip().lower()</code></pre>
+<p>If configured, it uses:</p>
+<pre class="python"><code>cookiesfrombrowser</code></pre>
+<p>This can be useful when accessing content where browser authentication/cookies are required and permitted.</p>
+<p>For public videos, cookies are normally not required.</p>
+<hr>
+<h2 id="local-file-processing">Local File Processing</h2>
+<p>The function:</p>
+<pre class="python"><code>def convert_to_wav(input_path: str) -&gt; str:</code></pre>
+<p>uses Pydub:</p>
+<pre class="python"><code>audio = AudioSegment.from_file(input_path)</code></pre>
+<p>Then converts the audio to:</p>
+<pre class="text"><code>Mono
+16 kHz
+WAV</code></pre>
+<p>using:</p>
+<pre class="python"><code>audio = audio.set_channels(1).set_frame_rate(16000)</code></pre>
+<hr>
+<h2 id="why-mono-audio">Why Mono Audio?</h2>
+<p>The speech recognition pipeline generally does not require stereo information.</p>
+<p>For speech transcription:</p>
+<pre class="text"><code>Stereo
+  ↓
+Mono</code></pre>
+<p>reduces unnecessary audio data while preserving the speech signal.</p>
+<hr>
+<h2 id="why-16-khz">Why 16 kHz?</h2>
+<p>The audio is converted to:</p>
+<pre class="text"><code>16,000 Hz</code></pre>
+<p>sampling rate.</p>
+<p>This is a common speech-processing representation and provides enough temporal resolution for speech recognition while keeping the audio manageable.</p>
+<hr>
+<h2 id="audio-chunking">Audio Chunking</h2>
+<p>Long audio is divided into chunks using:</p>
+<pre class="python"><code>def chunk_audio(
+    wav_path: str,
+    chunk_minutes: int = 10
+) -&gt; list:</code></pre>
+<p>The default chunk size is:</p>
+<pre class="text"><code>10 minutes</code></pre>
+<p>Therefore, a 50-minute recording becomes approximately:</p>
+<pre class="text"><code>Chunk 1 → 0–10 min
+Chunk 2 → 10–20 min
+Chunk 3 → 20–30 min
+Chunk 4 → 30–40 min
+Chunk 5 → 40–50 min</code></pre>
+<hr>
+<h2 id="why-chunk-long-audio">Why Chunk Long Audio?</h2>
+<p>Processing a very long audio file in one operation can create several problems:</p>
+<ul>
+<li>High memory consumption</li>
+<li>Longer processing time</li>
+<li>Model context limitations</li>
+<li>API limits</li>
+<li>Increased failure probability</li>
+<li>Difficult recovery when a request fails</li>
+</ul>
+<p>Chunking provides:</p>
+<pre class="text"><code>Long Audio
+    ↓
+Small Independent Segments
+    ↓
+Process Each Segment
+    ↓
+Combine Results</code></pre>
+<p>This makes the pipeline more robust.</p>
+<hr>
+<h2 id="open_file_folder-process_input">📂 <code>process_input()</code></h2>
+<p>The main function is:</p>
+<pre class="python"><code>def process_input(source: str) -&gt; list:</code></pre>
+<p>It determines whether the input is:</p>
+<pre class="text"><code>HTTP/HTTPS URL</code></pre>
+<p>or:</p>
+<pre class="text"><code>Local File</code></pre>
+<p>If the input is a URL:</p>
+<pre class="python"><code>download_yt_audio(source)</code></pre>
+<p>is called.</p>
+<p>Otherwise:</p>
+<pre class="python"><code>convert_to_wav(source)</code></pre>
+<p>is called.</p>
+<p>Finally:</p>
+<pre class="python"><code>chunk_audio(wav_path)</code></pre>
+<p>creates the audio chunks.</p>
+<hr>
+<h2 id="module-2--coretranscriberpy">Module 2 — <code>core/transcriber.py</code></h2>
+<p>This module handles speech-to-text.</p>
+<p>VidIntel supports two transcription paths:</p>
+<pre class="text"><code>English
+   ↓
+OpenAI Whisper
+
+Hinglish
+   ↓
+Sarvam AI
+   ↓
+English Transcript</code></pre>
+<hr>
+<h2 id="whisper">Whisper</h2>
+<p>The project uses:</p>
+<pre class="python"><code>import whisper</code></pre>
+<p>The default model is:</p>
+<pre class="python"><code>WHISPER_MODEL = os.getenv(
+    "WHISPER_MODEL",
+    "small"
+)</code></pre>
+<p>Therefore, if no environment variable is provided:</p>
+<pre class="text"><code>Whisper Small</code></pre>
+<p>is used.</p>
+<hr>
+<h2 id="gear-whisper-model-loading">⚙️ Whisper Model Loading</h2>
+<p>The project uses lazy loading:</p>
+<pre class="python"><code>_model = None</code></pre>
+<p>and:</p>
+<pre class="python"><code>def load_model():</code></pre>
+<p>The model is loaded only when required.</p>
+<pre class="python"><code>if _model is None:
+    _model = whisper.load_model(WHISPER_MODEL)</code></pre>
+<p>This is useful because loading Whisper can be relatively expensive.</p>
+<p>Once loaded, the same model instance can be reused for multiple chunks.</p>
+<hr>
+<h2 id="whisper-transcription">Whisper Transcription</h2>
+<p>Each audio chunk is processed using:</p>
+<pre class="python"><code>result = model.transcribe(
+    chunk_path,
+    task="transcribe"
+)</code></pre>
+<p>The text is extracted using:</p>
+<pre class="python"><code>result["text"]</code></pre>
+<hr>
+<h2 id="language-routing">Language Routing</h2>
+<p>The central function is:</p>
+<pre class="python"><code>def transcribe_chunk(
+    chunk_path: str,
+    language: str = "english"
+) -&gt; str:</code></pre>
+<p>The logic is:</p>
+<pre class="text"><code>language == "hinglish"
+        ↓
+Sarvam AI
+
+otherwise
+        ↓
+Whisper</code></pre>
+<p>This gives the system two transcription modes.</p>
+<hr>
+<h2 id="uk-english-mode">🇬🇧 English Mode</h2>
+<p>When:</p>
+<pre class="text"><code>language = "english"</code></pre>
+<p>the system uses:</p>
+<pre class="text"><code>Whisper</code></pre>
+<p>The model performs local speech recognition.</p>
+<p>Advantages:</p>
+<ul>
+<li>Local inference</li>
+<li>No external STT request for English</li>
+<li>Can use GPU through the underlying Whisper/PyTorch stack</li>
+<li>Good general-purpose speech recognition</li>
+</ul>
+<hr>
+<h2 id="india-hinglish-mode">🇮🇳 Hinglish Mode</h2>
+<p>When:</p>
+<pre class="text"><code>language = "hinglish"</code></pre>
+<p>the system uses:</p>
+<pre class="text"><code>Sarvam AI</code></pre>
+<p>through:</p>
+<pre class="text"><code>https://api.sarvam.ai/speech-to-text-translate</code></pre>
+<p>The project expects Sarvam to provide an English transcript.</p>
+<p>This is particularly useful when the spoken content contains Indian-language/Hinglish speech and the desired output is English.</p>
+<hr>
+<h2 id="sarvam-api-audio-limitation">Sarvam API Audio Limitation</h2>
+<p>The code intentionally splits Sarvam requests into:</p>
+<pre class="python"><code>SARVAM_PIECE_SECONDS = 25</code></pre>
+<p>seconds.</p>
+<p>The implementation comments explain that the synchronous endpoint has a 30-second audio limit.</p>
+<p>Therefore:</p>
+<pre class="text"><code>10-minute chunk
+       ↓
+25-second pieces
+       ↓
+Sarvam API
+       ↓
+Piece transcripts
+       ↓
+Concatenate</code></pre>
+<p>The 25-second size provides a safety margin below the 30-second limit.</p>
+<hr>
+<h2 id="sarvam-processing-flow">Sarvam Processing Flow</h2>
+<p>For every 10-minute chunk:</p>
+<pre class="text"><code>10-minute WAV
+      ↓
+Split into 25-second pieces
+      ↓
+Piece 1 → Sarvam
+Piece 2 → Sarvam
+Piece 3 → Sarvam
+...
+      ↓
+Combine transcripts
+      ↓
+Return complete chunk transcript</code></pre>
+<p>Temporary files are deleted after processing:</p>
+<pre class="python"><code>if os.path.exists(piece_path):
+    os.remove(piece_path)</code></pre>
+<p>This prevents unnecessary accumulation of temporary audio files.</p>
+<hr>
+<h2 id="pencil-full-transcription">📝 Full Transcription</h2>
+<p>The function:</p>
+<pre class="python"><code>def transcribe_all(
+    chunks: list,
+    language: str = "english"
+) -&gt; str:</code></pre>
+<p>iterates over every audio chunk:</p>
+<pre class="python"><code>for i, chunk in enumerate(chunks):</code></pre>
+<p>Each chunk is transcribed.</p>
+<p>Then:</p>
+<pre class="python"><code>full_transcript += text + " "</code></pre>
+<p>combines all results.</p>
+<p>Finally:</p>
+<pre class="python"><code>return full_transcript.strip()</code></pre>
+<p>returns one complete transcript.</p>
+<hr>
+<h2 id="books-module-3--coresummerizedpy">📚 Module 3 — <code>core/summerized.py</code></h2>
+<p>This module performs:</p>
+<pre class="text"><code>Transcript
+    ↓
+Chunking
+    ↓
+Partial Summaries
+    ↓
+Combined Summary</code></pre>
+<p>It also generates a professional title.</p>
+<hr>
+<h2 id="summary-chunking">Summary Chunking</h2>
+<p>The summarization splitter uses:</p>
+<pre class="python"><code>RecursiveCharacterTextSplitter(
+    chunk_size=3000,
+    chunk_overlap=200
+)</code></pre>
+<p>Therefore:</p>
+<pre class="text"><code>Chunk Size    = 3000 characters
+Overlap       = 200 characters</code></pre>
+<hr>
+<h2 id="why-use-chunking-for-summarization">Why Use Chunking for Summarization?</h2>
+<p>Large transcripts may exceed the context limits or become expensive to process as one prompt.</p>
+<p>Instead of:</p>
+<pre class="text"><code>Entire Transcript → LLM</code></pre>
+<p>VidIntel uses:</p>
+<pre class="text"><code>Transcript
+   ↓
+3000-character chunks
+   ↓
+Summary of each chunk
+   ↓
+Combine summaries
+   ↓
+Final summary</code></pre>
+<p>This is essentially a <strong>map-reduce style summarization pipeline</strong>.</p>
+<hr>
+<h2 id="map-phase">Map Phase</h2>
+<p>The project creates:</p>
+<pre class="python"><code>map_prompt = ChatPromptTemplate.from_messages(...)</code></pre>
+<p>with the instruction:</p>
+<pre class="text"><code>Summarize this portion of a meeting transcript concisely.</code></pre>
+<p>Each transcript chunk is sent through the LLM:</p>
+<pre class="python"><code>map_chain = map_prompt | llm | StrOutputParser()</code></pre>
+<p>The result is a list of partial summaries.</p>
+<p>Conceptually:</p>
+<pre class="text"><code>Transcript Chunk 1 → Summary 1
+Transcript Chunk 2 → Summary 2
+Transcript Chunk 3 → Summary 3
+...</code></pre>
+<hr>
+<h2 id="reduce-phase">Reduce Phase</h2>
+<p>All partial summaries are combined:</p>
+<pre class="python"><code>combined = "\n\n".join(chunk_summerizes)</code></pre>
+<p>Then a second LLM call combines them into one final professional summary.</p>
+<p>The prompt requests:</p>
+<pre class="text"><code>one final professional meeting summary
+in bullet point format</code></pre>
+<p>Therefore:</p>
+<pre class="text"><code>Partial Summary 1
+Partial Summary 2
+Partial Summary 3
+       ↓
+Combined LLM Prompt
+       ↓
+Final Summary</code></pre>
+<hr>
+<h2 id="automatic-title-generation">Automatic Title Generation</h2>
+<p>VidIntel also generates a short title:</p>
+<pre class="python"><code>def generate_title(transcript: str) -&gt; str:</code></pre>
+<p>The title prompt requests:</p>
+<pre class="text"><code>short professional meeting title
+max 8 words
+only return the title</code></pre>
+<p>Only the first:</p>
+<pre class="text"><code>2000 characters</code></pre>
+<p>of the transcript are used:</p>
+<pre class="python"><code>transcript[:2000]</code></pre>
+<p>This reduces unnecessary input to the title-generation model.</p>
+<hr>
+<h2 id="module-4--coreextractorpy">Module 4 — <code>core/extractor.py</code></h2>
+<p>This module extracts structured information from the transcript.</p>
+<p>It currently extracts three categories:</p>
+<pre class="text"><code>Action Items
+Key Decisions
+Open Questions</code></pre>
+<hr>
+<h2 id="common-llm-chain">Common LLM Chain</h2>
+<p>The helper function:</p>
+<pre class="python"><code>def build_chain(system_prompt: str):</code></pre>
+<p>creates a reusable LangChain pipeline.</p>
+<p>The structure is:</p>
+<pre class="text"><code>Input Transcript
+       ↓
+RunnablePassthrough
+       ↓
+RunnableLambda
+       ↓
+ChatPromptTemplate
+       ↓
+Groq LLM
+       ↓
+StrOutputParser
+       ↓
+Text Output</code></pre>
+<hr>
+<h2 id="white_check_mark-action-item-extraction">✅ Action Item Extraction</h2>
+<p>The function:</p>
+<pre class="python"><code>extract_action_item(transcript)</code></pre>
+<p>asks the LLM to extract:</p>
+<pre class="text"><code>Task Description
+Owner
+Deadline</code></pre>
+<p>The output is requested as a numbered list.</p>
+<p>If no action items exist, the model is instructed to return:</p>
+<pre class="text"><code>No action items found.</code></pre>
+<hr>
+<h2 id="pushpin-example-action-item-structure">📌 Example Action Item Structure</h2>
+<p>The intended output format is approximately:</p>
+<pre class="text"><code>1. Task: Prepare the project report
+   Owner: Rahul
+   Deadline: Friday
+
+2. Task: Review the model performance
+   Owner: Priya
+   Deadline: Not specified</code></pre>
+<p>The actual result depends on the transcript and model output.</p>
+<hr>
+<h2 id="key-key-decision-extraction">🔑 Key Decision Extraction</h2>
+<p>The function:</p>
+<pre class="python"><code>extract_key_decisions(transcript)</code></pre>
+<p>asks the model to identify important decisions made during the meeting.</p>
+<p>Example conceptual output:</p>
+<pre class="text"><code>1. The team decided to use PostgreSQL.
+2. The model will be deployed using Docker.
+3. The project deadline was moved to next Friday.</code></pre>
+<p>If no decisions are identified:</p>
+<pre class="text"><code>No key decisions found.</code></pre>
+<hr>
+<h2 id="open-question-extraction">Open Question Extraction</h2>
+<p>The function:</p>
+<pre class="python"><code>extract_questions(transcript)</code></pre>
+<p>identifies:</p>
+<pre class="text"><code>Unresolved Questions
+Topics Requiring Follow-up</code></pre>
+<p>If none are found:</p>
+<pre class="text"><code>No open questions found.</code></pre>
+<hr>
+<h2 id="why-information-extraction-is-useful">Why Information Extraction Is Useful</h2>
+<p>Instead of forcing the user to read the entire transcript, VidIntel converts unstructured speech into structured knowledge:</p>
+<pre class="text"><code>Meeting Transcript
+       │
+       ├── Summary
+       │
+       ├── Action Items
+       │
+       ├── Key Decisions
+       │
+       └── Open Questions</code></pre>
+<p>This is one of the major practical applications of LLMs in productivity systems.</p>
+<hr>
+<h2 id="module-5--corevector_storepy">Module 5 — <code>core/vector_store.py</code></h2>
+<p>This module creates the semantic search layer.</p>
+<p>The technology stack is:</p>
+<pre class="text"><code>Transcript
+   ↓
+Text Chunks
+   ↓
+Hugging Face Embeddings
+   ↓
+Vector Representations
+   ↓
+ChromaDB</code></pre>
+<hr>
+<h2 id="embedding-model">Embedding Model</h2>
+<p>The project uses:</p>
+<pre class="python"><code>EMBEDDING_MODEL = "all-MiniLM-L6-v2"</code></pre>
+<p>This model converts text into numerical vectors.</p>
+<p>For example:</p>
+<pre class="text"><code>"The project deadline is Friday."</code></pre>
+<p>is transformed into a vector representation.</p>
+<p>Conceptually:</p>
+<pre class="text"><code>Text
+ ↓
+Embedding Model
+ ↓
+[0.12, -0.04, 0.81, ...]</code></pre>
+<p>The exact vector values are generated by the model.</p>
+<hr>
+<h2 id="why-embeddings">Why Embeddings?</h2>
+<p>Keyword search only looks for matching words.</p>
+<p>For example:</p>
+<pre class="text"><code>Question:
+"When is the project due?"</code></pre>
+<p>The transcript might say:</p>
+<pre class="text"><code>"The team needs to finish everything by Friday."</code></pre>
+<p>There may be no exact phrase:</p>
+<pre class="text"><code>"project due"</code></pre>
+<p>Semantic embeddings allow the system to identify that these texts have similar meaning.</p>
+<hr>
+<h2 id="vector-store-configuration">Vector Store Configuration</h2>
+<p>The vector database is configured as:</p>
+<pre class="python"><code>CHROMA_DIR = "vector_db"
+COLLECTION_NAME = "meeting_transcript"</code></pre>
+<p>Therefore, ChromaDB data is persisted in:</p>
+<pre class="text"><code>vector_db/</code></pre>
+<p>The repository's <code>.gitignore</code> excludes this directory.</p>
+<hr>
+<h2 id="rag-chunking">RAG Chunking</h2>
+<p>The vector store uses a smaller chunk size:</p>
+<pre class="python"><code>RecursiveCharacterTextSplitter(
+    chunk_size=500,
+    chunk_overlap=50
+)</code></pre>
+<p>Configuration:</p>
+<pre class="text"><code>Chunk Size    = 500 characters
+Overlap       = 50 characters</code></pre>
+<p>This is different from summarization.</p>
+<h4 id="summarization">Summarization:</h4>
+<pre class="text"><code>3000 characters
+200 overlap</code></pre>
+<h4 id="rag-retrieval">RAG retrieval:</h4>
+<pre class="text"><code>500 characters
+50 overlap</code></pre>
+<p>The smaller RAG chunks provide more precise retrieval.</p>
+<hr>
+<h2 id="why-chunk-overlap">Why Chunk Overlap?</h2>
+<p>Suppose a sentence is divided near a chunk boundary.</p>
+<p>Without overlap:</p>
+<pre class="text"><code>Chunk 1:
+"The team discussed the deployment strategy and"
+
+Chunk 2:
+"decided to use Docker."</code></pre>
+<p>Important context can become separated.</p>
+<p>With overlap:</p>
+<pre class="text"><code>Chunk 1:
+"...deployment strategy and decided to use Docker."
+
+Chunk 2:
+"decided to use Docker..."</code></pre>
+<p>The overlap preserves contextual continuity.</p>
+<hr>
+<h2 id="page_facing_up-langchain-documents">📄 LangChain Documents</h2>
+<p>Each chunk is converted into a:</p>
+<pre class="python"><code>Document</code></pre>
+<p>with metadata:</p>
+<pre class="python"><code>metadata={
+    "chunk_index": i
+}</code></pre>
+<p>This allows each vectorized chunk to retain its original chunk index.</p>
+<hr>
+<h2 id="building-the-vector-store">Building the Vector Store</h2>
+<p>The main function:</p>
+<pre class="python"><code>build_vector_store(transcript)</code></pre>
+<p>performs:</p>
+<pre class="text"><code>Transcript
+    ↓
+Split into 500-character chunks
+    ↓
+Create LangChain Documents
+    ↓
+Generate embeddings
+    ↓
+Store vectors in ChromaDB</code></pre>
+<hr>
+<h2 id="persistent-vector-database">Persistent Vector Database</h2>
+<p>Chroma is configured with:</p>
+<pre class="python"><code>persist_directory=CHROMA_DIR</code></pre>
+<p>Therefore, the vector store can persist on disk.</p>
+<pre class="text"><code>vector_db/</code></pre>
+<p>This allows the database to be loaded later rather than necessarily rebuilding it from scratch.</p>
+<hr>
+<h2 id="retriever">Retriever</h2>
+<p>The retriever is created using:</p>
+<pre class="python"><code>def get_retriever(
+    vector_store: Chroma,
+    k: int = 4
+):</code></pre>
+<p>with:</p>
+<pre class="python"><code>search_type="similarity"</code></pre>
+<p>and:</p>
+<pre class="python"><code>search_kwargs={"k": 4}</code></pre>
+<p>Therefore, for each user question, the system retrieves the:</p>
+<pre class="text"><code>Top 4 semantically similar chunks</code></pre>
+<hr>
+<h2 id="why-top-k-retrieval">Why Top-K Retrieval?</h2>
+<p>Suppose the transcript contains hundreds of chunks.</p>
+<p>Sending all chunks to the LLM for every question would be inefficient.</p>
+<p>Instead:</p>
+<pre class="text"><code>1000 Transcript Chunks
+        ↓
+Semantic Search
+        ↓
+Top 4 Relevant Chunks
+        ↓
+LLM</code></pre>
+<p>This reduces the amount of irrelevant context provided to the model.</p>
+<hr>
+<h2 id="robot-module-6--corerag_enginepy">🤖 Module 6 — <code>core/rag_engine.py</code></h2>
+<p>This is the core question-answering component.</p>
+<p>RAG stands for:</p>
+<blockquote>
+<p><strong>Retrieval-Augmented Generation</strong></p>
+</blockquote>
+<p>Instead of asking the LLM to answer from its general knowledge, VidIntel first retrieves relevant information from the transcript.</p>
+<hr>
+<h2 id="rag-architecture">RAG Architecture</h2>
+<pre class="text"><code>User Question
+      │
+      ▼
+Question Embedding
+      │
+      ▼
+Vector Similarity Search
+      │
+      ▼
+Top 4 Transcript Chunks
+      │
+      ▼
+Context Construction
+      │
+      ▼
+Prompt
+      │
+      ▼
+Groq LLM
+      │
+      ▼
+Answer</code></pre>
+<hr>
+<h2 id="building-the-rag-chain">Building the RAG Chain</h2>
+<p>The function:</p>
+<pre class="python"><code>build_rag_chain(transcript)</code></pre>
+<p>first creates a vector store:</p>
+<pre class="python"><code>vector_store = build_vector_store(transcript)</code></pre>
+<p>Then:</p>
+<pre class="python"><code>retriever = get_retriever(
+    vector_store,
+    k=4
+)</code></pre>
+<p>The LLM is initialized:</p>
+<pre class="python"><code>llm = get_llm()</code></pre>
+<hr>
+<h2 id="llm-used">LLM Used</h2>
+<p>The project currently initializes:</p>
+<pre class="python"><code>init_chat_model(
+    model="groq:openai/gpt-oss-20b"
+)</code></pre>
+<p>Therefore, the LLM is accessed through:</p>
+<pre class="text"><code>Groq</code></pre>
+<p>using the:</p>
+<pre class="text"><code>openai/gpt-oss-20b</code></pre>
+<p>model identifier configured in the source code.</p>
+<blockquote>
+<p>Model availability and provider configuration can change over time, so the exact model identifier should be verified if the project is run in the future.</p>
+</blockquote>
+<hr>
+<h2 id="hallucination-control">Hallucination Control</h2>
+<p>One of the most important parts of the RAG prompt is:</p>
+<pre class="text"><code>Answer the user's question based ONLY on the meeting transcript context provided below.</code></pre>
+<p>The model is also instructed:</p>
+<pre class="text"><code>If the answer is not found in the context, say:
+"I could not find this information in the meeting transcript."</code></pre>
+<p>This is an important AI Engineering practice.</p>
+<p>The system attempts to prevent the LLM from answering using unrelated external knowledge.</p>
+<hr>
+<h2 id="why-rag-instead-of-normal-llm-chat">Why RAG Instead of Normal LLM Chat?</h2>
+<p>A normal LLM may answer:</p>
+<pre class="text"><code>Question
+   ↓
+LLM's General Knowledge
+   ↓
+Answer</code></pre>
+<p>VidIntel uses:</p>
+<pre class="text"><code>Question
+   ↓
+Transcript Retrieval
+   ↓
+Relevant Context
+   ↓
+LLM
+   ↓
+Answer</code></pre>
+<p>This makes the answer grounded in the processed video.</p>
+<hr>
+<h2 id="lcel-rag-pipeline">LCEL RAG Pipeline</h2>
+<p>The project uses LangChain Expression Language (LCEL).</p>
+<p>The core pipeline is:</p>
+<pre class="python"><code>rag_chain = (
+    {
+        "context": retriever | RunnableLambda(format_docs),
+        "question": RunnablePassthrough()
+    }
+    | prompt
+    | llm
+    | StrOutputParser()
+)</code></pre>
+<p>Conceptually:</p>
+<pre class="text"><code>                 User Question
+                       │
+          ┌────────────┴────────────┐
+          │                         │
+          ▼                         ▼
+      Retriever                Passthrough
+          │                         │
+          ▼                         ▼
+    Relevant Docs                Question
+          │                         │
+          ▼                         │
+     format_docs                   │
+          │                         │
+          └──────────┬──────────────┘
+                     ▼
+                   Prompt
+                     │
+                     ▼
+                    LLM
+                     │
+                     ▼
+              String Output</code></pre>
+<hr>
+<h2 id="page_facing_up-document-formatting">📄 Document Formatting</h2>
+<p>The helper function:</p>
+<pre class="python"><code>def format_docs(docs):
+    return "\n\n".join(
+        [doc.page_content for doc in docs]
+    )</code></pre>
+<p>combines the retrieved documents into one context string.</p>
+<p>For example:</p>
+<pre class="text"><code>Retrieved Chunk 1
+
+Retrieved Chunk 2
+
+Retrieved Chunk 3
+
+Retrieved Chunk 4</code></pre>
+<p>becomes the context provided to the LLM.</p>
+<hr>
+<h2 id="asking-questions">Asking Questions</h2>
+<p>The function:</p>
+<pre class="python"><code>def ask_question(
+    rag_chain,
+    question: str
+) -&gt; str:</code></pre>
+<p>invokes the RAG chain:</p>
+<pre class="python"><code>answer = rag_chain.invoke(question)</code></pre>
+<p>The final answer is returned as text.</p>
+<hr>
+<h2 id="complete-rag-example">Complete RAG Example</h2>
+<p>Suppose the transcript contains:</p>
+<pre class="text"><code>The team decided to deploy the application using Docker.
+The deployment will happen next Friday.</code></pre>
+<p>User asks:</p>
+<pre class="text"><code>When will the deployment happen?</code></pre>
+<p>The system performs:</p>
+<pre class="text"><code>Question
+   ↓
+Embedding / Similarity Search
+   ↓
+Relevant Transcript Chunk
+   ↓
+Context:
+"The deployment will happen next Friday."
+   ↓
+LLM
+   ↓
+"Next Friday."</code></pre>
+<p>The LLM does not need to independently know anything about the project.</p>
+<p>The transcript is the knowledge source.</p>
+<hr>
+<h2 id="module-7--mainpy">Module 7 — <code>main.py</code></h2>
+<p><code>main.py</code> is the main backend orchestration layer.</p>
+<p>The most important function is:</p>
+<pre class="python"><code>def run_pipeline(
+    source: str,
+    language: str = "english"
+) -&gt; dict:</code></pre>
+<hr>
+<h2 id="complete-pipeline">Complete Pipeline</h2>
+<p>The function executes:</p>
+<pre class="python"><code>chunks = process_input(source)</code></pre>
+<p>Then:</p>
+<pre class="python"><code>transcript = transcribe_all(
+    chunks,
+    language=language
+)</code></pre>
+<p>Then:</p>
+<pre class="python"><code>title = generate_title(transcript)</code></pre>
+<p>Then:</p>
+<pre class="python"><code>summary = summerizes(transcript)</code></pre>
+<p>Then:</p>
+<pre class="python"><code>action_item = extract_action_item(transcript)
+decisions = extract_key_decisions(transcript)
+questions = extract_questions(transcript)</code></pre>
+<p>Finally:</p>
+<pre class="python"><code>rag_chain = build_rag_chain(transcript)</code></pre>
+<hr>
+<h2 id="pipeline-output">Pipeline Output</h2>
+<p>The function returns:</p>
+<pre class="python"><code>{
+    "title": title,
+    "transcript": transcript,
+    "summary": summary,
+    "action_items": action_item,
+    "key_decisions": decisions,
+    "open_questions": questions,
+    "rag_chain": rag_chain,
+}</code></pre>
+<p>Therefore, one pipeline execution produces:</p>
+<pre class="text"><code>Title
+Transcript
+Summary
+Action Items
+Key Decisions
+Open Questions
+RAG Chain</code></pre>
+<hr>
+<h2 id="end-to-end-system">End-to-End System</h2>
+<p>The entire backend can be understood as:</p>
+<pre class="text"><code>                 INPUT
+                   │
+                   ▼
+       YouTube URL / Local File
+                   │
+                   ▼
+          Audio Processor
+                   │
+                   ▼
+             WAV Conversion
+                   │
+                   ▼
+            10-Minute Chunks
+                   │
+                   ▼
+             Transcription
+             ┌─────┴─────┐
+             ▼           ▼
+          Whisper     Sarvam
+          English    Hinglish
+             │           │
+             └─────┬─────┘
+                   ▼
+               Transcript
+                   │
+        ┌──────────┼───────────┐
+        │          │           │
+        ▼          ▼           ▼
+      Title      Summary    Extraction
+                              │
+                    ┌─────────┼─────────┐
+                    ▼         ▼         ▼
+                 Actions   Decisions Questions
+                              │
+                              ▼
+                         RAG Pipeline
+                              │
+                              ▼
+                         Text Chunks
+                              │
+                              ▼
+                         Embeddings
+                              │
+                              ▼
+                           ChromaDB
+                              │
+                              ▼
+                          Retriever
+                              │
+                              ▼
+                       Relevant Context
+                              │
+                              ▼
+                           Groq LLM
+                              │
+                              ▼
+                         Final Answer</code></pre>
+<hr>
+<h2 id="chunking-strategy">Chunking Strategy</h2>
+<p>The project intentionally uses different chunking strategies for different tasks.</p>
+<div class="wide-table" tabindex="0" role="region" aria-label="Scrollable data table"><table>
+<thead>
+<tr class="header">
+<th>Task</th>
+<th style="text-align: right;">Chunk Size</th>
+<th style="text-align: right;">Overlap</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Audio processing</td>
+<td style="text-align: right;">10 minutes</td>
+<td style="text-align: right;">None</td>
+</tr>
+<tr class="even">
+<td>Sarvam API processing</td>
+<td style="text-align: right;">25 seconds</td>
+<td style="text-align: right;">None</td>
+</tr>
+<tr class="odd">
+<td>Summarization</td>
+<td style="text-align: right;">3000 characters</td>
+<td style="text-align: right;">200</td>
+</tr>
+<tr class="even">
+<td>RAG Vector Store</td>
+<td style="text-align: right;">500 characters</td>
+<td style="text-align: right;">50</td>
+</tr>
+</tbody>
+</table>
+</div><p>This is an important architectural decision.</p>
+<p>Different tasks have different requirements.</p>
+<hr>
+<h2 id="why-different-chunk-sizes">Why Different Chunk Sizes?</h2>
+<h3 id="audio">Audio</h3>
+<p>Audio is divided into large chunks:</p>
+<pre class="text"><code>10 minutes</code></pre>
+<p>because processing each small audio segment individually would create excessive overhead.</p>
+<hr>
+<h3 id="sarvam">Sarvam</h3>
+<p>Sarvam pieces are:</p>
+<pre class="text"><code>25 seconds</code></pre>
+<p>because the synchronous API has a shorter audio-duration constraint.</p>
+<hr>
+<h3 id="summarization-1">Summarization</h3>
+<p>Summary chunks are:</p>
+<pre class="text"><code>3000 characters</code></pre>
+<p>because the model needs enough context to understand a meaningful portion of the transcript.</p>
+<hr>
+<h3 id="rag">RAG</h3>
+<p>RAG chunks are:</p>
+<pre class="text"><code>500 characters</code></pre>
+<p>because retrieval benefits from smaller, focused pieces of information.</p>
+<hr>
+<h2 id="prompt-engineering">Prompt Engineering</h2>
+<p>VidIntel uses different prompts for different tasks.</p>
+<p>This is an important design pattern.</p>
+<p>Instead of one generic prompt, the system creates specialized tasks:</p>
+<pre class="text"><code>Title Generation Prompt
+        ↓
+Summary Prompt
+        ↓
+Action Item Prompt
+        ↓
+Decision Extraction Prompt
+        ↓
+Question Extraction Prompt
+        ↓
+RAG Question Answering Prompt</code></pre>
+<p>Each prompt has a specific objective.</p>
+<hr>
+<h2 id="closed_lock_with_key-grounded-question-answering">🔐 Grounded Question Answering</h2>
+<p>The RAG system explicitly instructs the model to use:</p>
+<pre class="text"><code>ONLY the meeting transcript context</code></pre>
+<p>and to state when information cannot be found.</p>
+<p>This provides a basic grounding strategy.</p>
+<p>However, this is <strong>not a guarantee of zero hallucinations</strong>.</p>
+<p>The final response is still generated by an LLM, so output quality depends on:</p>
+<ul>
+<li>Retrieved context</li>
+<li>Transcript quality</li>
+<li>Chunking</li>
+<li>Embedding quality</li>
+<li>Prompt quality</li>
+<li>LLM behavior</li>
+</ul>
+<hr>
+<h2 id="chart_with_upwards_trend-accuracy">📈 Accuracy</h2>
+<p>Unlike a supervised classification project, VidIntel does not currently calculate a single numerical:</p>
+<pre class="text"><code>Accuracy = XX%</code></pre>
+<p>There is no labeled evaluation dataset included in the provided implementation.</p>
+<p>Therefore, it would be technically incorrect to claim something like:</p>
+<pre class="text"><code>95% Accuracy
+98% Accuracy
+99% Accuracy</code></pre>
+<p>without a dedicated evaluation dataset.</p>
+<hr>
+<h2 id="transcription-quality">Transcription Quality</h2>
+<p>Speech-to-text quality depends on several factors:</p>
+<pre class="text"><code>Audio Quality
++
+Speaker Accent
++
+Background Noise
++
+Speaking Speed
++
+Language Mixing
++
+Microphone Quality
++
+Model Selection</code></pre>
+<p>For English, the project uses:</p>
+<pre class="text"><code>Whisper Small</code></pre>
+<p>by default.</p>
+<p>For Hinglish:</p>
+<pre class="text"><code>Sarvam AI</code></pre>
+<p>is used.</p>
+<hr>
+<h2 id="better-transcription-evaluation">Better Transcription Evaluation</h2>
+<p>A future version could evaluate transcription using:</p>
+<h4 id="word-error-rate-wer">Word Error Rate (WER)</h4>
+<pre class="text"><code>WER =
+(Substitutions + Deletions + Insertions)
+---------------------------------------
+               Number of Reference Words</code></pre>
+<p>A lower WER generally indicates better transcription.</p>
+<p>For example:</p>
+<pre class="text"><code>Reference Transcript
+        vs
+Generated Transcript
+        ↓
+       WER</code></pre>
+<p>A labeled collection of real audio recordings and reference transcripts would be required for meaningful measurement.</p>
+<hr>
+<h2 id="rag-evaluation">RAG Evaluation</h2>
+<p>RAG quality should also be evaluated separately.</p>
+<p>Useful metrics include:</p>
+<pre class="text"><code>Retrieval Precision
+Retrieval Recall
+Context Relevance
+Answer Relevance
+Faithfulness
+Groundedness</code></pre>
+<p>A proper RAG benchmark would contain:</p>
+<pre class="text"><code>Transcript
+Question
+Expected Answer
+Relevant Chunk</code></pre>
+<p>Then the retrieval and generated answer could be evaluated systematically.</p>
+<hr>
+<h2 id="example-evaluation-dataset">Example Evaluation Dataset</h2>
+<p>A future evaluation dataset could look like:</p>
+<pre class="text"><code>Transcript:
+"The project deadline is October 10."
+
+Question:
+"When is the project deadline?"
+
+Expected Answer:
+"October 10."
+
+Retrieved Context:
+"The project deadline is October 10."
+
+Generated Answer:
+"October 10."</code></pre>
+<p>This allows automated evaluation of:</p>
+<pre class="text"><code>Retrieval Quality
++
+Answer Quality</code></pre>
+<hr>
+<h2 id="warning-current-limitations">⚠️ Current Limitations</h2>
+<h3 id="1-no-ground-truth-accuracy-dataset">1. No Ground-Truth Accuracy Dataset</h3>
+<p>The project does not include a manually labeled benchmark.</p>
+<p>Therefore:</p>
+<pre class="text"><code>No official numerical AI accuracy is reported.</code></pre>
+<hr>
+<h3 id="2-no-speaker-diarization">2. No Speaker Diarization</h3>
+<p>The Sarvam request explicitly sets:</p>
+<pre class="python"><code>"with_diarization": "false"</code></pre>
+<p>Therefore, the current system does not identify individual speakers.</p>
+<p>The transcript is essentially treated as one continuous stream of text.</p>
+<p>A future version could support:</p>
+<pre class="text"><code>Speaker 1:
+...
+
+Speaker 2:
+...</code></pre>
+<hr>
+<h3 id="3-no-timestamps-in-final-transcript">3. No Timestamps in Final Transcript</h3>
+<p>The current transcription pipeline combines text:</p>
+<pre class="python"><code>full_transcript += text + " "</code></pre>
+<p>Therefore, detailed timestamps are not preserved in the final transcript returned by the pipeline.</p>
+<p>A future implementation could retain:</p>
+<pre class="text"><code>[00:01:24] Speaker 1: ...
+[00:01:39] Speaker 2: ...</code></pre>
+<p>This would make the system much more useful for video navigation.</p>
+<hr>
+<h3 id="4-no-advanced-rag-reranking">4. No Advanced RAG Reranking</h3>
+<p>The current retriever uses:</p>
+<pre class="text"><code>Similarity Search</code></pre>
+<p>with:</p>
+<pre class="text"><code>k = 4</code></pre>
+<p>There is no dedicated reranker.</p>
+<p>A future architecture could use:</p>
+<pre class="text"><code>Vector Search
+      ↓
+Top 10–20 Chunks
+      ↓
+Reranker
+      ↓
+Top 4 Relevant Chunks
+      ↓
+LLM</code></pre>
+<p>This can improve retrieval quality for difficult questions.</p>
+<hr>
+<h3 id="5-vector-database-management">5. Vector Database Management</h3>
+<p>The current code builds the vector store using:</p>
+<pre class="python"><code>Chroma.from_documents(...)</code></pre>
+<p>with a persistent directory.</p>
+<p>Repeatedly building the same collection from the same transcript can potentially result in duplicate documents depending on how the persistent collection is managed.</p>
+<p>A production implementation should use:</p>
+<ul>
+<li>Unique document IDs</li>
+<li>Transcript/session IDs</li>
+<li>Collection management</li>
+<li>Deduplication</li>
+<li>Metadata filtering</li>
+<li>Explicit update/delete operations</li>
+</ul>
+<hr>
+<h3 id="6-single-collection-design">6. Single Collection Design</h3>
+<p>The vector store currently uses:</p>
+<pre class="python"><code>COLLECTION_NAME = "meeting_transcript"</code></pre>
+<p>A production application processing many independent videos should separate documents by:</p>
+<pre class="text"><code>video_id
+meeting_id
+session_id
+user_id</code></pre>
+<p>For example:</p>
+<pre class="text"><code>video_001
+video_002
+video_003</code></pre>
+<p>This prevents unrelated videos from being mixed together.</p>
+<hr>
+<h2 id="lock-security-considerations">🔒 Security Considerations</h2>
+<p>API keys should never be hard-coded.</p>
+<p>The project uses:</p>
+<pre class="python"><code>load_dotenv()</code></pre>
+<p>and environment variables.</p>
+<p>Sensitive files are excluded through <code>.gitignore</code>:</p>
+<pre class="text"><code>.env
+.env.*</code></pre>
+<p>Never commit:</p>
+<pre class="text"><code>GROQ_API_KEY
+SARVAM_API_KEY</code></pre>
+<p>to GitHub.</p>
+<hr>
+<h2 id="environment-variables">Environment Variables</h2>
+<p>The project uses several configurable environment variables.</p>
+<p>Recommended <code>.env</code> structure:</p>
+<pre class="env"><code>GROQ_API_KEY=your_groq_api_key
+
+SARVAM_API_KEY=your_sarvam_api_key
+
+WHISPER_MODEL=small
+
+SARVAM_STT_MODEL=saaras:v2.5
+
+YTDLP_BROWSER=</code></pre>
+<hr>
+<h2 id="environment-variable-explanation">Environment Variable Explanation</h2>
+<h3 id="groq_api_key"><code>GROQ_API_KEY</code></h3>
+<p>Used by the Groq/LangChain LLM integration.</p>
+<hr>
+<h3 id="sarvam_api_key"><code>SARVAM_API_KEY</code></h3>
+<p>Required when:</p>
+<pre class="text"><code>language = hinglish</code></pre>
+<p>because the Hinglish transcription path uses Sarvam's API.</p>
+<hr>
+<h3 id="whisper_model"><code>WHISPER_MODEL</code></h3>
+<p>Controls the local Whisper model.</p>
+<p>Default:</p>
+<pre class="text"><code>small</code></pre>
+<p>Depending on the installed Whisper implementation, other Whisper model sizes can be selected.</p>
+<p>Larger models generally trade:</p>
+<pre class="text"><code>More compute
++
+More memory
++
+Slower inference</code></pre>
+<p>for potentially better transcription quality.</p>
+<hr>
+<h3 id="sarvam_stt_model"><code>SARVAM_STT_MODEL</code></h3>
+<p>Default:</p>
+<pre class="text"><code>saaras:v2.5</code></pre>
+<p>This controls the Sarvam model used by the transcription API.</p>
+<hr>
+<h3 id="ytdlp_browser"><code>YTDLP_BROWSER</code></h3>
+<p>Optional browser configuration for yt-dlp cookie loading.</p>
+<p>Example conceptually:</p>
+<pre class="env"><code>YTDLP_BROWSER=chrome</code></pre>
+<p>Only configure this when necessary and supported by your local environment.</p>
+<hr>
+<h2 id="installation">Installation</h2>
+<h3 id="1-clone-the-repository">1. Clone the Repository</h3>
+<pre class="bash"><code>git clone &lt;your-github-repository-url&gt;</code></pre>
+<p>Then:</p>
+<pre class="bash"><code>cd VidIntel-main</code></pre>
+<hr>
+<h2 id="2-create-a-virtual-environment">2. Create a Virtual Environment</h2>
+<p>Recommended:</p>
+<pre class="bash"><code>python -m venv .venv</code></pre>
+<p>Activate it on Windows PowerShell:</p>
+<pre class="powershell"><code>.venv\Scripts\Activate.ps1</code></pre>
+<p>On macOS/Linux:</p>
+<pre class="bash"><code>source .venv/bin/activate</code></pre>
+<hr>
+<h2 id="3-install-python-dependencies">3. Install Python Dependencies</h2>
+<pre class="bash"><code>pip install -r requirements.txt</code></pre>
+<p>The project recommends:</p>
+<pre class="text"><code>Python 3.12</code></pre>
+<p>as indicated in the provided <code>requirements.txt</code>.</p>
+<hr>
+<h2 id="4-install-ffmpeg">4. Install FFmpeg</h2>
+<p>FFmpeg is required for audio/video conversion.</p>
+<p>The project uses:</p>
+<pre class="text"><code>ffmpeg-python</code></pre>
+<p>and:</p>
+<pre class="text"><code>Pydub</code></pre>
+<p>but a system-level FFmpeg installation is still required for the underlying media processing workflow.</p>
+<p>Verify installation:</p>
+<pre class="bash"><code>ffmpeg -version</code></pre>
+<p>If FFmpeg is correctly installed, the command should display the installed FFmpeg version.</p>
+<hr>
+<h2 id="5-nodejs-requirement">5. Node.js Requirement</h2>
+<p>The yt-dlp configuration includes:</p>
+<pre class="python"><code>"js_runtimes": {
+    "node": {}
+}</code></pre>
+<p>Therefore, Node.js may be required by the configured yt-dlp workflow.</p>
+<p>Verify:</p>
+<pre class="bash"><code>node --version</code></pre>
+<hr>
+<h2 id="6-configure-env">6. Configure <code>.env</code></h2>
+<p>Create:</p>
+<pre class="text"><code>.env</code></pre>
+<p>in the project root.</p>
+<p>Example:</p>
+<pre class="env"><code>GROQ_API_KEY=your_key_here
+SARVAM_API_KEY=your_key_here
+
+WHISPER_MODEL=small
+SARVAM_STT_MODEL=saaras:v2.5
+
+YTDLP_BROWSER=</code></pre>
+<p>Do not commit this file to GitHub.</p>
+<hr>
+<h2 id="running-the-backend-pipeline">Running the Backend Pipeline</h2>
+<p>The main backend entry point is:</p>
+<pre class="text"><code>main.py</code></pre>
+<p>Run:</p>
+<pre class="bash"><code>python main.py</code></pre>
+<p>The program asks:</p>
+<pre class="text"><code>Enter YouTube URL or local file path:</code></pre>
+<p>Then:</p>
+<pre class="text"><code>Language (english/hinglish):</code></pre>
+<p>Example:</p>
+<pre class="text"><code>Enter YouTube URL or local file path:
+https://www.youtube.com/watch?v=example
+
+Language (english/hinglish):
+english</code></pre>
+<hr>
+<h2 id="testing-the-pipeline">Testing the Pipeline</h2>
+<p>The project also contains:</p>
+<pre class="text"><code>test.py</code></pre>
+<p>This file demonstrates the backend pipeline using a YouTube URL.</p>
+<p>It performs:</p>
+<pre class="text"><code>Download
+   ↓
+Transcription
+   ↓
+Transcript Printing
+   ↓
+Title Generation
+   ↓
+Summary
+   ↓
+Action Items
+   ↓
+Key Decisions
+   ↓
+Open Questions</code></pre>
+<p>Run:</p>
+<pre class="bash"><code>python test.py</code></pre>
+<hr>
+<h2 id="requirements">Requirements</h2>
+<p>The project contains a comprehensive <code>requirements.txt</code>.</p>
+<p>Major dependencies include:</p>
+<pre class="text"><code>streamlit
+python-dotenv
+
+langchain
+langchain-core
+langchain-community
+langchain-text-splitters
+
+openai
+groq
+langchain-groq
+
+google-genai
+langchain-google-genai
+
+anthropic
+langchain-anthropic
+
+openai-whisper
+
+torch
+torchaudio
+
+ffmpeg-python
+pydub
+
+yt-dlp
+
+chromadb
+langchain-chroma
+
+sentence-transformers
+transformers
+huggingface-hub
+langchain-huggingface
+
+tiktoken
+pydantic
+reportlab
+requests
+pandas
+tqdm</code></pre>
+<hr>
+<h2 id="gpu-support">GPU Support</h2>
+<p>Whisper is built on PyTorch and can take advantage of GPU acceleration when the environment supports it.</p>
+<p>Check CUDA:</p>
+<pre class="python"><code>import torch
+
+print(torch.cuda.is_available())</code></pre>
+<p>If the result is:</p>
+<pre class="text"><code>True</code></pre>
+<p>PyTorch can use the available CUDA device for supported operations.</p>
+<hr>
+<h2 id="performance-considerations">Performance Considerations</h2>
+<p>VidIntel contains several computationally expensive operations.</p>
+<p>The main cost centers are:</p>
+<pre class="text"><code>1. Whisper transcription
+2. LLM summarization
+3. LLM information extraction
+4. Embedding generation
+5. RAG LLM inference</code></pre>
+<hr>
+<h2 id="api-cost-considerations">API Cost Considerations</h2>
+<p>The project uses a combination of local and external AI processing.</p>
+<h4 id="english-transcription">English Transcription</h4>
+<pre class="text"><code>Whisper
+↓
+Local inference</code></pre>
+<p>This does not require an external transcription API.</p>
+<p>However, it requires local compute resources.</p>
+<hr>
+<h4 id="hinglish-transcription">Hinglish Transcription</h4>
+<pre class="text"><code>Sarvam API
+↓
+External API request</code></pre>
+<p>This depends on the provider's current pricing, quota, and account configuration.</p>
+<hr>
+<h4 id="llm-processing">LLM Processing</h4>
+<p>The project uses:</p>
+<pre class="text"><code>Groq</code></pre>
+<p>for:</p>
+<pre class="text"><code>Title Generation
+Summary
+Action Items
+Key Decisions
+Open Questions
+RAG Answers</code></pre>
+<p>Each of these operations can result in LLM requests.</p>
+<p>Therefore, a single video can produce multiple LLM calls.</p>
+<hr>
+<h2 id="approximate-llm-call-pattern">Approximate LLM Call Pattern</h2>
+<p>For one transcript, the current backend can perform approximately:</p>
+<pre class="text"><code>1 × Title Generation
+1 × Summary per 3000-character transcript chunk
+1 × Final Summary
+1 × Action Item Extraction
+1 × Decision Extraction
+1 × Question Extraction</code></pre>
+<p>Then:</p>
+<pre class="text"><code>RAG question
+    ↓
+1 LLM call per user question</code></pre>
+<p>The exact number of calls depends on transcript length and user interaction.</p>
+<hr>
+<h2 id="ai-architecture-summary">AI Architecture Summary</h2>
+<p>VidIntel is effectively a multi-stage AI system:</p>
+<pre class="text"><code>Stage 1
+------
+Media Processing
+
+Stage 2
+------
+Speech Recognition
+
+Stage 3
+------
+LLM Information Understanding
+
+Stage 4
+------
+Embedding Generation
+
+Stage 5
+------
+Vector Storage
+
+Stage 6
+------
+Semantic Retrieval
+
+Stage 7
+------
+Retrieval-Augmented Generation</code></pre>
+<hr>
+<h2 id="production-architecture">Production Architecture</h2>
+<p>A more production-oriented architecture could look like:</p>
+<pre class="text"><code>                         User
+                          │
+                          ▼
+                   Video / Audio
+                          │
+                          ▼
+                ┌─────────────────┐
+                │ Media Processor │
+                └────────┬────────┘
+                         │
+                         ▼
+                    Audio Chunks
+                         │
+                         ▼
+                 ┌───────────────┐
+                 │ Speech-to-Text│
+                 └───────┬───────┘
+                         │
+                         ▼
+                    Transcript
+                         │
+             ┌───────────┼───────────┐
+             │           │           │
+             ▼           ▼           ▼
+          Summary     Extraction    Title
+             │           │           │
+             └───────────┼───────────┘
+                         │
+                         ▼
+                    Text Chunks
+                         │
+                         ▼
+                    Embeddings
+                         │
+                         ▼
+                    Vector DB
+                         │
+                         ▼
+                      Search
+                         │
+                         ▼
+                  Relevant Context
+                         │
+                         ▼
+                       LLM
+                         │
+                         ▼
+                     Answer</code></pre>
+<hr>
+<h2 id="future-improvements">Future Improvements</h2>
+<h3 id="1-speaker-diarization">1. Speaker Diarization</h3>
+<p>Add:</p>
+<pre class="text"><code>Speaker Identification</code></pre>
+<p>so transcripts become:</p>
+<pre class="text"><code>Speaker 1:
+We should deploy on Friday.
+
+Speaker 2:
+I agree. I'll prepare the Docker image.</code></pre>
+<hr>
+<h2 id="2-timestamp-aware-transcript">2. Timestamp-Aware Transcript</h2>
+<p>Preserve:</p>
+<pre class="text"><code>Start Time
+End Time
+Text
+Speaker</code></pre>
+<p>Example:</p>
+<pre class="text"><code>[00:12:32 - 00:12:45]
+Speaker 2:
+We will deploy this Friday.</code></pre>
+<p>This could enable direct video navigation.</p>
+<hr>
+<h2 id="3-better-rag-retrieval">3. Better RAG Retrieval</h2>
+<p>Current:</p>
+<pre class="text"><code>Similarity Search
+k = 4</code></pre>
+<p>Future:</p>
+<pre class="text"><code>Hybrid Search
++
+Vector Search
++
+Keyword Search
++
+Reranker</code></pre>
+<hr>
+<h2 id="4-metadata-filtering">4. Metadata Filtering</h2>
+<p>Store metadata such as:</p>
+<pre class="text"><code>video_id
+chunk_index
+timestamp
+speaker
+source
+language</code></pre>
+<p>Then retrieval can be filtered more intelligently.</p>
+<hr>
+<h2 id="5-multi-video-knowledge-base">5. Multi-Video Knowledge Base</h2>
+<p>Currently, the vector collection is:</p>
+<pre class="text"><code>meeting_transcript</code></pre>
+<p>A future implementation could support:</p>
+<pre class="text"><code>Multiple Videos
+       ↓
+Shared Knowledge Base
+       ↓
+Cross-Video Search</code></pre>
+<p>For example:</p>
+<pre class="text"><code>"Compare the decisions made in Meeting 1 and Meeting 3."</code></pre>
+<hr>
+<h2 id="6-structured-json-outputs">6. Structured JSON Outputs</h2>
+<p>Instead of returning plain text for extracted information, the system could return structured JSON.</p>
+<p>For example:</p>
+<pre class="json"><code>{
+  "action_items": [
+    {
+      "task": "Prepare project report",
+      "owner": "Rahul",
+      "deadline": "Friday"
+    }
+  ]
+}</code></pre>
+<p>This would make downstream application development easier.</p>
+<hr>
+<h2 id="7-evaluation-framework">7. Evaluation Framework</h2>
+<p>A production version should include a benchmark containing:</p>
+<pre class="text"><code>Ground Truth Transcript
+Ground Truth Summary
+Ground Truth Action Items
+Ground Truth Decisions
+Ground Truth Questions
+Ground Truth RAG Answers</code></pre>
+<p>Then evaluate:</p>
+<pre class="text"><code>WER
+ROUGE
+BERTScore
+Retrieval Recall
+Retrieval Precision
+Answer Faithfulness
+Answer Relevance</code></pre>
+<hr>
+<h2 id="8-background-job-processing">8. Background Job Processing</h2>
+<p>For long videos, a production application could use:</p>
+<pre class="text"><code>FastAPI
++
+Celery / Background Workers
++
+Redis</code></pre>
+<p>instead of performing the complete pipeline synchronously.</p>
+<p>Architecture:</p>
+<pre class="text"><code>User
+ ↓
+API
+ ↓
+Job Queue
+ ↓
+Worker
+ ↓
+Transcription
+ ↓
+LLM Processing
+ ↓
+Vector DB
+ ↓
+Result</code></pre>
+<hr>
+<h2 id="9-database-for-metadata">9. Database for Metadata</h2>
+<p>A production system could use:</p>
+<pre class="text"><code>PostgreSQL</code></pre>
+<p>for metadata:</p>
+<pre class="text"><code>video_id
+title
+user_id
+created_at
+duration
+language
+transcript_status
+processing_status</code></pre>
+<p>while ChromaDB or another vector database stores semantic embeddings.</p>
+<hr>
+<h2 id="test_tube-example-end-to-end-usage">🧪 Example End-to-End Usage</h2>
+<p>Suppose the input is:</p>
+<pre class="text"><code>https://www.youtube.com/watch?v=example</code></pre>
+<p>The system performs:</p>
+<pre class="text"><code>1. Detect YouTube URL
+          ↓
+2. Download audio
+          ↓
+3. Convert to WAV
+          ↓
+4. Split into 10-minute chunks
+          ↓
+5. Transcribe each chunk
+          ↓
+6. Combine transcript
+          ↓
+7. Generate title
+          ↓
+8. Generate summary
+          ↓
+9. Extract action items
+          ↓
+10. Extract decisions
+          ↓
+11. Extract open questions
+          ↓
+12. Create embeddings
+          ↓
+13. Store embeddings in ChromaDB
+          ↓
+14. Create retriever
+          ↓
+15. Wait for user questions
+          ↓
+16. Retrieve relevant transcript chunks
+          ↓
+17. Send context + question to LLM
+          ↓
+18. Generate grounded answer</code></pre>
+<hr>
+<h2 id="bar_chart-project-capabilities">📊 Project Capabilities</h2>
+<div class="wide-table" tabindex="0" role="region" aria-label="Scrollable data table"><table>
+<thead>
+<tr class="header">
+<th>Capability</th>
+<th style="text-align: center;">Implemented</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>YouTube Input</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr class="even">
+<td>Local Audio Input</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr class="odd">
+<td>Local Video Input</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr class="even">
+<td>WAV Conversion</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr class="odd">
+<td>Audio Chunking</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr class="even">
+<td>English Transcription</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr class="odd">
+<td>Hinglish Transcription</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr class="even">
+<td>Whisper Integration</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr class="odd">
+<td>Sarvam Integration</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr class="even">
+<td>Automatic Title</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr class="odd">
+<td>Meeting Summary</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr class="even">
+<td>Action Item Extraction</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr class="odd">
+<td>Owner Extraction</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr class="even">
+<td>Deadline Extraction</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr class="odd">
+<td>Key Decision Extraction</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr class="even">
+<td>Open Question Extraction</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr class="odd">
+<td>Text Embeddings</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr class="even">
+<td>ChromaDB</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr class="odd">
+<td>Semantic Search</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr class="even">
+<td>RAG</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr class="odd">
+<td>Context-Grounded Q&amp;A</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr class="even">
+<td>Speaker Diarization</td>
+<td style="text-align: center;">❌</td>
+</tr>
+<tr class="odd">
+<td>Timestamp-Aware Q&amp;A</td>
+<td style="text-align: center;">❌</td>
+</tr>
+<tr class="even">
+<td>Automated Accuracy Benchmark</td>
+<td style="text-align: center;">❌</td>
+</tr>
+<tr class="odd">
+<td>RAG Reranking</td>
+<td style="text-align: center;">❌</td>
+</tr>
+</tbody>
+</table>
+</div><hr>
+<h2 id="brain-key-ai-engineering-lessons">🧠 Key AI Engineering Lessons</h2>
+<p>This project demonstrates how multiple AI components can be combined into a practical application.</p>
+<p>The most important architectural lesson is:</p>
+<pre class="text"><code>Don't use an LLM for everything.</code></pre>
+<p>Instead, use specialized components.</p>
+<pre class="text"><code>Audio
+ ↓
+Speech Model
+
+Text
+ ↓
+LLM
+
+Semantic Search
+ ↓
+Embedding Model
+
+Knowledge Retrieval
+ ↓
+Vector Database
+
+Final Reasoning
+ ↓
+LLM</code></pre>
+<p>Each component solves a different problem.</p>
+<hr>
+<h2 id="why-rag-is-important">Why RAG Is Important</h2>
+<p>An LLM by itself is not a database for your private video.</p>
+<p>RAG creates a bridge:</p>
+<pre class="text"><code>Private / User Data
+       ↓
+Vector Database
+       ↓
+Relevant Context
+       ↓
+LLM</code></pre>
+<p>This makes it possible to build applications where users can ask questions about:</p>
+<pre class="text"><code>Meetings
+Lectures
+Interviews
+Podcasts
+Presentations
+Tutorials
+Research Discussions
+Recorded Classes
+Business Calls</code></pre>
+<p>without manually searching through the complete transcript.</p>
+<hr>
+<h2 id="project-highlights">Project Highlights</h2>
+<h4 id="multi-engine-speech-recognition">Multi-Engine Speech Recognition</h4>
+<pre class="text"><code>English  → Whisper
+Hinglish → Sarvam AI</code></pre>
+<hr>
+<h4 id="llm-powered-understanding">LLM-Powered Understanding</h4>
+<p>The system generates:</p>
+<pre class="text"><code>Title
+Summary
+Action Items
+Key Decisions
+Open Questions</code></pre>
+<hr>
+<h4 id="semantic-search">Semantic Search</h4>
+<p>Instead of simple keyword matching:</p>
+<pre class="text"><code>Question
+   ↓
+Embedding
+   ↓
+Semantic Similarity
+   ↓
+Relevant Transcript</code></pre>
+<hr>
+<h4 id="rag-based-question-answering">RAG-Based Question Answering</h4>
+<pre class="text"><code>Question
+   ↓
+Retrieve Relevant Context
+   ↓
+LLM
+   ↓
+Grounded Answer</code></pre>
+<hr>
+<h4 id="persistent-vector-store">Persistent Vector Store</h4>
+<p>Transcript embeddings are stored using:</p>
+<pre class="text"><code>ChromaDB</code></pre>
+<p>allowing the semantic retrieval layer to persist on disk.</p>
+<hr>
+<h2 id="important-technical-clarification">Important Technical Clarification</h2>
+<p>This project should not be described as a model that was:</p>
+<pre class="text"><code>trained from scratch</code></pre>
+<p>or:</p>
+<pre class="text"><code>fine-tuned</code></pre>
+<p>The project primarily uses existing pretrained models and APIs:</p>
+<pre class="text"><code>Whisper
+Hugging Face Embedding Model
+Groq-hosted LLM
+Sarvam AI</code></pre>
+<p>The engineering work is primarily in:</p>
+<pre class="text"><code>System Architecture
++
+Pipeline Design
++
+Prompt Engineering
++
+RAG
++
+Data Processing
++
+Model Integration
++
+Retrieval
++
+Application Logic</code></pre>
+<p>This is a legitimate and important category of modern <strong>AI Engineering</strong>.</p>
+<hr>
+<h2 id="what-makes-this-an-ai-engineering-project">What Makes This an AI Engineering Project?</h2>
+<p>The project combines multiple AI systems into a single end-to-end pipeline.</p>
+<pre class="text"><code>                 AI Engineering
+                       │
+       ┌───────────────┼────────────────┐
+       │               │                │
+       ▼               ▼                ▼
+ Speech AI          LLM Apps          RAG
+       │               │                │
+       ▼               ▼                ▼
+  Whisper/Sarvam   Groq/LangChain    ChromaDB
+       │               │                │
+       └───────────────┼────────────────┘
+                       ▼
+                 VidIntel System</code></pre>
+<p>The project demonstrates practical skills in:</p>
+<ul>
+<li>LLM integration</li>
+<li>LangChain</li>
+<li>LCEL</li>
+<li>Prompt engineering</li>
+<li>RAG architecture</li>
+<li>Embeddings</li>
+<li>Vector databases</li>
+<li>Semantic retrieval</li>
+<li>Speech recognition</li>
+<li>Audio preprocessing</li>
+<li>API integration</li>
+<li>GPU inference</li>
+<li>AI pipeline orchestration</li>
+</ul>
+<hr>
+<h2 id="important-code-level-notes">Important Code-Level Notes</h2>
+<h3 id="summerizedpy"><code>summerized.py</code></h3>
+<p>The filename contains:</p>
+<pre class="text"><code>summerized.py</code></pre>
+<p>and the function is:</p>
+<pre class="python"><code>summerizes()</code></pre>
+<p>The conventional spelling would be:</p>
+<pre class="text"><code>summarized.py
+summarizes()</code></pre>
+<p>This does not prevent the current implementation from working, but renaming it in a future cleanup would improve code quality and maintainability.</p>
+<hr>
+<h3 id="unused-imports">Unused Imports</h3>
+<p>Some files contain imports that are not currently required by the implementation.</p>
+<p>For example, <code>rag_engine.py</code> imports:</p>
+<pre class="python"><code>RecursiveCharacterTextSplitter</code></pre>
+<p>but the actual RAG chunking is performed inside:</p>
+<pre class="text"><code>vector_store.py</code></pre>
+<p>Similarly, some imports can be cleaned up as part of future refactoring.</p>
+<hr>
+<h2 id="recommended-code-quality-improvements">Recommended Code Quality Improvements</h2>
+<p>A production-quality version could introduce:</p>
+<pre class="text"><code>Type-safe configuration
+Logging framework
+Exception handling
+Unit tests
+Integration tests
+Structured output schemas
+Centralized configuration
+Unique document IDs
+Session-based vector collections
+Caching
+Retry mechanisms
+Async API processing
+Monitoring
+Evaluation</code></pre>
+<hr>
+<h2 id="testing-strategy">Testing Strategy</h2>
+<p>A stronger testing setup could contain:</p>
+<pre class="text"><code>tests/
+│
+├── test_audio_processor.py
+├── test_transcriber.py
+├── test_summary.py
+├── test_extractor.py
+├── test_vector_store.py
+└── test_rag.py</code></pre>
+<p>Testing should cover:</p>
+<h4 id="audio-processing">Audio Processing</h4>
+<pre class="text"><code>URL detection
+File conversion
+Chunk creation</code></pre>
+<h4 id="transcription">Transcription</h4>
+<pre class="text"><code>English routing
+Hinglish routing
+API failure handling</code></pre>
+<h4 id="extraction">Extraction</h4>
+<pre class="text"><code>Action item extraction
+Decision extraction
+Question extraction</code></pre>
+<h4 id="rag-1">RAG</h4>
+<pre class="text"><code>Document creation
+Embedding generation
+Retrieval
+Context construction
+Answer generation</code></pre>
+<hr>
+<h2 id="error-handling-improvements">Error Handling Improvements</h2>
+<p>The current code handles some errors, such as failed Sarvam requests.</p>
+<p>For example:</p>
+<pre class="python"><code>if not response.ok:
+    response.raise_for_status()</code></pre>
+<p>A production system should additionally handle:</p>
+<pre class="text"><code>Network failures
+Timeouts
+Invalid URLs
+Unsupported media
+Corrupted audio
+Missing API keys
+API rate limits
+LLM failures
+Embedding failures
+Disk failures
+Out-of-memory errors</code></pre>
+<hr>
+<h2 id="future-version-architecture">Future Version Architecture</h2>
+<p>A mature version of VidIntel could evolve toward:</p>
+<pre class="text"><code>                    VidIntel
+                       │
+        ┌──────────────┼───────────────┐
+        │              │               │
+        ▼              ▼               ▼
+   Video Engine    Speech Engine    Document Engine
+        │              │               │
+        ▼              ▼               ▼
+   yt-dlp/FFmpeg  Whisper/Sarvam   Text Processor
+                       │               │
+                       └───────┬───────┘
+                               ▼
+                         LLM Processing
+                               │
+              ┌────────────────┼────────────────┐
+              │                │                │
+              ▼                ▼                ▼
+           Summary         Extraction          RAG
+              │                │                │
+              │                │          ┌─────┴─────┐
+              │                │          ▼           ▼
+              │                │      Embeddings   Retriever
+              │                │          │           │
+              │                │          ▼           │
+              │                │       Chroma         │
+              │                │          │           │
+              └────────────────┴──────────┼───────────┘
+                                          ▼
+                                       Groq LLM
+                                          │
+                                          ▼
+                                    AI Response</code></pre>
+<hr>
+<h2 id="pushpin-conclusion">📌 Conclusion</h2>
+<p><strong>VidIntel</strong> is an end-to-end AI Video Intelligence and RAG system designed to transform unstructured video/audio content into searchable and actionable knowledge.</p>
+<p>The system combines:</p>
+<pre class="text"><code>YouTube / Local Media
+        ↓
+Audio Processing
+        ↓
+Whisper / Sarvam Speech Recognition
+        ↓
+Transcript
+        ↓
+LLM Understanding
+        ↓
+Summary + Title + Action Items
+        ↓
+Key Decisions + Open Questions
+        ↓
+Embedding Generation
+        ↓
+ChromaDB
+        ↓
+Semantic Retrieval
+        ↓
+RAG
+        ↓
+Groq LLM
+        ↓
+Context-Aware Answers</code></pre>
+<p>The project demonstrates practical implementation of modern AI application architecture rather than relying on a single AI model.</p>
+<hr>
+<h2 id="trophy-project-summary">🏆 Project Summary</h2>
+<div class="wide-table" tabindex="0" role="region" aria-label="Scrollable data table"><table>
+<thead>
+<tr class="header">
+<th>Category</th>
+<th>Details</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Project Name</td>
+<td><strong>VidIntel</strong></td>
+</tr>
+<tr class="even">
+<td>Domain</td>
+<td>AI / Generative AI / RAG</td>
+</tr>
+<tr class="odd">
+<td>Primary Task</td>
+<td>Video &amp; Meeting Intelligence</td>
+</tr>
+<tr class="even">
+<td>Programming Language</td>
+<td>Python</td>
+</tr>
+<tr class="odd">
+<td>Speech Recognition</td>
+<td>OpenAI Whisper</td>
+</tr>
+<tr class="even">
+<td>Hinglish STT</td>
+<td>Sarvam AI</td>
+</tr>
+<tr class="odd">
+<td>LLM</td>
+<td>Groq — <code>openai/gpt-oss-20b</code></td>
+</tr>
+<tr class="even">
+<td>LLM Framework</td>
+<td>LangChain</td>
+</tr>
+<tr class="odd">
+<td>Embedding Model</td>
+<td><code>all-MiniLM-L6-v2</code></td>
+</tr>
+<tr class="even">
+<td>Vector Database</td>
+<td>ChromaDB</td>
+</tr>
+<tr class="odd">
+<td>Audio Processing</td>
+<td>Pydub + FFmpeg</td>
+</tr>
+<tr class="even">
+<td>Video Download</td>
+<td>yt-dlp</td>
+</tr>
+<tr class="odd">
+<td>GPU Framework</td>
+<td>PyTorch / CUDA</td>
+</tr>
+<tr class="even">
+<td>Input</td>
+<td>YouTube URL / Local Audio / Local Video</td>
+</tr>
+<tr class="odd">
+<td>Output</td>
+<td>Transcript + Summary + Insights + RAG Q&amp;A</td>
+</tr>
+<tr class="even">
+<td>Speaker Diarization</td>
+<td>Not currently implemented</td>
+</tr>
+<tr class="odd">
+<td>Numerical AI Accuracy</td>
+<td>Not currently benchmarked</td>
+</tr>
+<tr class="even">
+<td>RAG</td>
+<td>✅</td>
+</tr>
+<tr class="odd">
+<td>Semantic Search</td>
+<td>✅</td>
+</tr>
+<tr class="even">
+<td>Model Training</td>
+<td>❌</td>
+</tr>
+<tr class="odd">
+<td>Model Fine-Tuning</td>
+<td>❌</td>
+</tr>
+</tbody>
+</table>
+</div><hr>
+<h2 id="star-project-status">⭐ Project Status</h2>
+<pre class="text"><code>✅ YouTube Audio Processing
+✅ Local Media Processing
+✅ Audio Conversion
+✅ Long Audio Chunking
+✅ Whisper Transcription
+✅ Hinglish → English Transcription
+✅ Sarvam Integration
+✅ Automatic Title Generation
+✅ LLM Summarization
+✅ Action Item Extraction
+✅ Key Decision Extraction
+✅ Open Question Extraction
+✅ Hugging Face Embeddings
+✅ ChromaDB Vector Store
+✅ Semantic Retrieval
+✅ LangChain LCEL
+✅ RAG Pipeline
+✅ Context-Grounded Q&amp;A
+✅ Persistent Vector Database
+🚧 Speaker Diarization
+🚧 Timestamp-Aware Retrieval
+🚧 RAG Reranking
+🚧 Automated Evaluation
+🚧 Multi-Video Knowledge Base</code></pre>
+<hr>
+<h2 id="skills-demonstrated">Skills Demonstrated</h2>
+<p>This project demonstrates practical experience with:</p>
+<pre class="text"><code>Python
+PyTorch
+Whisper
+Speech-to-Text
+LLMs
+Groq
+LangChain
+LCEL
+Prompt Engineering
+RAG
+Embeddings
+Hugging Face
+ChromaDB
+Vector Search
+Semantic Search
+Audio Processing
+FFmpeg
+yt-dlp
+API Integration
+GPU Acceleration
+AI Pipeline Design
+Information Extraction</code></pre>
+<hr>
+<h2 id="one-line-project-description">One-Line Project Description</h2>
+<blockquote>
+<p><strong>VidIntel is an AI-powered video intelligence and RAG assistant that transforms YouTube or local media into transcripts, summaries, actionable insights, and context-grounded conversational knowledge.</strong></p>
+</blockquote>
+<hr>
+<h2 id="scroll-license">📜 License</h2>
+<pre class="text"><code>MIT License
+
+Copyright (c) 2026 Niraj Singh
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+# Acknowledgements
+
+This project uses open-source and API-based technologies including:
+
+```text
+PyTorch
+OpenAI Whisper
+LangChain
+Hugging Face
+ChromaDB
+yt-dlp
+Pydub
+FFmpeg
+Groq
+Sarvam AI</code></pre>
+<p>Each component contributes a specialized capability to the overall AI pipeline.</p>
+<p>Dev: Niraj Singh</p>
+</article><details class="project-note"><summary>Portfolio notes</summary><section class="entry" id="s0"><h2>The problem</h2><p>A useful answer may occupy twenty seconds of an hour-long recording. A general summary helps a reader skim, while a question about a deadline needs the specific passage where the team discussed it. VidIntel builds both experiences from a shared transcript.</p></section><section class="entry" id="s1"><h2>From media to text</h2><p>The pipeline accepts a YouTube link or local file. FFmpeg normalizes the audio to 16 kHz mono. Ten-minute segments make long inputs manageable, and a 25-second chunking path supports speech-to-text requests. Whisper provides a local transcription option and Sarvam provides an API option.</p></section><section class="entry" id="s2"><h2>Two ways to read a recording</h2><p>One workflow summarizes transcript sections and combines the results into meeting notes. Another divides the transcript into 500-character passages with 50-character overlap, embeds them with MiniLM, and stores the vectors in ChromaDB. At question time it retrieves four passages for the language model.</p></section><section class="entry" id="s3"><h2>A worked example</h2><p>For a question such as “What remained open after the design review?”, the retrieval path selects passages related to unresolved decisions. For a handover document, the summarization path instead works across the full transcript to collect action items, owners, and deadlines mentioned in the discussion.</p></section><section class="entry" id="s4"><h2>What limits the result</h2><p>Transcript errors propagate into search and summaries. The documented implementation has no labeled accuracy benchmark, speaker diarization, or timestamps in the final transcript. A name explicitly spoken in the meeting is stronger evidence for an action owner than an inferred speaker identity.</p></section></details><div class="article-end"><a href="#main">Back to top</a><a href="projects.html">All projects</a></div></div></div></main>
+<footer class="wrap"><span>© 2026 Niraj Singh</span><div><a href="contact.html">Contact</a> · <a href="https://github.com/ImNirajsingh">GitHub</a> · <a href="https://www.linkedin.com/in/infoniraj/">LinkedIn</a></div></footer>
+</body>
+</html>

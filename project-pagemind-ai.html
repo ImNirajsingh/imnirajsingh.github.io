@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A document assistant that locates relevant passages in an uploaded PDF and uses them to answer questions in natural language.">
+<title>PageMind AI | Niraj Singh</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav"><a class="brand" href="index.html"><b>NS</b> Niraj Singh</a><nav aria-label="Primary"><a href="projects.html" aria-current="page">Projects</a><a href="about.html">About</a><a href="education.html">Education</a><a href="skills.html">Skills &amp; tools</a><a href="contact.html">Contact</a></nav><a class="resume" href="Niraj-Singh-Resume.pdf" download>Download CV</a></div></header>
+<main id="main"><div class="casehead wrap"><a class="crumb" href="projects.html">Projects</a> / <a class="crumb" href="projects.html#applied-ai">Applied AI</a><h1>PageMind AI<span>.</span></h1><p class="deck">A document assistant that locates relevant passages in an uploaded PDF and uses them to answer questions in natural language.</p></div><div class="wrap reader doc-reader"><aside class="rail docrail"><div class="article-index"><b>Contents</b><nav aria-label="Article contents"><a href="#pagemind-ai--comprehensive-rag-system--document-assistant">PageMind AI : Comprehensive RAG System &amp; Document Assistant</a><a href="#project-overview">Project Overview</a><a href="#project-structure">Project Structure</a><a href="#core-modules">Core Modules</a><a href="#1-main-web-application--apppy">1. Main Web Application — app.py</a><a href="#embedding-model">Embedding Model</a><a href="#document-processing">Document Processing</a><a href="#retrieval-system">Retrieval System</a><a href="#llm-integration">LLM Integration</a><a href="#advanced-retrievers">Advanced Retrievers</a><a href="#2-multi-query-retrieval--retrieversmultiquerypy">2. Multi-Query Retrieval — retrievers/multiquery.py</a><a href="#mmr-vs-similarity-search--retrieversmmrpy">MMR vs Similarity Search — retrievers/mmr.py</a><a href="#document-ingestion">Document Ingestion</a><a href="#3-web-page-loader--document-loaderspagespy">3. Web Page Loader — document loaders/pages.py</a><a href="#pdf-loader--document-loaderspdfpy">PDF Loader — document loaders/pdf.py</a><a href="#vector-store--vector-storedbpy">Vector Store — Vector Store/DB.py</a><a href="#complete-rag-pipeline">Complete RAG Pipeline</a><a href="#rocket-installation">🚀 Installation</a><a href="#1-clone-the-repository">1. Clone the Repository</a><a href="#2-create-a-virtual-environment">2. Create a Virtual Environment</a><a href="#install-dependencies">Install Dependencies</a><a href="#environment-variables">Environment Variables</a><a href="#run-the-application">Run the Application</a><a href="#using-pagemind-ai">Using PageMind AI</a><a href="#troubleshooting">Troubleshooting</a><a href="#modulenotfounderror-no-module-named-torchvision">ModuleNotFoundError: No module named 'torchvision'</a><a href="#chromadb--sqlite-compatibility">ChromaDB / SQLite Compatibility</a><a href="#git--security">Git &amp; Security</a><a href="#technologies-used">Technologies Used</a><a href="#future-improvements">Future Improvements</a><a href="#learning-goals">Learning Goals</a><a href="#author">Author</a><a href="#support-the-project">Support the Project</a></nav></div><a class="read-source" href="markdown/pagemind-ai.md" download>Download Markdown</a><a class="read-source" href="https://github.com/ImNirajsingh/PageMind-AI/blob/main/README.md">Original on GitHub</a></aside><div class="reading-column"><article class="markdown-body" id="documentation"><h2 id="pagemind-ai--comprehensive-rag-system--document-assistant">PageMind AI : Comprehensive RAG System &amp; Document Assistant</h2>
+<p><strong>PageMind AI</strong> is a Retrieval-Augmented Generation (RAG) system that allows users to upload documents and ask natural-language questions about their content.</p>
+<p>The system retrieves relevant information from the uploaded document and uses a Large Language Model (LLM) to generate answers grounded in the retrieved context.</p>
+<p>This project demonstrates several important concepts in the <strong>LangChain + RAG ecosystem</strong>, including:</p>
+<ul>
+<li>PDF and text document ingestion</li>
+<li>Text chunking and preprocessing</li>
+<li>Vector embeddings</li>
+<li>ChromaDB vector storage</li>
+<li>Similarity Search</li>
+<li>Maximum Marginal Relevance (MMR)</li>
+<li>Multi-Query Retrieval</li>
+<li>Web document loading</li>
+<li>Streamlit-based interactive UI</li>
+<li>Mistral and other LLM integrations</li>
+</ul>
+<hr>
+<h3 id="project-overview">Project Overview</h3>
+<p>Traditional LLM applications rely only on the knowledge contained in the model's training data.</p>
+<p>A RAG system follows a different approach:</p>
+<pre class="text"><code>User Question
+      ↓
+Document Retrieval
+      ↓
+Relevant Chunks
+      ↓
+LLM + Retrieved Context
+      ↓
+Grounded Answer</code></pre>
+<p>With <strong>PageMind AI</strong>, users can upload a book or PDF and ask questions such as:</p>
+<blockquote>
+<p>"What is gradient descent?"</p>
+</blockquote>
+<p>The system searches the document for relevant sections and generates an answer based on the retrieved content.</p>
+<hr>
+<h2 id="project-structure">Project Structure</h2>
+<pre class="text"><code>PageMind-AI/
+│
+├── .gitignore
+├── README.md
+├── requirements.txt
+│
+├── app.py                         # Streamlit web application
+├── main.py                        # Application/testing entry point
+├── create_database.py             # Database generation/testing script
+│
+├── document loaders/              # Document ingestion examples
+│   ├── notes.txt                  # Sample text document
+│   ├── pages.py                   # Web page loader
+│   ├── pdf.py                     # PDF loader and text splitter
+│   └── test.py                    # Text loading and splitting tests
+│
+├── retrievers/                    # Advanced retrieval strategies
+│   ├── arixv.py                   # arXiv retrieval/API integration
+│   ├── mmr.py                     # MMR vs similarity search
+│   └── multiquery.py              # Multi-query retrieval
+│
+└── Vector Store/                  # Vector database examples
+    └── DB.py                      # ChromaDB initialization/querying</code></pre>
+<blockquote>
+<p><strong>Note:</strong> <code>.venv/</code>, <code>.env</code>, <code>chroma_db/</code>, and uploaded PDF files are intentionally excluded from Git using <code>.gitignore</code>.</p>
+</blockquote>
+<hr>
+<h2 id="core-modules">Core Modules</h2>
+<h3 id="1-main-web-application--apppy">1. Main Web Application — <code>app.py</code></h3>
+<p><code>app.py</code> powers the interactive Streamlit application.</p>
+<p>The application allows the user to:</p>
+<ol type="1">
+<li>Upload a PDF</li>
+<li>Extract the document text</li>
+<li>Split the document into chunks</li>
+<li>Generate embeddings</li>
+<li>Store the embeddings in a vector database</li>
+<li>Retrieve relevant chunks</li>
+<li>Ask questions about the document</li>
+<li>Generate an AI-powered answer</li>
+</ol>
+<hr>
+<h3 id="embedding-model">Embedding Model</h3>
+<p>The application uses Hugging Face embeddings:</p>
+<pre class="python"><code>from langchain_huggingface import HuggingFaceEmbeddings
+
+embeddings = HuggingFaceEmbeddings(
+    model_name="sentence-transformers/all-MiniLM-L6-v2"
+)</code></pre>
+<p>The embedding model converts text into dense numerical vectors.</p>
+<p>These vectors allow the vector database to compare semantic meaning rather than relying only on exact keyword matches.</p>
+<p>For example:</p>
+<pre class="text"><code>"How does gradient descent work?"</code></pre>
+<p>can retrieve a document section containing:</p>
+<pre class="text"><code>"Gradient descent is an optimization algorithm used to minimize a loss function..."</code></pre>
+<p>even when the wording is different.</p>
+<hr>
+<h2 id="document-processing">Document Processing</h2>
+<p>After a PDF is uploaded, the system loads it using <code>PyPDFLoader</code>.</p>
+<pre class="python"><code>loader = PyPDFLoader(file_path)
+docs = loader.load()</code></pre>
+<p>The extracted document is then split into smaller chunks:</p>
+<pre class="python"><code>splitter = RecursiveCharacterTextSplitter(
+    chunk_size=1000,
+    chunk_overlap=200
+)
+
+chunks = splitter.split_documents(docs)</code></pre>
+<h4 id="why-chunking">Why chunking?</h4>
+<p>Large documents cannot always be passed directly to an LLM.</p>
+<p>Chunking divides the document into smaller pieces while keeping enough context for retrieval.</p>
+<h4 id="chunk_size1000"><code>chunk_size=1000</code></h4>
+<p>Each chunk contains approximately 1000 characters.</p>
+<h4 id="chunk_overlap200"><code>chunk_overlap=200</code></h4>
+<p>Each new chunk shares approximately 200 characters with the previous chunk.</p>
+<p>This reduces the possibility of losing context when important information falls near a chunk boundary.</p>
+<hr>
+<h2 id="retrieval-system">Retrieval System</h2>
+<p>PageMind AI uses retrieval techniques to find the most relevant parts of a document.</p>
+<p>Example:</p>
+<pre class="python"><code>retriever = vectorstore.as_retriever(
+    search_type="mmr",
+    search_kwargs={
+        "k": 4,
+        "fetch_k": 10,
+        "lambda_mult": 0.5
+    }
+)</code></pre>
+<h4 id="parameters">Parameters</h4>
+<div class="wide-table" tabindex="0" role="region" aria-label="Scrollable data table"><table>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>k=4</code></td>
+<td>Number of final documents returned</td>
+</tr>
+<tr class="even">
+<td><code>fetch_k=10</code></td>
+<td>Number of candidate documents considered</td>
+</tr>
+<tr class="odd">
+<td><code>lambda_mult=0.5</code></td>
+<td>Balance between relevance and diversity</td>
+</tr>
+</tbody>
+</table>
+</div><hr>
+<h2 id="llm-integration">LLM Integration</h2>
+<p>The retrieved context is passed to an LLM such as Mistral:</p>
+<pre class="python"><code>from langchain_mistralai import ChatMistralAI
+
+llm = ChatMistralAI(
+    model="mistral-small-2506"
+)</code></pre>
+<p>The LLM uses the retrieved document context to generate the final answer.</p>
+<p>This helps reduce the chance of answering from unrelated information.</p>
+<hr>
+<h2 id="advanced-retrievers">Advanced Retrievers</h2>
+<h3 id="2-multi-query-retrieval--retrieversmultiquerypy">2. Multi-Query Retrieval — <code>retrievers/multiquery.py</code></h3>
+<p>A user's question may not use the same wording as the document.</p>
+<p>For example:</p>
+<pre class="text"><code>"What is gradient descent?"</code></pre>
+<p>The document might instead use:</p>
+<pre class="text"><code>"How does iterative optimization minimize a loss function?"</code></pre>
+<p>Multi-Query Retrieval solves this problem by using an LLM to generate multiple versions of the user's question.</p>
+<p>Example:</p>
+<pre class="python"><code>multi_query_retriever = MultiQueryRetriever.from_llm(
+    retriever=retriever,
+    llm=llm
+)
+
+docs = multi_query_retriever.invoke(
+    "What is gradient descent?"
+)</code></pre>
+<h4 id="how-it-works">How it works</h4>
+<pre class="text"><code>Original Question
+       ↓
+LLM generates alternative questions
+       ↓
+Multiple retrieval searches
+       ↓
+Combined results
+       ↓
+More complete context</code></pre>
+<p>This can improve recall when the wording of the question does not match the wording inside the document.</p>
+<hr>
+<h2 id="mmr-vs-similarity-search--retrieversmmrpy">MMR vs Similarity Search — <code>retrievers/mmr.py</code></h2>
+<p>The project also demonstrates the difference between standard similarity search and Maximum Marginal Relevance.</p>
+<h4 id="similarity-search">Similarity Search</h4>
+<pre class="python"><code>similarity_retriever = vectorstore.as_retriever(
+    search_type="similarity",
+    search_kwargs={"k": 3}
+)</code></pre>
+<p>Similarity search returns the chunks that are closest to the query embedding.</p>
+<p>However, several retrieved chunks may contain almost identical information.</p>
+<h4 id="mmr-search">MMR Search</h4>
+<pre class="python"><code>mmr_retriever = vectorstore.as_retriever(
+    search_type="mmr",
+    search_kwargs={"k": 3}
+)</code></pre>
+<p>MMR attempts to balance:</p>
+<ul>
+<li>Relevance to the query</li>
+<li>Diversity among retrieved chunks</li>
+</ul>
+<p>Conceptually:</p>
+<pre class="text"><code>Query
+ ↓
+Find relevant documents
+ ↓
+Choose highly relevant document
+ ↓
+Penalize redundant documents
+ ↓
+Choose diverse relevant documents</code></pre>
+<p>This can provide the LLM with broader context.</p>
+<hr>
+<h2 id="document-ingestion">Document Ingestion</h2>
+<h3 id="3-web-page-loader--document-loaderspagespy">3. Web Page Loader — <code>document loaders/pages.py</code></h3>
+<p>The project demonstrates loading content from web pages using LangChain's web loader.</p>
+<p>Example:</p>
+<pre class="python"><code>from langchain_community.document_loaders import WebBaseLoader
+
+docs = data.load()</code></pre>
+<p>The loader retrieves content from a URL and converts it into LangChain <code>Document</code> objects.</p>
+<p>These documents can then be:</p>
+<pre class="text"><code>Loaded
+ ↓
+Split
+ ↓
+Embedded
+ ↓
+Stored
+ ↓
+Retrieved</code></pre>
+<hr>
+<h2 id="pdf-loader--document-loaderspdfpy">PDF Loader — <code>document loaders/pdf.py</code></h2>
+<p>The PDF loader demonstrates how PDF documents can be loaded and split into smaller chunks.</p>
+<p>Example:</p>
+<pre class="python"><code>text_splitter = RecursiveCharacterTextSplitter(
+    chunk_size=100,
+    chunk_overlap=20,
+    length_function=len
+)</code></pre>
+<p>This example intentionally uses smaller chunks to demonstrate how chunk size affects document processing.</p>
+<p><code>length_function=len</code> means the splitter measures chunk size based on characters.</p>
+<hr>
+<h2 id="vector-store--vector-storedbpy">Vector Store — <code>Vector Store/DB.py</code></h2>
+<p>The project also demonstrates creating a vector database using ChromaDB.</p>
+<p>Example:</p>
+<pre class="python"><code>embedding_model = GoogleGenerativeAIEmbeddings(
+    model="models/gemini-embedding-001"
+)
+
+vectorstore = Chroma.from_documents(
+    documents=docs,
+    embedding=embedding_model,
+    persist_directory="chroma_db"
+)</code></pre>
+<p>The vector store contains:</p>
+<ul>
+<li>Document chunks</li>
+<li>Embeddings</li>
+<li>Metadata</li>
+</ul>
+<p>Example metadata:</p>
+<pre class="python"><code>{
+    "source": "AI_book"
+}</code></pre>
+<p>The vector database allows semantic search over the stored document chunks.</p>
+<hr>
+<h2 id="complete-rag-pipeline">Complete RAG Pipeline</h2>
+<p>The complete PageMind AI pipeline can be summarized as:</p>
+<pre class="text"><code>             ┌─────────────────┐
+             │   PDF / Document│
+             └────────┬────────┘
+                      ↓
+             ┌─────────────────┐
+             │ Document Loader │
+             └────────┬────────┘
+                      ↓
+             ┌─────────────────┐
+             │ Text Chunking   │
+             └────────┬────────┘
+                      ↓
+             ┌─────────────────┐
+             │    Embeddings   │
+             └────────┬────────┘
+                      ↓
+             ┌─────────────────┐
+             │    ChromaDB     │
+             └────────┬────────┘
+                      ↓
+              User asks question
+                      ↓
+             ┌─────────────────┐
+             │    Retriever    │
+             └────────┬────────┘
+                      ↓
+             Relevant Documents
+                      ↓
+             ┌─────────────────┐
+             │       LLM       │
+             └────────┬────────┘
+                      ↓
+                 Final Answer</code></pre>
+<hr>
+<h2 id="rocket-installation">🚀 Installation</h2>
+<h3 id="1-clone-the-repository">1. Clone the Repository</h3>
+<pre class="bash"><code>git clone https://github.com/ImNirajsingh/PageMind-AI.git
+cd PageMind-AI</code></pre>
+<hr>
+<h3 id="2-create-a-virtual-environment">2. Create a Virtual Environment</h3>
+<p>Creating a virtual environment isolates project dependencies.</p>
+<h4 id="windows">Windows</h4>
+<pre class="bash"><code>python -m venv .venv</code></pre>
+<p>Activate it:</p>
+<pre class="bash"><code>.venv\Scripts\activate</code></pre>
+<h4 id="macos--linux">macOS / Linux</h4>
+<pre class="bash"><code>python3 -m venv .venv</code></pre>
+<p>Activate it:</p>
+<pre class="bash"><code>source .venv/bin/activate</code></pre>
+<hr>
+<h2 id="install-dependencies">Install Dependencies</h2>
+<p>Install the required Python packages:</p>
+<pre class="bash"><code>pip install -r requirements.txt</code></pre>
+<hr>
+<h2 id="environment-variables">Environment Variables</h2>
+<p>Create a <code>.env</code> file in the project root.</p>
+<p>Example:</p>
+<pre class="env"><code>MISTRAL_API_KEY=your_mistral_api_key
+HUGGINGFACEHUB_API_TOKEN=your_huggingface_token
+GOOGLE_API_KEY=your_google_api_key</code></pre>
+<p>Depending on the modules you use, additional API credentials may be required.</p>
+<blockquote>
+<p><strong>Never commit your <code>.env</code> file or expose API keys publicly.</strong></p>
+</blockquote>
+<p>The <code>.env</code> file is intentionally excluded through <code>.gitignore</code>.</p>
+<hr>
+<h2 id="run-the-application">Run the Application</h2>
+<p>Make sure your virtual environment is activated.</p>
+<p>Then run:</p>
+<pre class="bash"><code>streamlit run app.py</code></pre>
+<p>Streamlit will start the application and provide a local URL such as:</p>
+<pre class="text"><code>http://localhost:8501</code></pre>
+<p>Open the URL in your browser.</p>
+<hr>
+<h2 id="using-pagemind-ai">Using PageMind AI</h2>
+<h4 id="step-1--upload-a-pdf">Step 1 — Upload a PDF</h4>
+<p>Select a book, research paper, textbook, or other supported PDF.</p>
+<h4 id="step-2--process-the-document">Step 2 — Process the Document</h4>
+<p>The application:</p>
+<pre class="text"><code>PDF
+ ↓
+Text Extraction
+ ↓
+Chunking
+ ↓
+Embedding Generation
+ ↓
+Vector Store</code></pre>
+<h4 id="step-3--ask-a-question">Step 3 — Ask a Question</h4>
+<p>Example:</p>
+<pre class="text"><code>What is backpropagation?</code></pre>
+<h4 id="step-4--retrieve-relevant-context">Step 4 — Retrieve Relevant Context</h4>
+<p>The retriever searches the vector database for relevant document chunks.</p>
+<h4 id="step-5--generate-the-answer">Step 5 — Generate the Answer</h4>
+<p>The LLM uses the retrieved context to produce the response.</p>
+<hr>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="modulenotfounderror-no-module-named-torchvision"><code>ModuleNotFoundError: No module named 'torchvision'</code></h3>
+<p>This can occur when the Hugging Face embedding stack requires PyTorch-related dependencies.</p>
+<p>Try:</p>
+<pre class="bash"><code>pip install torch torchvision torchaudio</code></pre>
+<p>For GPU-specific installations, use the appropriate installation command for your CUDA configuration from the official PyTorch installation instructions.</p>
+<hr>
+<h3 id="chromadb--sqlite-compatibility">ChromaDB / SQLite Compatibility</h3>
+<p>Some ChromaDB environments may encounter SQLite compatibility issues.</p>
+<p>One possible workaround is:</p>
+<pre class="bash"><code>pip install pysqlite3-binary</code></pre>
+<p>Then, before importing ChromaDB:</p>
+<pre class="python"><code>import pysqlite3
+import sys
+
+sys.modules["sqlite3"] = sys.modules.pop("pysqlite3")</code></pre>
+<p>Use this workaround only when your environment actually has the relevant SQLite compatibility problem.</p>
+<hr>
+<h2 id="git--security">Git &amp; Security</h2>
+<p>The following files and directories are intentionally ignored:</p>
+<pre class="text"><code>.venv/
+.env
+chroma_db/
+*.pdf
+__pycache__/
+.vscode/</code></pre>
+<p>This prevents:</p>
+<ul>
+<li>Virtual environments from being uploaded</li>
+<li>API keys from being exposed</li>
+<li>Large local vector databases from entering the repository</li>
+<li>Local/private documents from being published accidentally</li>
+</ul>
+<hr>
+<h2 id="technologies-used">Technologies Used</h2>
+<div class="wide-table" tabindex="0" role="region" aria-label="Scrollable data table"><table>
+<thead>
+<tr class="header">
+<th>Technology</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Python</strong></td>
+<td>Core programming language</td>
+</tr>
+<tr class="even">
+<td><strong>Streamlit</strong></td>
+<td>Interactive web interface</td>
+</tr>
+<tr class="odd">
+<td><strong>LangChain</strong></td>
+<td>RAG application framework</td>
+</tr>
+<tr class="even">
+<td><strong>ChromaDB</strong></td>
+<td>Vector database</td>
+</tr>
+<tr class="odd">
+<td><strong>Hugging Face</strong></td>
+<td>Embeddings</td>
+</tr>
+<tr class="even">
+<td><strong>Sentence Transformers</strong></td>
+<td>Semantic embeddings</td>
+</tr>
+<tr class="odd">
+<td><strong>Mistral AI</strong></td>
+<td>Large Language Model</td>
+</tr>
+<tr class="even">
+<td><strong>Google Gemini</strong></td>
+<td>Embeddings / AI experimentation</td>
+</tr>
+<tr class="odd">
+<td><strong>PyPDF</strong></td>
+<td>PDF document processing</td>
+</tr>
+<tr class="even">
+<td><strong>Git &amp; GitHub</strong></td>
+<td>Version control</td>
+</tr>
+</tbody>
+</table>
+</div><hr>
+<h2 id="future-improvements">Future Improvements</h2>
+<p>Possible future enhancements for PageMind AI include:</p>
+<ul>
+<li>Multi-document conversations</li>
+<li>Conversation memory</li>
+<li>Source/page citations</li>
+<li>Streaming LLM responses</li>
+<li>Better document previews</li>
+<li>OCR for scanned PDFs</li>
+<li>Hybrid search</li>
+<li>Reranking models</li>
+<li>Authentication and user accounts</li>
+<li>Cloud-based vector storage</li>
+<li>Support for DOCX, TXT, CSV and web pages</li>
+<li>Multiple LLM provider selection</li>
+<li>RAG evaluation and retrieval metrics</li>
+</ul>
+<hr>
+<h2 id="learning-goals">Learning Goals</h2>
+<p>This project is designed to provide practical experience with:</p>
+<ul>
+<li>Retrieval-Augmented Generation</li>
+<li>Vector databases</li>
+<li>Embedding models</li>
+<li>Semantic search</li>
+<li>Document processing</li>
+<li>LangChain</li>
+<li>LLM application development</li>
+<li>Information retrieval</li>
+<li>Streamlit application development</li>
+</ul>
+<hr>
+<h2 id="author">Author</h2>
+<p><strong>Niraj Singh</strong></p>
+<p>Building AI-powered applications and exploring:</p>
+<pre class="text"><code>Artificial Intelligence
+Machine Learning
+Generative AI
+RAG Systems
+LLM Applications
+Data Science</code></pre>
+<hr>
+<h2 id="support-the-project">Support the Project</h2>
+<p>If you find this project useful, consider giving the repository a ⭐ on GitHub.</p>
+<p><strong>Repository:</strong> <a href="https://github.com/ImNirajsingh/PageMind-AI">https://github.com/ImNirajsingh/PageMind-AI</a></p>
+</article><details class="project-note"><summary>Portfolio notes</summary><section class="entry" id="s0"><h2>The problem</h2><p>Readers often remember a concept but forget the words the author used. Keyword search can miss the passage entirely. I built PageMind to retrieve material by meaning and give the answer generator a small collection of relevant passages.</p></section><section class="entry" id="s1"><h2>Preparing the document</h2><p>PyPDFLoader extracts text from the uploaded PDF. A recursive splitter creates passages of about 1,000 characters with 200 characters of overlap, so a definition crossing a boundary can retain context. Dense embeddings turn these passages into vectors for search.</p></section><section class="entry" id="s2"><h2>Selecting the evidence</h2><p>The repository explores two retrieval strategies. Multi-query retrieval generates alternative phrasings to broaden the search. Maximal marginal relevance selects four passages from ten candidates, balancing similarity to the question with diversity among the results.</p></section><section class="entry" id="s3"><h2>A worked example</h2><p>Suppose a handbook describes “financial assistance” and a reader asks about “fee support.” Semantic search can connect these terms. A diverse selection can include both eligibility and application procedure, giving the generator more useful context than several near-duplicate passages.</p></section><section class="entry" id="s4"><h2>Answer behavior</h2><p>The Streamlit interface passes the question and retrieved text to the model. When the passages lack enough information, a fallback acknowledges the gap. The reliability of the answer depends on PDF text extraction and whether the relevant passage reached the final context.</p></section></details><div class="article-end"><a href="#main">Back to top</a><a href="projects.html">All projects</a></div></div></div></main>
+<footer class="wrap"><span>© 2026 Niraj Singh</span><div><a href="contact.html">Contact</a> · <a href="https://github.com/ImNirajsingh">GitHub</a> · <a href="https://www.linkedin.com/in/infoniraj/">LinkedIn</a></div></footer>
+</body>
+</html>

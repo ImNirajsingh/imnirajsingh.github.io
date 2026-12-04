@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A controlled comparison of exhaustive and sampled searches for SVM and nearest-neighbor settings.">
+<title>Tuning classifiers on Iris | Niraj Singh</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav"><a class="brand" href="index.html"><b>NS</b> Niraj Singh</a><nav aria-label="Primary"><a href="projects.html" aria-current="page">Projects</a><a href="about.html">About</a><a href="education.html">Education</a><a href="skills.html">Skills &amp; tools</a><a href="contact.html">Contact</a></nav><a class="resume" href="Niraj-Singh-Resume.pdf" download>Download CV</a></div></header>
+<main id="main"><div class="casehead wrap"><a class="crumb" href="projects.html">Projects</a> / <a class="crumb" href="projects.html#machine-learning">Machine learning</a><h1>Tuning classifiers on Iris<span>.</span></h1><p class="deck">A controlled comparison of exhaustive and sampled searches for SVM and nearest-neighbor settings.</p></div><div class="wrap reader doc-reader"><aside class="rail docrail"><div class="article-index"><b>Contents</b><nav aria-label="Article contents"><a href="#iris-dataset-classification--hyperparameter-tuning">Iris Dataset Classification &amp; Hyperparameter Tuning</a><a href="#open_book-about-the-project">📖 About the Project</a><a href="#hammer_and_wrench-built-with">🛠️ Built With</a><a href="#brain-whats-inside-the-notebook">🧠 What's Inside the Notebook</a><a href="#rocket-getting-started">🚀 Getting Started</a><a href="#niraj-singh">Niraj Singh</a><a href="#grid_search_cv_intro">Grid_Search_CV_Intro</a></nav></div><a class="read-source" href="markdown/grid-search-cv-intro.md" download>Download Markdown</a><a class="read-source" href="https://github.com/ImNirajsingh/Grid_Search_CV_Intro/blob/main/README.md">Original on GitHub</a></aside><div class="reading-column"><article class="markdown-body" id="documentation"><p>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</p>
+<h2 id="iris-dataset-classification--hyperparameter-tuning">Iris Dataset Classification &amp; Hyperparameter Tuning</h2>
+<p>Welcome to this project! This repository contains a Jupyter Notebook dedicated to classifying flower species from the classic Iris dataset using machine learning[cite: 1]. The primary focus of this project is not just on building predictive models, but on demonstrating how to systematically optimize them using advanced hyperparameter tuning techniques[cite: 1].</p>
+<h3 id="open_book-about-the-project">📖 About the Project</h3>
+<p>This project walks through a complete machine learning workflow. It starts with basic data loading and split techniques, establishes baseline classification models, and then dives deep into tuning those models to squeeze out the best possible accuracy[cite: 1].</p>
+<p>Specifically, it compares standard hyperparameter tuning using a comprehensive <strong>Grid Search</strong> against a more efficient <strong>Randomized Search</strong>[cite: 1].</p>
+<h3 id="hammer_and_wrench-built-with">🛠️ Built With</h3>
+<p>This project relies on the core Python data science stack[cite: 1]:</p>
+<ul>
+<li><strong>Data Manipulation:</strong> <code>numpy</code>, <code>pandas</code>[cite: 1]</li>
+<li><strong>Data Visualization:</strong> <code>seaborn</code>, <code>matplotlib.pyplot</code>[cite: 1]</li>
+<li><strong>Machine Learning:</strong> <code>scikit-learn</code> (<code>KNeighborsClassifier</code>, <code>SVC</code>, <code>train_test_split</code>, <code>GridSearchCV</code>, <code>RandomizedSearchCV</code>)[cite: 1]</li>
+</ul>
+<h3 id="brain-whats-inside-the-notebook">🧠 What's Inside the Notebook</h3>
+<p>Here is a breakdown of the workflow you will find inside the notebook <code>GridSearchCV.ipynb</code>[cite: 1]:</p>
+<ol type="1">
+<li><p><strong>Data Loading &amp; Preparation:</strong></p>
+<ul>
+<li>Loads the 'iris' dataset directly through Seaborn[cite: 1].</li>
+<li>Isolates the target variable (<code>species</code>, consisting of 'setosa', 'versicolor', and 'virginica') from the descriptive features[cite: 1].</li>
+<li>Splits the data into training and testing sets using an 80/20 split (<code>test_size=0.20</code>) with a fixed random state for reproducibility[cite: 1].</li>
+</ul></li>
+<li><p><strong>Baseline Modeling:</strong></p>
+<ul>
+<li>Initializes and trains a <strong>K-Nearest Neighbors (KNN)</strong> classifier starting with 13 neighbors[cite: 1].</li>
+<li>Initializes and trains a <strong>Support Vector Classifier (SVC)</strong> using automatic gamma scaling[cite: 1].</li>
+</ul></li>
+<li><p><strong>Hyperparameter Optimization (Grid Search):</strong></p>
+<ul>
+<li><p><strong>SVM Grid Search:</strong> Applies <code>GridSearchCV</code> with 5-fold cross-validation to exhaustively test different combinations of the <code>C</code> parameter (1, 10, 20, 30) and <code>kernel</code> types ('rbf', 'linear')[cite: 1].</p></li>
+<li><p><strong>KNN Grid Search:</strong> Applies <code>GridSearchCV</code> to test various neighbor counts (5, 7, 10, 12) alongside different underlying algorithms ('auto', 'ball_tree', 'kd_tree', 'brute')[cite: 1].</p></li>
+<li><p>Converts the cross-validation results into easy-to-read Pandas DataFrames to compare the mean test scores[cite: 1].</p></li>
+</ul></li>
+<li><p><strong>Hyperparameter Optimization (Randomized Search):</strong></p>
+<ul>
+<li>Implements <code>RandomizedSearchCV</code> on the SVM model as a faster alternative to Grid Search[cite: 1].</li>
+<li>Samples 4 iterations (<code>n_iter=4</code>) from the predefined parameter grid to find an optimal model efficiently[cite: 1].</li>
+</ul></li>
+</ol>
+<h3 id="rocket-getting-started">🚀 Getting Started</h3>
+<p>To run this notebook locally, ensure you have Python installed along with the required libraries.</p>
+<ol type="1">
+<li>Clone this repository to your local machine.</li>
+<li>Install the required dependencies:
+<pre class="bash"><code>pip install numpy pandas seaborn matplotlib scikit-learn
+
+
+</code></pre></li>
+</ol>
+<h2 id="niraj-singh">Niraj Singh</h2>
+<h2 id="grid_search_cv_intro">Grid_Search_CV_Intro</h2>
+<p>A beginner-friendly introduction to hyperparameter tuning and model optimization using GridSearchCV in scikit-learn.</p>
+<blockquote>
+<blockquote>
+<blockquote>
+<blockquote>
+<blockquote>
+<blockquote>
+<blockquote>
+<p>9019629af87ac3c9e8dad37b57a1b4950428048d</p>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</blockquote>
+</article><details class="project-note"><summary>Portfolio notes</summary><section class="entry" id="s0"><h2>The experiment</h2><p>The notebook establishes baseline classifiers on Iris, then varies the SVM kernel and regularization parameter. For nearest neighbors, it varies neighbor count and the search algorithm.</p></section><section class="entry" id="s1"><h2>How selection works</h2><p>Five-fold cross-validation evaluates candidate SVM settings across different partitions. Grid search visits every specified combination. The randomized experiment samples four choices, reducing the number of fits at the cost of coverage.</p></section><section class="entry" id="s2"><h2>What to look for</h2><p>The best cross-validation score answers a model-selection question. A separate test split supports the final check after the search has finished.</p></section></details><div class="article-end"><a href="#main">Back to top</a><a href="projects.html">All projects</a></div></div></div></main>
+<footer class="wrap"><span>© 2026 Niraj Singh</span><div><a href="contact.html">Contact</a> · <a href="https://github.com/ImNirajsingh">GitHub</a> · <a href="https://www.linkedin.com/in/infoniraj/">LinkedIn</a></div></footer>
+</body>
+</html>

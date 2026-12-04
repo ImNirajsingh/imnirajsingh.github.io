@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An educational classification pipeline with a Streamlit interface for exploring predictions from clinical records.">
+<title>Heart disease classification | Niraj Singh</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav"><a class="brand" href="index.html"><b>NS</b> Niraj Singh</a><nav aria-label="Primary"><a href="projects.html" aria-current="page">Projects</a><a href="about.html">About</a><a href="education.html">Education</a><a href="skills.html">Skills &amp; tools</a><a href="contact.html">Contact</a></nav><a class="resume" href="Niraj-Singh-Resume.pdf" download>Download CV</a></div></header>
+<main id="main"><div class="casehead wrap"><a class="crumb" href="projects.html">Projects</a> / <a class="crumb" href="projects.html#machine-learning">Machine learning</a><h1>Heart disease classification<span>.</span></h1><p class="deck">An educational classification pipeline with a Streamlit interface for exploring predictions from clinical records.</p></div><div class="wrap reader doc-reader"><aside class="rail docrail"><div class="article-index"><b>Contents</b><nav aria-label="Article contents"><a href="#heart-disease-prediction-an-end-to-end-machine-learning-pipeline">Heart Disease Prediction: An End-to-End Machine Learning Pipeline</a><a href="#project-overview">Project Overview</a><a href="#dataset-description">Dataset Description</a><a href="#data-preprocessing--exploratory-data-analysis-eda">Data Preprocessing &amp; Exploratory Data Analysis (EDA)</a><a href="#modeling-strategy">Modeling Strategy</a><a href="#streamlit-web-application-workflow">Streamlit Web Application Workflow</a><a href="#installation--local-setup-guide">Installation &amp; Local Setup Guide</a></nav></div><a class="read-source" href="markdown/heart-disease-prediction-project.md" download>Download Markdown</a><a class="read-source" href="https://github.com/ImNirajsingh/Heart-Disease-Prediction-Project/blob/main/README.md">Original on GitHub</a></aside><div class="reading-column"><article class="markdown-body" id="documentation"><h2 id="heart-disease-prediction-an-end-to-end-machine-learning-pipeline">Heart Disease Prediction: An End-to-End Machine Learning Pipeline</h2>
+<p><span class="tech-label">Python 3.8+</span> <span class="tech-label">Streamlit App</span> <span class="tech-label">Scikit-learn</span> <span class="tech-label">pandas · data processing</span></p>
+<h3 id="project-overview">Project Overview</h3>
+<p>Cardiovascular diseases are the leading cause of death globally. Early detection and preventive care can significantly reduce mortality rates. This repository contains a complete, end-to-end Machine Learning solution designed to predict the likelihood of heart disease in patients based on easily obtainable health metrics and clinical parameters.</p>
+<p>The project was developed by Niraj at the Indian Institute of Technology, Guwahati. It bridges the gap between raw medical data and an accessible diagnostic tool by combining thorough Exploratory Data Analysis (EDA), rigorous data preprocessing, model training, and a fully interactive web application deployed via Streamlit.</p>
+<h3 id="dataset-description">Dataset Description</h3>
+<p>The model is trained on a comprehensive heart disease dataset containing 918 patient records across 12 initial clinical attributes. The dataset includes a mix of categorical and numerical features:</p>
+<div class="wide-table" tabindex="0" role="region" aria-label="Scrollable data table"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Feature</th>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Age</strong></td>
+<td style="text-align: left;">Numerical</td>
+<td style="text-align: left;">Patient's age in years.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Sex</strong></td>
+<td style="text-align: left;">Categorical</td>
+<td style="text-align: left;">Gender of the patient (M/F).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>ChestPainType</strong></td>
+<td style="text-align: left;">Categorical</td>
+<td style="text-align: left;">Type of chest pain: Typical Angina (TA), Atypical Angina (ATA), Non-Anginal Pain (NAP), or Asymptomatic (ASY).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>RestingBP</strong></td>
+<td style="text-align: left;">Numerical</td>
+<td style="text-align: left;">Resting blood pressure in mm Hg upon admission to the hospital.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Cholesterol</strong></td>
+<td style="text-align: left;">Numerical</td>
+<td style="text-align: left;">Serum cholesterol measured in mg/dl.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>FastingBS</strong></td>
+<td style="text-align: left;">Categorical</td>
+<td style="text-align: left;">Fasting blood sugar. A value &gt; 120 mg/dl indicates high blood sugar (1 = true; 0 = false).</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>RestingECG</strong></td>
+<td style="text-align: left;">Categorical</td>
+<td style="text-align: left;">Resting electrocardiogram results (Normal, ST-T wave abnormality, or Left Ventricular Hypertrophy).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>MaxHR</strong></td>
+<td style="text-align: left;">Numerical</td>
+<td style="text-align: left;">Maximum heart rate achieved during physical exertion.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>ExerciseAngina</strong></td>
+<td style="text-align: left;">Categorical</td>
+<td style="text-align: left;">Exercise-induced angina (Y/N).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Oldpeak</strong></td>
+<td style="text-align: left;">Numerical</td>
+<td style="text-align: left;">ST depression induced by exercise relative to a resting state.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>ST_Slope</strong></td>
+<td style="text-align: left;">Categorical</td>
+<td style="text-align: left;">The slope of the peak exercise ST segment (Up, Flat, Down).</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>HeartDisease</strong></td>
+<td style="text-align: left;"><strong>Target</strong></td>
+<td style="text-align: left;"><strong>1 = High Risk of Heart Disease, 0 = Normal/Low Risk.</strong></td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="data-preprocessing--exploratory-data-analysis-eda">Data Preprocessing &amp; Exploratory Data Analysis (EDA)</h3>
+<p>To ensure the machine learning model learns genuine clinical patterns rather than noise, extensive data cleaning and preprocessing were performed in the <code>intro.ipynb</code> Jupyter Notebook[cite: 1].</p>
+<h4 id="1-exploratory-data-analysis">1. Exploratory Data Analysis</h4>
+<ul>
+<li><strong>Target Balance:</strong> The dataset was checked for class imbalance, revealing 508 cases of heart disease and 410 normal cases[cite: 1].</li>
+<li><strong>Visualizations:</strong> Count plots were generated using Seaborn to visualize the distribution of heart disease across categorical variables like <code>Sex</code>, <code>ChestPainType</code>, and <code>FastingBS</code>[cite: 1]. Histograms and KDE plots were used to understand the distributions of continuous variables like <code>Age</code> and <code>MaxHR</code>[cite: 1].</li>
+</ul>
+<h4 id="2-handling-medically-impossible-values-imputation">2. Handling Medically Impossible Values (Imputation)</h4>
+<p>During analysis, it was discovered that some patients had a <code>RestingBP</code> (Blood Pressure) and <code>Cholesterol</code> of <code>0</code>[cite: 1]. Because a living patient cannot have a blood pressure or cholesterol of zero, these were treated as missing data:</p>
+<ul>
+<li><strong>Cholesterol:</strong> The <code>0</code> values were replaced with the mean of the non-zero cholesterol values (<code>244.64 mg/dL</code>)[cite: 1].</li>
+<li><strong>RestingBP:</strong> The <code>0</code> values were replaced with the mean of the non-zero blood pressure values (<code>132.54 mm Hg</code>)[cite: 1].</li>
+</ul>
+<h4 id="3-categorical-feature-encoding">3. Categorical Feature Encoding</h4>
+<p>Machine learning models require numerical inputs. Categorical variables were converted into binary columns using Pandas' <code>pd.get_dummies</code>[cite: 1]. The <code>drop_first=True</code> parameter was applied to drop the first category of each variable (e.g., dropping <code>Sex_F</code> and keeping <code>Sex_M</code>), effectively preventing the "dummy variable trap" (perfect multicollinearity) and expanding the dataset to 16 columns[cite: 1].</p>
+<h4 id="4-feature-scaling">4. Feature Scaling</h4>
+<p>Because K-Nearest Neighbors (KNN) is a distance-based algorithm, features with larger scales (like Cholesterol in the 200s) would mathematically overpower features with smaller scales (like Oldpeak, which ranges from 0 to 6). To fix this, Scikit-Learn's <code>StandardScaler</code> was applied to standardise the numerical columns (<code>Age</code>, <code>RestingBP</code>, <code>Cholesterol</code>, <code>MaxHR</code>, <code>Oldpeak</code>) so that they all contribute equally to the model's predictions[cite: 1].</p>
+<h3 id="modeling-strategy">Modeling Strategy</h3>
+<ul>
+<li><strong>Data Splitting:</strong> The preprocessed dataset was split into an 80% training set and a 20% testing set using a random state of 42 to ensure reproducibility[cite: 1].</li>
+<li><strong>Algorithm Selection:</strong> While the Jupyter notebook includes exploratory setups with algorithms like <code>LinearRegression</code>[cite: 1], the final production model is a <strong>K-Nearest Neighbors (KNN)</strong> classifier (<code>KNN_heart.pkl</code>). KNN is highly effective for medical classification tasks as it diagnoses a new patient by finding the most historically similar patients in the dataset.</li>
+<li><strong>Artifact Serialization:</strong> To ensure the web application perfectly mimics the training environment, the trained KNN model (<code>KNN_heart.pkl</code>), the fitted scaler (<code>scaler.pkl</code>), and the exact list of encoded columns (<code>columns.pkl</code>) were exported using <code>joblib</code>.</li>
+</ul>
+<h3 id="streamlit-web-application-workflow">Streamlit Web Application Workflow</h3>
+<p>The project features a sleek frontend built with <strong>Streamlit</strong>, allowing non-technical users (like doctors or patients) to interact with the model in real-time.</p>
+<p><strong>How the Backend Pipeline Works:</strong></p>
+<ol type="1">
+<li><strong>User Input:</strong> The app captures patient details using intuitive UI components: sliders for continuous variables (e.g., Age, Max Heart Rate, Oldpeak), number inputs for precise measurements (Blood Pressure, Cholesterol), and dropdown menus for categorical data.</li>
+<li><strong>Dictionary Mapping:</strong> The inputs are mapped to a Python dictionary, dynamically appending prefixes to match the one-hot encoded format (e.g., converting a "Flat" slope input into <code>'ST_Slope_Flat': 1</code>)[cite: 2].</li>
+<li><strong>Column Alignment:</strong> The app converts this dictionary into a Pandas DataFrame. It then loops through the loaded <code>expected_columns</code> to ensure every required feature is present. If a dummy column is missing from the user's input, the app safely fills it with <code>0</code>[cite: 2].</li>
+<li><strong>Scaling &amp; Prediction:</strong> The perfectly aligned DataFrame is passed through the pre-fitted <code>scaler</code>, and the scaled array is fed into the KNN model for inference[cite: 2].</li>
+<li><strong>Output:</strong> The app conditionally triggers a red error UI stating <code>"⚠ High Risk of Heart Disease"</code> if the model predicts a <code>1</code>, or a green success UI stating <code>"✅ Low Risk of Heart Disease"</code> if the model predicts a <code>0</code>[cite: 2].</li>
+</ol>
+<img width="1920" height="916" alt="Screenshot 2026-07-22 004525" src="article-media/c0e8bb8a815fc21.png" loading="lazy">
+
+<img width="1920" height="913" alt="Screenshot 2026-07-22 004548" src="article-media/53465a2449ef206.png" loading="lazy">
+
+<img width="1920" height="902" alt="Screenshot 2026-07-22 004742" src="article-media/42724643da4a0e0.png" loading="lazy">
+
+<h3 id="installation--local-setup-guide">Installation &amp; Local Setup Guide</h3>
+<p>Follow these steps to run the application on your local machine:</p>
+<p><strong>1. Clone the repository:</strong></p>
+<pre class="bash"><code>git clone [https://github.com/ImNirajsingh/Heart-Disease-Prediction-Project.git](https://github.com/ImNirajsingh/Heart-Disease-Prediction-Project.git)
+cd heart-disease-prediction
+</code></pre>
+</article><details class="project-note"><summary>Portfolio notes</summary><section class="entry" id="s0"><h2>Working with mixed data</h2><p>The project describes 918 records, with 508 positive labels and 410 negative labels. The inputs mix measurements and categorical observations, so each incoming example needs the same feature representation as the training set.</p></section><section class="entry" id="s1"><h2>From notebook to interface</h2><p>The workflow inspects distributions, uses dummy variables for categories, and splits the dataset 80/20. A K-nearest neighbors classifier assigns a class using neighboring examples. The Streamlit interface collects inputs for that trained model.</p></section><section class="entry" id="s2"><h2>Interpreting predictions</h2><p>A classification score on a held-out subset measures performance on that dataset. This portfolio presents the project as a machine-learning exercise. Clinical use would require independent validation in its intended population.</p></section></details><div class="article-end"><a href="#main">Back to top</a><a href="projects.html">All projects</a></div></div></div></main>
+<footer class="wrap"><span>© 2026 Niraj Singh</span><div><a href="contact.html">Contact</a> · <a href="https://github.com/ImNirajsingh">GitHub</a> · <a href="https://www.linkedin.com/in/infoniraj/">LinkedIn</a></div></footer>
+</body>
+</html>

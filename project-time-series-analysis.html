@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A pair of notebooks for decomposing market price series and examining stationarity.">
+<title>Time-series analysis | Niraj Singh</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav"><a class="brand" href="index.html"><b>NS</b> Niraj Singh</a><nav aria-label="Primary"><a href="projects.html" aria-current="page">Projects</a><a href="about.html">About</a><a href="education.html">Education</a><a href="skills.html">Skills &amp; tools</a><a href="contact.html">Contact</a></nav><a class="resume" href="Niraj-Singh-Resume.pdf" download>Download CV</a></div></header>
+<main id="main"><div class="casehead wrap"><a class="crumb" href="projects.html">Projects</a> / <a class="crumb" href="projects.html#algorithms-coursework">Algorithms &amp; coursework</a><h1>Time-series analysis<span>.</span></h1><p class="deck">A pair of notebooks for decomposing market price series and examining stationarity.</p></div><div class="wrap reader doc-reader"><aside class="rail docrail"><div class="article-index"><b>Contents</b><nav aria-label="Article contents"><a href="#chart_with_upwards_trend-apple-stock-time-series-analysis">📈 Apple Stock Time Series Analysis</a><a href="#rocket-project-overview">🚀 Project Overview</a><a href="#hammer_and_wrench-tech-stack">🛠️ Tech Stack</a><a href="#gear-quick-start">⚙️ Quick Start</a></nav></div><a class="read-source" href="markdown/time-series-analysis.md" download>Download Markdown</a><a class="read-source" href="https://github.com/ImNirajsingh/time-series-analysis/blob/main/Time%20Series/README.md">Original on GitHub</a></aside><div class="reading-column"><article class="markdown-body" id="documentation"><h2 id="chart_with_upwards_trend-apple-stock-time-series-analysis">📈 Apple Stock Time Series Analysis</h2>
+<p>A comprehensive Python-based study of <strong>Apple Inc. (AAPL)</strong> stock performance. This project explores data collection, visualization, and time series decomposition into trend, seasonality, and residuals.</p>
+<hr>
+<h3 id="rocket-project-overview">🚀 Project Overview</h3>
+<p>The goal of this analysis is to decode the complexities of stock market movements by:</p>
+<ul>
+<li>📊 <strong>Visualizing</strong> historical price behaviors.</li>
+<li>🔍 <strong>Decomposing</strong> data into actionable components.</li>
+<li>🧠 <strong>Understanding</strong> underlying patterns (Trend vs. Noise).</li>
+</ul>
+<blockquote>
+<p><strong>Data Source:</strong> Real-time data fetched via the <code>yfinance</code> API for the period <strong>Jan 2023 – Jan 2025</strong>.</p>
+</blockquote>
+<hr>
+<h3 id="hammer_and_wrench-tech-stack">🛠️ Tech Stack</h3>
+<ul>
+<li><strong>Language:</strong> Python 🐍</li>
+<li><strong>Libraries:</strong>
+<ul>
+<li><code>pandas</code>: Data manipulation</li>
+<li><code>matplotlib</code>: Visualization</li>
+<li><code>statsmodels</code>: Time series decomposition</li>
+<li><code>yfinance</code>: Financial data scraping</li>
+</ul></li>
+</ul>
+<hr>
+<h3 id="gear-quick-start">⚙️ Quick Start</h3>
+<h4 id="1-clone-the-repository">1. Clone the repository</h4>
+<pre class="bash"><code>git clone https://github.com/ImNirajsingh/time-series-stock-analysis.git
+cd time-series-stock-analysis
+Use code with caution.
+
+2. Install dependencies
+bash
+pip install -r requirements.txt
+Use code with caution.
+
+3. Run the analysis
+bash
+jupyter notebook
+Use code with caution.
+
+Open the notebook and run the cells to generate the latest plots.
+📊 Core Features
+Live Data Fetching: Automatically retrieves the latest AAPL historical data.
+Visual Analytics: Generates clean, high-resolution closing price charts.
+Additive Decomposition: Breaks down the series using 
+
+
+
+
+
+
+.
+Trend 📈: Identifies long-term market direction.
+Seasonality 🔁: Highlights repeating monthly cycles (21-day period).
+Residual 🎲: Isolate random noise and anomalies. 
+📸 Sample Output
+The project generates a multi-panel decomposition plot:
+Original Series: The raw closing prices.
+Trend: The smoothed moving direction.
+Seasonal: The periodic fluctuations.
+Residuals: The remaining unexplained variance.
+🔮 Roadmap &amp; Future Improvements
+Predictive Modeling: Implementing ARIMA or LSTM for future price forecasting.
+Interactive Dashboard: Deploying a web app using Streamlit.
+Sentiment Analysis: Integrating news headlines to correlate price drops with global events. 
+🤝 Contributing &amp; Support
+Contributions make the open-source community amazing!
+Fork the Project.
+Create your Feature Branch (git checkout -b feature/AmazingFeature).
+Commit your Changes (git commit -m 'Add some AmazingFeature').
+Push to the Branch (git push origin feature/AmazingFeature).
+Open a Pull Request.
+Don't forget to give the project a ⭐ if you found it useful!
+📬 Contact
+Niraj Singh
+🔗 https://github.com/ImNirajsingh
+</code></pre>
+</article><details class="project-note"><summary>Portfolio notes</summary><section class="entry" id="s0"><h2>Inspecting a series</h2><p>The data notebook plots closing prices in time order, then separates a series into trend, seasonal, and residual components. Seeing each component helps explain why one summary statistic can hide changes across time.</p></section><section class="entry" id="s1"><h2>Testing assumptions</h2><p>The stationarity notebook applies the Augmented Dickey–Fuller and KPSS tests. They begin from different null hypotheses, so reading their results together offers a more careful check before choosing a time-series model.</p></section></details><div class="article-end"><a href="#main">Back to top</a><a href="projects.html">All projects</a></div></div></div></main>
+<footer class="wrap"><span>© 2026 Niraj Singh</span><div><a href="contact.html">Contact</a> · <a href="https://github.com/ImNirajsingh">GitHub</a> · <a href="https://www.linkedin.com/in/infoniraj/">LinkedIn</a></div></footer>
+</body>
+</html>

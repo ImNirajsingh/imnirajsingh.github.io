@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A visual comparison of DBSCAN and K-means on curved, interlocking groups of points.">
+<title>Density-based clustering | Niraj Singh</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav"><a class="brand" href="index.html"><b>NS</b> Niraj Singh</a><nav aria-label="Primary"><a href="projects.html" aria-current="page">Projects</a><a href="about.html">About</a><a href="education.html">Education</a><a href="skills.html">Skills &amp; tools</a><a href="contact.html">Contact</a></nav><a class="resume" href="Niraj-Singh-Resume.pdf" download>Download CV</a></div></header>
+<main id="main"><div class="casehead wrap"><a class="crumb" href="projects.html">Projects</a> / <a class="crumb" href="projects.html#machine-learning">Machine learning</a><h1>Density-based clustering<span>.</span></h1><p class="deck">A visual comparison of DBSCAN and K-means on curved, interlocking groups of points.</p></div><div class="wrap reader doc-reader"><aside class="rail docrail"><div class="article-index"><b>Contents</b><nav aria-label="Article contents"><a href="#milky_way-clustering-with-dbscan-vs-k-means-a-comparative-analysis">🌌 Clustering with DBSCAN vs. K-Means: A Comparative Analysis</a><a href="#pushpin-project-overview">📌 Project Overview</a><a href="#hammer_and_wrench-technology-stack--libraries">🛠️ Technology Stack &amp; Libraries</a><a href="#rocket-notebook-workflow">🚀 Notebook Workflow</a><a href="#computer-how-to-run-locally">💻 How to Run Locally</a><a href="#chart_with_downwards_trend-dimensionality-reduction-using-pca">📉 Dimensionality Reduction using PCA</a><a href="#pushpin-project-overview-1">📌 Project Overview</a><a href="#hammer_and_wrench-technology-stack--libraries-1">🛠️ Technology Stack &amp; Libraries</a><a href="#rocket-notebook-workflow-1">🚀 Notebook Workflow</a><a href="#computer-how-to-run-locally-1">💻 How to Run Locally</a><a href="#niraj-singh---iit-guwahati28">Niraj Singh - IIT Guwahati'28</a></nav></div><a class="read-source" href="markdown/introduction-to-dbscan.md" download>Download Markdown</a><a class="read-source" href="https://github.com/ImNirajsingh/Introduction_to_dbscan/blob/main/README.md">Original on GitHub</a></aside><div class="reading-column"><article class="markdown-body" id="documentation"><h2 id="milky_way-clustering-with-dbscan-vs-k-means-a-comparative-analysis">🌌 Clustering with DBSCAN vs. K-Means: A Comparative Analysis</h2>
+<p>An interactive Python Jupyter Notebook demonstrating the strengths of Density-Based Spatial Clustering of Applications with Noise (<strong>DBSCAN</strong>) compared to traditional K-Means clustering when dealing with non-linear data structures.</p>
+<hr>
+<h3 id="pushpin-project-overview">📌 Project Overview</h3>
+<p>Traditional clustering algorithms like K-Means often struggle with arbitrarily shaped clusters or datasets with a lot of noise. This notebook uses a synthetically generated "half-moon" dataset to visually demonstrate how DBSCAN effectively identifies contiguous regions of high data density, outperforming K-Means on non-linear shapes.</p>
+<hr>
+<h3 id="hammer_and_wrench-technology-stack--libraries">🛠️ Technology Stack &amp; Libraries</h3>
+<p>This notebook runs on a <strong>Python 3</strong> environment and utilizes the following data science libraries:</p>
+<ul>
+<li><strong>Data Manipulation:</strong> <code>pandas</code></li>
+<li><strong>Data Visualization:</strong> <code>matplotlib.pyplot</code>, <code>seaborn</code></li>
+<li><strong>Machine Learning (Scikit-Learn):</strong>
+<ul>
+<li>Data Generation: <code>make_blobs</code>, <code>make_moons</code></li>
+<li>Preprocessing: <code>StandardScaler</code></li>
+<li>Clustering Algorithms: <code>KMeans</code>, <code>DBSCAN</code></li>
+</ul></li>
+</ul>
+<hr>
+<h3 id="rocket-notebook-workflow">🚀 Notebook Workflow</h3>
+<h4 id="1-synthetic-data-generation">1. Synthetic Data Generation</h4>
+<ul>
+<li>Uses Scikit-Learn's <code>make_moons</code> function to generate a 2D dataset of 500 samples structured as two interleaving half circles, with slight Gaussian noise (<code>noise=0.05</code>).</li>
+<li>Loads the synthetic coordinates into a Pandas DataFrame for easy handling (<code>Feature_1</code>, <code>Feature_2</code>).</li>
+</ul>
+<h4 id="2-feature-scaling">2. Feature Scaling</h4>
+<ul>
+<li>Standardizes the features using <code>StandardScaler</code> to ensure distance metrics (which DBSCAN and KMeans heavily rely on) are computed uniformly across both axes.</li>
+</ul>
+<h4 id="3-applying-clustering-algorithms">3. Applying Clustering Algorithms</h4>
+<ul>
+<li>Initializes and fits the <strong>DBSCAN</strong> algorithm with defined hyper-parameters (e.g., <code>eps=0.5</code>, <code>min_samples=5</code>).</li>
+<li>Evaluates how the density-based approach maps the clusters compared to standard centroid-based approaches.</li>
+</ul>
+<img width="587" height="432" alt="image" src="article-media/de2f12d4b2be4fe.png" loading="lazy">
+
+<h4 id="4-visualizing-the-results">4. Visualizing the Results</h4>
+<ul>
+<li>Uses <code>seaborn.scatterplot</code> to map the dataset and color-code the points based on their predicted cluster labels, clearly illustrating the clustering boundaries.</li>
+</ul>
+<img width="587" height="432" alt="image" src="article-media/5d18cbcecc3396d.png" loading="lazy">
+
+<hr>
+<h3 id="computer-how-to-run-locally">💻 How to Run Locally</h3>
+<ol type="1">
+<li>Ensure you have the required libraries installed:
+<pre class="bash"><code>pip install pandas matplotlib seaborn scikit-learn jupyter
+
+
+
+
+</code></pre></li>
+</ol>
+<h2 id="chart_with_downwards_trend-dimensionality-reduction-using-pca">📉 Dimensionality Reduction using PCA</h2>
+<p>An interactive Python Jupyter Notebook focused on simplifying highly dimensional data. This project demonstrates how to use <strong>Principal Component Analysis (PCA)</strong> to reduce a 5-dimensional dataset down to 2 dimensions for easy visualization without losing critical variance.</p>
+<hr>
+<h3 id="pushpin-project-overview-1">📌 Project Overview</h3>
+<p>Visualizing data with more than 3 dimensions is practically impossible for the human eye. This notebook explores how PCA mathematically transforms high-dimensional features into orthogonal "Principal Components." By isolating the components that hold the most variance, we can plot complex data onto a simple 2D graph.</p>
+<hr>
+<h3 id="hammer_and_wrench-technology-stack--libraries-1">🛠️ Technology Stack &amp; Libraries</h3>
+<p>This notebook runs on a <strong>Python 3</strong> environment and uses the following libraries:</p>
+<ul>
+<li><strong>Data Manipulation:</strong> <code>pandas</code></li>
+<li><strong>Data Visualization:</strong> <code>matplotlib.pyplot</code>, <code>seaborn</code></li>
+<li><strong>Machine Learning (Scikit-Learn):</strong>
+<ul>
+<li>Data Generation: <code>make_blobs</code></li>
+<li>Preprocessing: <code>StandardScaler</code></li>
+<li>Dimensionality Reduction: <code>PCA</code></li>
+</ul></li>
+</ul>
+<hr>
+<h3 id="rocket-notebook-workflow-1">🚀 Notebook Workflow</h3>
+<h4 id="1-high-dimensional-data-generation">1. High-Dimensional Data Generation</h4>
+<ul>
+<li>Utilizes Scikit-Learn's <code>make_blobs</code> to generate a synthetic dataset with <strong>500 samples</strong> and <strong>5 distinct features</strong> (<code>n_features=5</code>).</li>
+<li>The data is generated around 3 distinct centers/clusters (<code>centers=3</code>).</li>
+</ul>
+<h4 id="2-standardization">2. Standardization</h4>
+<ul>
+<li>Applies a <code>StandardScaler</code> to the dataset. Since PCA is a variance-maximizing exercise, standardizing the data (mean = 0, variance = 1) is a critical prerequisite to ensure features with larger scales don't disproportionately dominate the principal components.</li>
+</ul>
+<h4 id="3-principal-component-analysis-pca">3. Principal Component Analysis (PCA)</h4>
+<ul>
+<li>Initializes the PCA model and configures it to extract the top two dimensions (<code>n_components=2</code>).</li>
+<li>Fits and transforms the scaled 5D data, effectively compressing it into a 2-dimensional array.</li>
+</ul>
+<h4 id="4-2d-visualization">4. 2D Visualization</h4>
+<ul>
+<li>Constructs a new Pandas DataFrame containing the extracted components (<code>PC1</code> and <code>PC2</code>) alongside their true cluster labels.</li>
+<li>Employs <code>seaborn.scatterplot</code> to map the new 2D data, demonstrating how the original 3 clusters remain distinctly separable even after dropping 3 spatial dimensions.</li>
+<li>
+</li></ul>
+<img width="565" height="433" alt="image" src="article-media/45b5fd57c240ae5.png" loading="lazy">
+
+<hr>
+<h3 id="computer-how-to-run-locally-1">💻 How to Run Locally</h3>
+<ol type="1">
+<li>Ensure you have the necessary libraries installed:
+<pre class="bash"><code>pip install pandas matplotlib seaborn scikit-learn jupyter</code></pre></li>
+</ol>
+<p>=======</p>
+<h3 id="niraj-singh---iit-guwahati28">Niraj Singh - IIT Guwahati'28</h3>
+</article><details class="project-note"><summary>Portfolio notes</summary><section class="entry" id="s0"><h2>Why two moons?</h2><p>The notebook generates 500 samples in two noisy half-moons. Points from one moon follow a curved neighborhood, which makes a nearest-centroid partition a poor description of the underlying shape.</p></section><section class="entry" id="s1"><h2>Comparing cluster assignments</h2><p>K-means assigns each point to a center. DBSCAN connects dense neighborhoods and can mark isolated points as noise. Coloring the same observations by each model’s labels shows how their assumptions change the partition.</p></section><section class="entry" id="s2"><h2>A second exploration</h2><p>The repository also documents a PCA exercise on five-dimensional synthetic data. Standardizing the features makes a projection onto high-variance directions easier to interpret.</p></section></details><div class="article-end"><a href="#main">Back to top</a><a href="projects.html">All projects</a></div></div></div></main>
+<footer class="wrap"><span>© 2026 Niraj Singh</span><div><a href="contact.html">Contact</a> · <a href="https://github.com/ImNirajsingh">GitHub</a> · <a href="https://www.linkedin.com/in/infoniraj/">LinkedIn</a></div></footer>
+</body>
+</html>

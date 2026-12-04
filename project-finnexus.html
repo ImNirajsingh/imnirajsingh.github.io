@@ -1,0 +1,1846 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A conversational analyst for bank statements. Ask for a spending total, find a transaction by description, or investigate an unusual payment in the same conversation.">
+<title>FinNexus | Niraj Singh</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav"><a class="brand" href="index.html"><b>NS</b> Niraj Singh</a><nav aria-label="Primary"><a href="projects.html" aria-current="page">Projects</a><a href="about.html">About</a><a href="education.html">Education</a><a href="skills.html">Skills &amp; tools</a><a href="contact.html">Contact</a></nav><a class="resume" href="Niraj-Singh-Resume.pdf" download>Download CV</a></div></header>
+<main id="main"><div class="casehead wrap"><a class="crumb" href="projects.html">Projects</a> / <a class="crumb" href="projects.html#applied-ai">Applied AI</a><h1>FinNexus<span>.</span></h1><p class="deck">A conversational analyst for bank statements. Ask for a spending total, find a transaction by description, or investigate an unusual payment in the same conversation.</p></div><div class="wrap reader doc-reader"><aside class="rail docrail"><div class="article-index"><b>Contents</b><nav aria-label="Article contents"><a href="#finnexus---financial-retrieval--analytics-system">FinNexus - Financial Retrieval &amp; Analytics System</a><a href="#overview">Overview</a><a href="#problem-statement">Problem Statement</a><a href="#key-capabilities">Key Capabilities</a><a href="#system-architecture">System Architecture</a><a href="#end-to-end-data-flow">End-to-End Data Flow</a><a href="#file_folder-project-structure">📁 Project Structure</a><a href="#architecture-layers">Architecture Layers</a><a href="#1-statement-ingestion">1. Statement Ingestion</a><a href="#handling-imperfect-csv-files">Handling Imperfect CSV Files</a><a href="#2-data-normalization">2. Data Normalization</a><a href="#3-feature-engineering">3. Feature Engineering</a><a href="#temporal-features">Temporal Features</a><a href="#amount-features">Amount Features</a><a href="#balance-consistency-features">Balance Consistency Features</a><a href="#high-value-transaction-detection">High-Value Transaction Detection</a><a href="#transaction-timing-features">Transaction Timing Features</a><a href="#description-features">Description Features</a><a href="#4-financial-analytics">4. Financial Analytics</a><a href="#financial-metrics">Financial Metrics</a><a href="#monthly-analysis">Monthly Analysis</a><a href="#category-analysis">Category Analysis</a><a href="#recurring-transaction-detection">Recurring Transaction Detection</a><a href="#frequency-classification">Frequency Classification</a><a href="#5-machine-learning-anomaly-detection">5. Machine Learning Anomaly Detection</a><a href="#isolation-forest">Isolation Forest</a><a href="#6-retrieval-augmented-generation">6. Retrieval-Augmented Generation</a><a href="#transaction-documents">Transaction Documents</a><a href="#embeddings">Embeddings</a><a href="#chroma-vector-store">Chroma Vector Store</a><a href="#uploaded-statement-rag">Uploaded-Statement RAG</a><a href="#semantic-transaction-search">Semantic Transaction Search</a><a href="#7-query-routing-with-langgraph">7. Query Routing with LangGraph</a><a href="#agent-state">Agent State</a><a href="#query-router">Query Router</a><a href="#analytics-route">Analytics Route</a><a href="#rag-route">RAG Route</a><a href="#ml-route">ML Route</a><a href="#hybrid-route">Hybrid Route</a><a href="#why-query-routing-matters">Why Query Routing Matters</a><a href="#langgraph-execution">LangGraph Execution</a><a href="#route-executor">Route Executor</a><a href="#8-llm-response-generation">8. LLM Response Generation</a><a href="#groq-client">Groq Client</a><a href="#grounded-response-generation">Grounded Response Generation</a><a href="#financial-safety-principle">Financial Safety Principle</a><a href="#9-streamlit-application">9. Streamlit Application</a><a href="#upload-workflow">Upload Workflow</a><a href="#dashboard">Dashboard</a><a href="#ai-financial-assistant">AI Financial Assistant</a><a href="#complete-user-query-flow">Complete User Query Flow</a><a href="#10-configuration">10. Configuration</a><a href="#environment-variables">Environment Variables</a><a href="#11-dependencies">11. Dependencies</a><a href="#12-installation">12. Installation</a><a href="#clone-the-repository">Clone the repository</a><a href="#create-a-virtual-environment">Create a virtual environment</a><a href="#install-dependencies">Install Dependencies</a><a href="#configure-environment-variables">Configure Environment Variables</a><a href="#13-run-the-application">13. Run the Application</a><a href="#upload-a-statement">Upload a Statement</a><a href="#14-notebooks">14. Notebooks</a><a href="#15-testing">15. Testing</a><a href="#16-vector-store-diagnostics">16. Vector Store Diagnostics</a><a href="#17-design-philosophy">17. Design Philosophy</a><a href="#deterministic-layer-vs-ai-layer">Deterministic Layer vs AI Layer</a><a href="#18-privacy-and-security-considerations">18. Privacy and Security Considerations</a><a href="#19-current-limitations">19. Current Limitations</a><a href="#20-future-improvements">20. Future Improvements</a><a href="#advanced-statement-ingestion">Advanced Statement Ingestion</a><a href="#multi-bank-schema-detection">Multi-Bank Schema Detection</a><a href="#better-query-understanding">Better Query Understanding</a><a href="#advanced-financial-intelligence">Advanced Financial Intelligence</a><a href="#more-advanced-anomaly-detection">More Advanced Anomaly Detection</a><a href="#better-rag-evaluation">Better RAG Evaluation</a><a href="#21-example-questions">21. Example Questions</a><a href="#22-important-implementation-concepts">22. Important Implementation Concepts</a><a href="#23-architectural-separation">23. Architectural Separation</a><a href="#24-development-workflow">24. Development Workflow</a><a href="#25-repository-organization-principles">25. Repository Organization Principles</a><a href="#26-project-status">26. Project Status</a><a href="#27-technology-stack">27. Technology Stack</a><a href="#author">Author</a><a href="#why-this-project-matters">Why This Project Matters</a></nav></div><a class="read-source" href="markdown/finnexus.md" download>Download Markdown</a><a class="read-source" href="https://github.com/ImNirajsingh/FinNexus/blob/main/README.md">Original on GitHub</a></aside><div class="reading-column"><article class="markdown-body" id="documentation"><h2 id="finnexus---financial-retrieval--analytics-system">FinNexus - Financial Retrieval &amp; Analytics System</h2>
+<blockquote>
+<p><strong>An AI-powered bank statement analysis system combining deterministic financial analytics, feature engineering, anomaly detection, semantic transaction retrieval, and LangGraph-based question routing.</strong></p>
+</blockquote>
+<p><strong>Repository:</strong> <a href="https://github.com/ImNirajsingh/FinNexus">ImNirajsingh/FinNexus</a></p>
+<hr>
+<h3 id="overview">Overview</h3>
+<p><strong>FinNexus</strong> is a modular financial intelligence system designed to transform raw bank statements into structured, analyzable financial data and provide an AI-powered interface for exploring transactions.</p>
+<p>The system combines traditional data analytics with modern AI techniques:</p>
+<ul>
+<li><strong>Bank statement ingestion</strong></li>
+<li><strong>Transaction normalization and cleaning</strong></li>
+<li><strong>Financial feature engineering</strong></li>
+<li><strong>Financial analytics</strong></li>
+<li><strong>Monthly trend analysis</strong></li>
+<li><strong>Category-level analysis</strong></li>
+<li><strong>Recurring transaction detection</strong></li>
+<li><strong>Machine-learning-based anomaly detection</strong></li>
+<li><strong>Semantic transaction search using RAG</strong></li>
+<li><strong>LangGraph-based query routing</strong></li>
+<li><strong>LLM-powered grounded responses</strong></li>
+<li><strong>Streamlit interactive dashboard</strong></li>
+</ul>
+<p>The central design principle is:</p>
+<blockquote>
+<p><strong>Use deterministic Python analytics as the source of truth for numerical financial information, and use the LLM primarily for interpreting and communicating verified results.</strong></p>
+</blockquote>
+<p>This prevents the language model from independently inventing transaction amounts, dates, balances, or financial statistics.</p>
+<hr>
+<h2 id="problem-statement">Problem Statement</h2>
+<p>Bank statements contain large amounts of semi-structured transactional information.</p>
+<p>A typical statement may contain:</p>
+<ul>
+<li>Transaction dates</li>
+<li>Value dates</li>
+<li>Descriptions</li>
+<li>Reference numbers</li>
+<li>Debit/credit indicators</li>
+<li>Transaction amounts</li>
+<li>Account balances</li>
+<li>Payment channels</li>
+<li>Merchant/counterparty information</li>
+</ul>
+<p>Although the data is highly valuable, manually answering questions such as:</p>
+<blockquote>
+<p>How much did I spend this month?</p>
+</blockquote>
+<blockquote>
+<p>What were my largest expenses?</p>
+</blockquote>
+<blockquote>
+<p>Which transactions were made to a particular merchant?</p>
+</blockquote>
+<blockquote>
+<p>Which transactions look unusual?</p>
+</blockquote>
+<blockquote>
+<p>What are my recurring payments?</p>
+</blockquote>
+<blockquote>
+<p>Why did my expenses increase?</p>
+</blockquote>
+<p>can become difficult when a statement contains hundreds or thousands of transactions.</p>
+<p>The purpose of this project is to build a reusable pipeline that converts the statement into a structured financial representation and exposes that information through both:</p>
+<ol type="1">
+<li><strong>Deterministic analytics</strong></li>
+<li><strong>Natural-language AI interaction</strong></li>
+</ol>
+<hr>
+<h2 id="key-capabilities">Key Capabilities</h2>
+<div class="wide-table" tabindex="0" role="region" aria-label="Scrollable data table"><table>
+<thead>
+<tr class="header">
+<th>Capability</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Statement ingestion</td>
+<td>Load CSV and Excel bank statements</td>
+</tr>
+<tr class="even">
+<td>Schema normalization</td>
+<td>Convert different bank column names into a canonical schema</td>
+</tr>
+<tr class="odd">
+<td>Data cleaning</td>
+<td>Normalize dates, amounts and transaction types</td>
+</tr>
+<tr class="even">
+<td>Feature engineering</td>
+<td>Generate temporal, balance and transaction-derived features</td>
+</tr>
+<tr class="odd">
+<td>Financial metrics</td>
+<td>Calculate income, expenses, cash flow and transaction statistics</td>
+</tr>
+<tr class="even">
+<td>Monthly analysis</td>
+<td>Analyze income, expenses and transaction activity over time</td>
+</tr>
+<tr class="odd">
+<td>Category analysis</td>
+<td>Aggregate transactions by financial category</td>
+</tr>
+<tr class="even">
+<td>Recurring detection</td>
+<td>Identify repeated transactions and estimate frequency</td>
+</tr>
+<tr class="odd">
+<td>Anomaly detection</td>
+<td>Detect unusual transactions using Isolation Forest</td>
+</tr>
+<tr class="even">
+<td>Semantic search</td>
+<td>Search transactions using natural-language queries</td>
+</tr>
+<tr class="odd">
+<td>RAG</td>
+<td>Retrieve relevant transaction records before generating answers</td>
+</tr>
+<tr class="even">
+<td>Query routing</td>
+<td>Route questions to analytics, RAG, ML or hybrid workflows</td>
+</tr>
+<tr class="odd">
+<td>LLM responses</td>
+<td>Convert verified structured results into natural-language explanations</td>
+</tr>
+<tr class="even">
+<td>Dashboard</td>
+<td>Explore uploaded statements through Streamlit</td>
+</tr>
+</tbody>
+</table>
+</div><hr>
+<h2 id="system-architecture">System Architecture</h2>
+<p>The project follows a modular architecture where each responsibility is separated into its own package.</p>
+<figure><a href="article-media/financial-architecture.svg"><img alt="Financial analytics system architecture, from uploaded statement to grounded response" src="article-media/financial-architecture.svg"></a><figcaption>System architecture · Open full size</figcaption></figure><details><summary>Diagram source</summary><pre class="mermaid"><code>flowchart TD
+
+    A[Bank Statement&lt;br/&gt;CSV / XLSX / XLS]
+
+    A --&gt; B[Statement Loader]
+    B --&gt; C[Normalization]
+    C --&gt; D[Feature Engineering]
+
+    D --&gt; E[Processed Transaction Data]
+
+    E --&gt; F[Financial Analytics]
+    E --&gt; G[Monthly Analysis]
+    E --&gt; H[Category Analysis]
+    E --&gt; I[Recurring Detection]
+    E --&gt; J[Anomaly Detection]
+
+    E --&gt; K[Transaction Documents]
+    K --&gt; L[Embeddings]
+    L --&gt; M[Chroma Vector Store]
+    M --&gt; N[Semantic Retrieval]
+
+    O[User Question] --&gt; P[LangGraph]
+    P --&gt; Q[Query Router]
+
+    Q --&gt;|Analytics| F
+    Q --&gt;|RAG| N
+    Q --&gt;|ML| J
+    Q --&gt;|Hybrid| F
+    Q --&gt;|Hybrid| J
+    Q --&gt;|Hybrid| N
+
+    F --&gt; R[Structured Context]
+    G --&gt; R
+    H --&gt; R
+    I --&gt; R
+    J --&gt; R
+    N --&gt; R
+
+    R --&gt; S[Response Generator]
+    S --&gt; T[Groq LLM]
+    T --&gt; U[Grounded Financial Answer]
+
+    U --&gt; V[Streamlit UI]</code></pre>
+</details><hr>
+<h2 id="end-to-end-data-flow">End-to-End Data Flow</h2>
+<p>The application processes an uploaded statement through several stages.</p>
+<pre class="text"><code>Bank Statement
+      │
+      ▼
+┌─────────────────────┐
+│ Statement Ingestion │
+└──────────┬──────────┘
+           │
+           ▼
+┌──────────────────────────┐
+│ Schema Normalization     │
+│ dates / amounts / types  │
+└──────────┬───────────────┘
+           │
+           ▼
+┌──────────────────────────┐
+│ Feature Engineering      │
+│ temporal / balance /     │
+│ description features     │
+└──────────┬───────────────┘
+           │
+           ├───────────────► Financial Analytics
+           │
+           ├───────────────► Monthly Analysis
+           │
+           ├───────────────► Category Analysis
+           │
+           ├───────────────► Recurring Detection
+           │
+           ├───────────────► Anomaly Detection
+           │
+           └───────────────► RAG / Vector Search
+                                      │
+                                      ▼
+                              Relevant Transactions
+                                      │
+                                      ▼
+User Question ──► Query Router ──► Execution Path
+                                      │
+                                      ▼
+                              Structured Context
+                                      │
+                                      ▼
+                              Response Generator
+                                      │
+                                      ▼
+                                Groq LLM
+                                      │
+                                      ▼
+                              Final AI Answer</code></pre>
+<hr>
+<h2 id="file_folder-project-structure">📁 Project Structure</h2>
+<pre class="text"><code>Bank-Statement-AI-Analyzer/
+│
+├── README.md
+├── requirements.txt
+├── .gitignore
+├── .env.example
+│
+├── app/
+│   └── streamlit_app.py
+│
+├── src/
+│   ├── __init__.py
+│   │
+│   ├── analytics/
+│   │   ├── category_analysis.py
+│   │   ├── financial_metrics.py
+│   │   ├── monthly_analysis.py
+│   │   └── recurring.py
+│   │
+│   ├── graph/
+│   │   ├── financial_graph.py
+│   │   ├── query_router.py
+│   │   ├── route_executor.py
+│   │   └── state.py
+│   │
+│   ├── ingestion/
+│   │   └── statement_loader.py
+│   │
+│   ├── llm/
+│   │   ├── groq_client.py
+│   │   └── response_generator.py
+│   │
+│   ├── ml/
+│   │   └── anomaly_detection.py
+│   │
+│   ├── preprocessing/
+│   │   ├── cleaning.py
+│   │   ├── description_features.py
+│   │   ├── feature_engineering.py
+│   │   ├── uploaded_statement_features.py
+│   │   └── update_transaction_features.py
+│   │
+│   ├── rag/
+│   │   ├── check_vectorstore.py
+│   │   ├── documents.py
+│   │   ├── embeddings.py
+│   │   ├── retriever.py
+│   │   └── vectorstore.py
+│   │
+│   └── utils/
+│       └── config.py
+│
+├── notebooks/
+│   ├── 01_preprocessing.ipynb
+│   ├── 02_feature_engineering.ipynb
+│   ├── 03_eda.ipynb
+│   ├── 04_ml_anomaly_detection.ipynb
+│   └── 05_rag_evaluation.ipynb
+│
+└── tests/
+    └── test_analytics.py</code></pre>
+<blockquote>
+<p><strong>Implementation note:</strong> the current Streamlit application also imports <code>src.rag.uploaded_retriever</code>, which is not shown in the structure above. If that module is part of the current working tree, it should be included in the repository tree as well.</p>
+</blockquote>
+<hr>
+<h2 id="architecture-layers">Architecture Layers</h2>
+<p>The application can be understood as seven major layers.</p>
+<h4 id="1-ingestion-layer">1. Ingestion Layer</h4>
+<p>Responsible for reading bank statements and converting them into DataFrames.</p>
+<pre class="text"><code>Bank CSV / Excel
+       ↓
+statement_loader.py
+       ↓
+Raw DataFrame</code></pre>
+<h4 id="2-preprocessing-layer">2. Preprocessing Layer</h4>
+<p>Responsible for converting inconsistent bank data into a predictable transaction representation.</p>
+<pre class="text"><code>Raw DataFrame
+      ↓
+Normalization
+      ↓
+Feature Engineering
+      ↓
+Analysis-ready DataFrame</code></pre>
+<h4 id="3-analytics-layer">3. Analytics Layer</h4>
+<p>Provides deterministic calculations.</p>
+<pre class="text"><code>Analysis-ready DataFrame
+        │
+        ├── Financial Metrics
+        ├── Monthly Analysis
+        ├── Category Analysis
+        └── Recurring Transactions</code></pre>
+<h4 id="4-machine-learning-layer">4. Machine Learning Layer</h4>
+<p>Detects potentially unusual transactions.</p>
+<pre class="text"><code>Transaction Features
+        ↓
+Isolation Forest
+        ↓
+Anomaly Score / Rank</code></pre>
+<h4 id="5-rag-layer">5. RAG Layer</h4>
+<p>Converts transactions into searchable documents and retrieves semantically relevant transactions.</p>
+<pre class="text"><code>Transactions
+    ↓
+LangChain Documents
+    ↓
+Embeddings
+    ↓
+Chroma
+    ↓
+Similarity Search</code></pre>
+<h4 id="6-agent--graph-layer">6. Agent / Graph Layer</h4>
+<p>Determines which capability should answer the user's question.</p>
+<pre class="text"><code>User Query
+    ↓
+Query Router
+    ↓
+Analytics / RAG / ML / Hybrid</code></pre>
+<h4 id="7-llm-layer">7. LLM Layer</h4>
+<p>Transforms verified structured context into a readable answer.</p>
+<pre class="text"><code>Structured Context
+       ↓
+Response Generator
+       ↓
+Groq
+       ↓
+Natural Language Response</code></pre>
+<hr>
+<h2 id="1-statement-ingestion">1. Statement Ingestion</h2>
+<p>The ingestion module is located at:</p>
+<pre class="text"><code>src/ingestion/statement_loader.py</code></pre>
+<p>Its purpose is to make the application robust against differences in bank statement formats.</p>
+<p>The loader supports:</p>
+<ul>
+<li>CSV</li>
+<li>XLSX</li>
+<li>XLS</li>
+</ul>
+<p>The Streamlit application passes uploaded files directly to:</p>
+<pre class="python"><code>load_statement(uploaded_file)</code></pre>
+<p>followed by:</p>
+<pre class="python"><code>normalize_statement(raw_df)</code></pre>
+<p>The loader contains column aliases and normalization logic for common bank fields such as:</p>
+<pre class="text"><code>Transaction Date
+Value Date
+Description
+Chq /Ref No.
+Amount
+Dr / Cr
+Balance</code></pre>
+<p>These are converted into a consistent internal representation.</p>
+<hr>
+<h2 id="handling-imperfect-csv-files">Handling Imperfect CSV Files</h2>
+<p>Bank exports are not always clean CSV files.</p>
+<p>The ingestion implementation contains additional handling for malformed CSV input, including:</p>
+<ul>
+<li>empty files</li>
+<li>placeholder content</li>
+<li>encoding issues</li>
+<li>comments</li>
+<li>irregular row lengths</li>
+<li>malformed headers</li>
+<li>merged header/data rows</li>
+<li>reconstructed CSV rows</li>
+</ul>
+<p>The loader can therefore attempt to repair certain malformed statement structures before failing.</p>
+<p>This is particularly important because financial data exported from different banking systems can have significantly different layouts.</p>
+<hr>
+<h2 id="2-data-normalization">2. Data Normalization</h2>
+<p>After loading, the statement is converted into a canonical schema.</p>
+<p>A representative internal structure is:</p>
+<pre class="text"><code>transaction_id
+transaction_datetime
+value_date
+description
+reference_no
+amount
+transaction_type
+balance
+balance_type</code></pre>
+<p>The normalization process also converts:</p>
+<h4 id="dates">Dates</h4>
+<pre class="python"><code>pd.to_datetime(...)</code></pre>
+<h4 id="amounts">Amounts</h4>
+<pre class="python"><code>pd.to_numeric(...)</code></pre>
+<h4 id="transaction-types">Transaction types</h4>
+<pre class="text"><code>CR
+DR</code></pre>
+<p>The analytics modules also contain their own normalization helpers so that they can accept both raw bank-export columns and already-normalized transaction DataFrames.</p>
+<hr>
+<h2 id="3-feature-engineering">3. Feature Engineering</h2>
+<p>Feature engineering is performed primarily through:</p>
+<pre class="text"><code>src/preprocessing/uploaded_statement_features.py
+src/preprocessing/description_features.py</code></pre>
+<p>The uploaded-statement feature pipeline creates temporal and financial features from the normalized transaction table.</p>
+<hr>
+<h3 id="temporal-features">Temporal Features</h3>
+<p>For each transaction, the pipeline derives:</p>
+<pre class="text"><code>date
+year
+month
+month_name
+day
+day_of_week
+hour</code></pre>
+<p>For example:</p>
+<pre class="text"><code>transaction_datetime
+        ↓
+2026-09-15 14:32:00
+        ↓
+year = 2026
+month = 9
+day = 15
+day_of_week = Tuesday
+hour = 14</code></pre>
+<p>These features can later be used for:</p>
+<ul>
+<li>monthly analysis</li>
+<li>behavioral analysis</li>
+<li>anomaly detection</li>
+<li>transaction timing analysis</li>
+</ul>
+<hr>
+<h2 id="amount-features">Amount Features</h2>
+<p>The system generates:</p>
+<pre class="text"><code>amount_abs
+signed_amount</code></pre>
+<p><code>amount_abs</code> represents the absolute transaction value.</p>
+<p><code>signed_amount</code> represents cash-flow direction:</p>
+<pre class="text"><code>Credit → positive
+Debit  → negative</code></pre>
+<p>This makes it possible to calculate:</p>
+<pre class="text"><code>Net Cash Flow
+=
+Total Income - Total Expense</code></pre>
+<hr>
+<h2 id="balance-consistency-features">Balance Consistency Features</h2>
+<p>The feature pipeline also derives:</p>
+<pre class="text"><code>previous_balance
+balance_change
+expected_balance
+balance_difference</code></pre>
+<p>Conceptually:</p>
+<pre class="text"><code>Expected Balance
+=
+Previous Balance + Signed Transaction Amount</code></pre>
+<p>Then:</p>
+<pre class="text"><code>Balance Difference
+=
+Actual Balance - Expected Balance</code></pre>
+<p>This provides an additional consistency signal for transaction-level analysis.</p>
+<hr>
+<h2 id="high-value-transaction-detection">High-Value Transaction Detection</h2>
+<p>The application calculates a high-value threshold using the 95th percentile of absolute transaction amounts:</p>
+<pre class="python"><code>threshold = amount_abs.quantile(0.95)</code></pre>
+<p>Transactions at or above this threshold are marked:</p>
+<pre class="text"><code>is_high_value = True</code></pre>
+<p>This is a statistical flag rather than a fraud classification.</p>
+<hr>
+<h2 id="transaction-timing-features">Transaction Timing Features</h2>
+<p>The pipeline calculates:</p>
+<pre class="text"><code>days_since_previous_transaction</code></pre>
+<p>This measures the elapsed time between consecutive transactions.</p>
+<p>It is later used by the anomaly detection system.</p>
+<hr>
+<h2 id="description-features">Description Features</h2>
+<p>The module:</p>
+<pre class="text"><code>src/preprocessing/description_features.py</code></pre>
+<p>extracts structured information from transaction descriptions.</p>
+<p>It provides:</p>
+<h4 id="description-cleaning">Description cleaning</h4>
+<pre class="text"><code>description_clean</code></pre>
+<h4 id="payment-mode">Payment mode</h4>
+<p>The implementation recognizes payment modes including:</p>
+<pre class="text"><code>UPI
+NEFT
+IMPS
+RTGS
+ATM
+POS
+CASH
+CHEQUE
+UNKNOWN</code></pre>
+<h4 id="counterparty">Counterparty</h4>
+<p>The system attempts to extract counterparties from transaction descriptions.</p>
+<h4 id="merchant">Merchant</h4>
+<p>For supported UPI description formats, merchant information can also be extracted.</p>
+<p>This converts an unstructured field such as:</p>
+<pre class="text"><code>UPI/...</code></pre>
+<p>into structured transaction metadata.</p>
+<hr>
+<h2 id="4-financial-analytics">4. Financial Analytics</h2>
+<p>The analytics layer is located under:</p>
+<pre class="text"><code>src/analytics/</code></pre>
+<p>It contains:</p>
+<pre class="text"><code>financial_metrics.py
+category_analysis.py
+monthly_analysis.py
+recurring.py</code></pre>
+<p>The important design principle is that these functions produce deterministic results using Pandas rather than asking the LLM to calculate financial values.</p>
+<hr>
+<h2 id="financial-metrics">Financial Metrics</h2>
+<p>File:</p>
+<pre class="text"><code>src/analytics/financial_metrics.py</code></pre>
+<p>The system calculates:</p>
+<ul>
+<li>Total transactions</li>
+<li>Credit transactions</li>
+<li>Debit transactions</li>
+<li>Total income</li>
+<li>Total expense</li>
+<li>Net cash flow</li>
+<li>Average transaction</li>
+<li>Median transaction</li>
+<li>Largest transaction</li>
+<li>Smallest transaction</li>
+</ul>
+<p>The core calculation is conceptually:</p>
+<pre class="text"><code>Total Income
+= Sum of Credit Amounts
+
+Total Expense
+= Sum of Debit Amounts
+
+Net Cash Flow
+= Total Income - Total Expense</code></pre>
+<p>The module also provides helper functions for:</p>
+<pre class="text"><code>get_income_transactions()
+get_expense_transactions()
+get_largest_transactions()
+get_highest_expenses()</code></pre>
+<p>This allows the UI and agent layer to reuse the same deterministic calculations.</p>
+<hr>
+<h2 id="monthly-analysis">Monthly Analysis</h2>
+<p>File:</p>
+<pre class="text"><code>src/analytics/monthly_analysis.py</code></pre>
+<p>The system groups transactions by monthly period.</p>
+<p>For each month it calculates:</p>
+<pre class="text"><code>transaction_count
+credit_count
+debit_count
+total_income
+total_expense
+net_cash_flow
+average_transaction</code></pre>
+<p>For example:</p>
+<pre class="text"><code>Month       Income       Expense       Net Cash Flow
+----------------------------------------------------
+2026-01     ₹X           ₹Y            ₹X - ₹Y
+2026-02     ₹X           ₹Y            ₹X - ₹Y
+2026-03     ₹X           ₹Y            ₹X - ₹Y</code></pre>
+<p>This powers the Streamlit:</p>
+<blockquote>
+<p><strong>Monthly Income vs Expense</strong></p>
+</blockquote>
+<p>chart.</p>
+<hr>
+<h2 id="category-analysis">Category Analysis</h2>
+<p>File:</p>
+<pre class="text"><code>src/analytics/category_analysis.py</code></pre>
+<p>The category analyzer aggregates transactions by:</p>
+<pre class="text"><code>transaction_category</code></pre>
+<p>For each category, it calculates metrics such as:</p>
+<ul>
+<li>Transaction count</li>
+<li>Credit count</li>
+<li>Debit count</li>
+<li>Total income</li>
+<li>Total expense</li>
+<li>Average transaction</li>
+<li>Net cash flow</li>
+<li>Expense percentage</li>
+</ul>
+<p>It also provides helper functions for:</p>
+<pre class="text"><code>get_top_expense_category()
+get_top_income_category()
+get_category_transaction()</code></pre>
+<p>This enables category-level financial exploration.</p>
+<hr>
+<h2 id="recurring-transaction-detection">Recurring Transaction Detection</h2>
+<p>File:</p>
+<pre class="text"><code>src/analytics/recurring.py</code></pre>
+<p>The recurring transaction detector attempts to identify repeated financial activity.</p>
+<p>The function:</p>
+<pre class="python"><code>detect_recurring_transaction(
+    df,
+    min_occurrences=3,
+    amount_tolerance=0.10,
+    interval_tolerance_days=7
+)</code></pre>
+<p>uses:</p>
+<ul>
+<li>Counterparty</li>
+<li>Transaction type</li>
+<li>Amount consistency</li>
+<li>Transaction intervals</li>
+<li>Number of occurrences</li>
+</ul>
+<p>The algorithm calculates:</p>
+<pre class="text"><code>Occurrence Count
+Average Amount
+Median Amount
+Minimum Amount
+Maximum Amount
+Median Interval
+Frequency
+Amount Consistency
+Interval Consistency
+First Transaction
+Last Transaction</code></pre>
+<hr>
+<h3 id="frequency-classification">Frequency Classification</h3>
+<p>The implementation recognizes approximate patterns such as:</p>
+<pre class="text"><code>Weekly
+Biweekly
+Monthly
+Quarterly</code></pre>
+<p>based on transaction intervals.</p>
+<p>For example:</p>
+<pre class="text"><code>~7 days   → Weekly
+~14 days  → Biweekly
+~30 days  → Monthly
+~90 days  → Quarterly</code></pre>
+<p>Transactions that do not fit the supported interval patterns are treated as irregular.</p>
+<hr>
+<h2 id="5-machine-learning-anomaly-detection">5. Machine Learning Anomaly Detection</h2>
+<p>File:</p>
+<pre class="text"><code>src/ml/anomaly_detection.py</code></pre>
+<p>The project uses:</p>
+<pre class="text"><code>IsolationForest</code></pre>
+<p>from Scikit-learn.</p>
+<p>The anomaly detector uses transaction-level features including:</p>
+<pre class="text"><code>amount_abs
+days_since_previous_transaction
+hour (when available)</code></pre>
+<p>The transaction type is encoded as a numerical feature as part of the model input.</p>
+<p>Missing feature values are handled using median-based filling with a fallback of zero.</p>
+<hr>
+<h2 id="isolation-forest">Isolation Forest</h2>
+<p>The implementation creates:</p>
+<pre class="python"><code>IsolationForest(
+    n_estimators=200,
+    contamination=0.42,
+    random_state=42,
+    n_jobs=-1
+)</code></pre>
+<p>The output contains:</p>
+<pre class="text"><code>is_anomaly
+anomaly_score
+anomaly_rank</code></pre>
+<p>The project also provides:</p>
+<pre class="python"><code>get_anomalous_transactions(...)</code></pre>
+<p>to retrieve anomalous transactions ordered by anomaly score.</p>
+<h4 id="important-interpretation">Important interpretation</h4>
+<p>An anomaly is <strong>not automatically a fraudulent transaction</strong>.</p>
+<p>The model identifies transactions that are statistically unusual according to the features supplied to the model.</p>
+<p>Therefore:</p>
+<pre class="text"><code>Anomaly ≠ Fraud</code></pre>
+<p>A legitimate transaction can be unusual, and a fraudulent transaction is not guaranteed to be detected.</p>
+<p>The current contamination value is an implementation parameter and should be tuned/evaluated against the intended dataset rather than interpreted as a universal financial threshold.</p>
+<hr>
+<h2 id="6-retrieval-augmented-generation">6. Retrieval-Augmented Generation</h2>
+<p>The RAG subsystem is located under:</p>
+<pre class="text"><code>src/rag/</code></pre>
+<p>The pipeline consists of:</p>
+<pre class="text"><code>Transaction Data
+       ↓
+LangChain Documents
+       ↓
+HuggingFace Embeddings
+       ↓
+Chroma Vector Database
+       ↓
+Similarity Search</code></pre>
+<hr>
+<h2 id="transaction-documents">Transaction Documents</h2>
+<p>File:</p>
+<pre class="text"><code>src/rag/documents.py</code></pre>
+<p>Each transaction is transformed into a LangChain:</p>
+<pre class="python"><code>Document</code></pre>
+<p>A transaction document contains human-readable information such as:</p>
+<pre class="text"><code>Transaction ID
+Date
+Amount
+Credit / Debit
+Description
+Counterparty
+Payment Mode
+Category
+Reference Number</code></pre>
+<p>Amounts are formatted using Indian Rupee notation.</p>
+<p>For example, conceptually:</p>
+<pre class="text"><code>Transaction ID: 1234
+Date: 2026-09-15
+Type: Debit / Money spent
+Amount: ₹5,000.00
+Counterparty: Example Merchant
+Payment Mode: UPI
+Category: Shopping</code></pre>
+<p>This representation makes the transaction suitable for semantic retrieval.</p>
+<hr>
+<h2 id="embeddings">Embeddings</h2>
+<p>File:</p>
+<pre class="text"><code>src/rag/embeddings.py</code></pre>
+<p>The project uses:</p>
+<pre class="text"><code>sentence-transformers/all-MiniLM-L6-v2</code></pre>
+<p>through:</p>
+<pre class="text"><code>HuggingFaceEmbeddings</code></pre>
+<p>The model converts transaction text into numerical vectors.</p>
+<p>Conceptually:</p>
+<pre class="text"><code>Transaction Text
+      ↓
+Embedding Model
+      ↓
+Vector</code></pre>
+<hr>
+<h2 id="chroma-vector-store">Chroma Vector Store</h2>
+<p>Files:</p>
+<pre class="text"><code>src/rag/vectorstore.py
+src/rag/retriever.py</code></pre>
+<p>The persistent vector store uses:</p>
+<pre class="text"><code>Chroma</code></pre>
+<p>with the collection:</p>
+<pre class="text"><code>bank_transactions</code></pre>
+<p>The configured persistence location is:</p>
+<pre class="text"><code>vectorstore/chroma</code></pre>
+<p>The project configuration also defines this location through <code>VECTORSTORE_DIR</code>.</p>
+<p>The retriever provides:</p>
+<pre class="python"><code>search_transactions(query, k=5)</code></pre>
+<p>and:</p>
+<pre class="python"><code>get_vectorstore_count()</code></pre>
+<hr>
+<h2 id="uploaded-statement-rag">Uploaded-Statement RAG</h2>
+<p>For the Streamlit application, the project uses an uploaded-statement-specific vector store.</p>
+<p>The flow is:</p>
+<pre class="text"><code>Uploaded Statement
+        ↓
+Feature Engineering
+        ↓
+dataframe_to_documents()
+        ↓
+Chroma
+        ↓
+uploaded_bank_statement</code></pre>
+<p>This is important because the user is not necessarily querying a fixed historical dataset.</p>
+<p>Instead, the application builds a vector store from the <strong>currently uploaded bank statement</strong>.</p>
+<hr>
+<h2 id="semantic-transaction-search">Semantic Transaction Search</h2>
+<p>A user can ask natural-language questions such as:</p>
+<pre class="text"><code>Show transactions related to Amazon</code></pre>
+<p>or:</p>
+<pre class="text"><code>Find transactions involving a particular merchant</code></pre>
+<p>The RAG pipeline retrieves semantically similar transaction documents.</p>
+<p>The retrieved records are then passed to the agent/response generation layer.</p>
+<hr>
+<h2 id="7-query-routing-with-langgraph">7. Query Routing with LangGraph</h2>
+<p>The agent architecture is implemented under:</p>
+<pre class="text"><code>src/graph/</code></pre>
+<p>The main components are:</p>
+<pre class="text"><code>state.py
+query_router.py
+route_executor.py
+financial_graph.py</code></pre>
+<hr>
+<h2 id="agent-state">Agent State</h2>
+<p>File:</p>
+<pre class="text"><code>src/graph/state.py</code></pre>
+<p>The agent state contains fields such as:</p>
+<pre class="python"><code>query
+route
+context
+answer
+dataframe
+vectorstore</code></pre>
+<p>This shared state is passed between LangGraph nodes.</p>
+<p>Conceptually:</p>
+<pre class="text"><code>User Query
+    ↓
+FinancialAgentState
+    ↓
+Router
+    ↓
+Execution Node
+    ↓
+Answer Node</code></pre>
+<hr>
+<h2 id="query-router">Query Router</h2>
+<p>File:</p>
+<pre class="text"><code>src/graph/query_router.py</code></pre>
+<p>The router classifies the user's question into:</p>
+<pre class="text"><code>ANALYTICS
+RAG
+ML
+HYBRID</code></pre>
+<hr>
+<h3 id="analytics-route">Analytics Route</h3>
+<p>Questions containing concepts such as:</p>
+<pre class="text"><code>how much
+total
+sum
+average
+median
+largest
+highest
+lowest
+income
+expense
+spent
+cash flow
+monthly
+category
+number of transactions</code></pre>
+<p>are routed toward deterministic analytics.</p>
+<p>Example:</p>
+<pre class="text"><code>How much did I spend this month?</code></pre>
+<p>→</p>
+<pre class="text"><code>ANALYTICS</code></pre>
+<hr>
+<h2 id="rag-route">RAG Route</h2>
+<p>Transaction-detail questions containing concepts such as:</p>
+<pre class="text"><code>show
+find
+involving
+related to
+paid to
+payment to
+sent to
+received from
+transaction with
+merchant
+counterparty
+UPI transaction</code></pre>
+<p>are routed toward semantic retrieval.</p>
+<p>Example:</p>
+<pre class="text"><code>Show my transactions involving Amazon.</code></pre>
+<p>→</p>
+<pre class="text"><code>RAG</code></pre>
+<hr>
+<h2 id="ml-route">ML Route</h2>
+<p>Questions involving:</p>
+<pre class="text"><code>anomaly
+unusual
+suspicious
+outlier
+abnormal
+unexpected</code></pre>
+<p>are routed to the ML path.</p>
+<p>Example:</p>
+<pre class="text"><code>Which transactions look unusual?</code></pre>
+<p>→</p>
+<pre class="text"><code>ML</code></pre>
+<hr>
+<h2 id="hybrid-route">Hybrid Route</h2>
+<p>Questions requiring an explanation of a financial change are routed to the hybrid path.</p>
+<p>Examples include:</p>
+<pre class="text"><code>Why did my spending increase?
+
+What caused my expenses to increase?
+
+Compare my spending.
+
+What are my major recurring expenses?</code></pre>
+<p>The hybrid route allows the system to combine analytical and transaction-level evidence.</p>
+<hr>
+<h2 id="why-query-routing-matters">Why Query Routing Matters</h2>
+<p>A financial question does not always require an LLM.</p>
+<p>For example:</p>
+<pre class="text"><code>What was my total expense?</code></pre>
+<p>is fundamentally a numerical aggregation problem.</p>
+<p>Sending the question directly to an LLM could produce an incorrect calculation.</p>
+<p>Instead:</p>
+<pre class="text"><code>Question
+   ↓
+Analytics Function
+   ↓
+Exact Calculation
+   ↓
+Verified Result</code></pre>
+<p>For a question such as:</p>
+<pre class="text"><code>Which transactions were made to X?</code></pre>
+<p>semantic retrieval is more appropriate:</p>
+<pre class="text"><code>Question
+   ↓
+Embedding
+   ↓
+Vector Search
+   ↓
+Relevant Transactions</code></pre>
+<p>The router therefore acts as the decision layer between different computational capabilities.</p>
+<hr>
+<h2 id="langgraph-execution">LangGraph Execution</h2>
+<p>File:</p>
+<pre class="text"><code>src/graph/financial_graph.py</code></pre>
+<p>The graph is constructed using:</p>
+<pre class="python"><code>StateGraph</code></pre>
+<p>The graph contains nodes for:</p>
+<pre class="text"><code>router
+analytics
+rag
+ml
+hybrid
+answer</code></pre>
+<p>Conceptually:</p>
+<pre class="text"><code>START
+  │
+  ▼
+Router
+  │
+  ├── Analytics ──┐
+  │               │
+  ├── RAG ────────┤
+  │               │
+  ├── ML ─────────┤
+  │               ▼
+  └── Hybrid ──► Answer
+                   │
+                   ▼
+                  END</code></pre>
+<p>The graph is compiled and exposed as:</p>
+<pre class="python"><code>financial_graph</code></pre>
+<p>This makes the application modular and allows each execution capability to remain independently testable.</p>
+<hr>
+<h2 id="route-executor">Route Executor</h2>
+<p>File:</p>
+<pre class="text"><code>src/graph/route_executor.py</code></pre>
+<p>This module connects routing decisions to actual computation.</p>
+<p>It contains execution functions such as:</p>
+<pre class="python"><code>execute_analytics()
+execute_rag()
+execute_ml()
+execute_hybrid()</code></pre>
+<p>The analytics path can return structured information including:</p>
+<pre class="text"><code>financial_summary
+monthly_summary</code></pre>
+<p>For exact transaction questions, the executor can also perform direct DataFrame filtering rather than relying solely on semantic retrieval.</p>
+<p>This is an important distinction:</p>
+<pre class="text"><code>Exact structured query
+        ↓
+DataFrame filtering
+
+Semantic query
+        ↓
+Vector retrieval</code></pre>
+<hr>
+<h2 id="8-llm-response-generation">8. LLM Response Generation</h2>
+<p>The LLM layer is located under:</p>
+<pre class="text"><code>src/llm/</code></pre>
+<p>with:</p>
+<pre class="text"><code>groq_client.py
+response_generator.py</code></pre>
+<hr>
+<h2 id="groq-client">Groq Client</h2>
+<p>File:</p>
+<pre class="text"><code>src/llm/groq_client.py</code></pre>
+<p>The application reads:</p>
+<pre class="text"><code>GROQ_API_KEY</code></pre>
+<p>from the environment.</p>
+<p>The current default model configured by the client is:</p>
+<pre class="text"><code>openai/gpt-oss-20b</code></pre>
+<p>The model is accessed through Groq's chat completion interface.</p>
+<hr>
+<h2 id="grounded-response-generation">Grounded Response Generation</h2>
+<p>File:</p>
+<pre class="text"><code>src/llm/response_generator.py</code></pre>
+<p>The response generator contains a financial-specific system prompt.</p>
+<p>Its key principle is:</p>
+<blockquote>
+<p>The LLM should use verified financial context rather than inventing financial information.</p>
+</blockquote>
+<p>The prompt explicitly instructs the model not to invent:</p>
+<pre class="text"><code>Transactions
+Amounts
+Dates
+Categories
+People</code></pre>
+<p>The response generator serializes the structured context and passes it to the LLM.</p>
+<p>Conceptually:</p>
+<pre class="text"><code>User Question
+      +
+Verified Context
+      ↓
+Response Generator
+      ↓
+Groq LLM
+      ↓
+Natural Language Answer</code></pre>
+<hr>
+<h2 id="financial-safety-principle">Financial Safety Principle</h2>
+<p>The system explicitly distinguishes between:</p>
+<pre class="text"><code>Fact</code></pre>
+<p>and:</p>
+<pre class="text"><code>Interpretation</code></pre>
+<p>It also instructs the model not to describe an anomaly as fraud automatically.</p>
+<p>Therefore:</p>
+<pre class="text"><code>"Transaction is unusual"</code></pre>
+<p>is acceptable when supported by the anomaly detector.</p>
+<p>But:</p>
+<pre class="text"><code>"Transaction is fraudulent"</code></pre>
+<p>is not justified merely because it was flagged as an anomaly.</p>
+<hr>
+<h2 id="9-streamlit-application">9. Streamlit Application</h2>
+<p>The user-facing application is:</p>
+<pre class="text"><code>app/streamlit_app.py</code></pre>
+<p>The dashboard provides an interactive workflow.</p>
+<hr>
+<h2 id="upload-workflow">Upload Workflow</h2>
+<p>The user uploads:</p>
+<pre class="text"><code>CSV
+XLSX
+XLS</code></pre>
+<p>The Streamlit application then executes approximately:</p>
+<pre class="python"><code>raw_df = load_statement(uploaded_file)
+
+normalized_df, warnings = normalize_statement(raw_df)
+
+features_df = add_uploaded_statement_features(
+    normalized_df
+)</code></pre>
+<p>The processed DataFrame is stored in:</p>
+<pre class="python"><code>st.session_state["statement_df"]</code></pre>
+<p>The application also retains:</p>
+<pre class="text"><code>raw_statement_df
+normalized_statement_df
+statement_filename
+vectorstore
+chat_messages</code></pre>
+<hr>
+<h2 id="dashboard">Dashboard</h2>
+<p>After processing the statement, the application displays:</p>
+<h4 id="statement-overview">Statement Overview</h4>
+<pre class="text"><code>Transactions
+Credits
+Debits</code></pre>
+<h4 id="financial-overview">Financial Overview</h4>
+<pre class="text"><code>Total Income
+Total Expense
+Net Cash Flow
+Transactions</code></pre>
+<h4 id="monthly-analysis-1">Monthly Analysis</h4>
+<p>The application generates a line chart containing:</p>
+<pre class="text"><code>Total Income
+Total Expense</code></pre>
+<p>by month.</p>
+<h4 id="largest-expenses">Largest Expenses</h4>
+<p>The dashboard displays the top expense transactions.</p>
+<h4 id="largest-income">Largest Income</h4>
+<p>The dashboard displays the largest income transactions.</p>
+<hr>
+<h2 id="ai-financial-assistant">AI Financial Assistant</h2>
+<p>The application also exposes a conversational interface:</p>
+<pre class="text"><code> AI Financial Assistant</code></pre>
+<p>Users can ask questions about the uploaded statement.</p>
+<p>Example questions:</p>
+<pre class="text"><code>How much did I spend?
+
+What was my total income?
+
+Show my largest expenses.
+
+Which transactions involve a particular merchant?
+
+Which transactions look unusual?
+
+Why did my spending increase?</code></pre>
+<p>The question is sent through the LangGraph pipeline.</p>
+<hr>
+<h2 id="complete-user-query-flow">Complete User Query Flow</h2>
+<p>For example, consider:</p>
+<pre class="text"><code>How much did I spend in September?</code></pre>
+<p>The system follows:</p>
+<pre class="text"><code>User Question
+      ↓
+LangGraph
+      ↓
+Query Router
+      ↓
+ANALYTICS
+      ↓
+Monthly / Financial Analytics
+      ↓
+Verified Numerical Result
+      ↓
+Response Generator
+      ↓
+Groq
+      ↓
+Final Answer</code></pre>
+<hr>
+<p>For:</p>
+<pre class="text"><code>Show transactions involving Amazon.</code></pre>
+<p>the flow becomes:</p>
+<pre class="text"><code>User Question
+      ↓
+Query Router
+      ↓
+RAG
+      ↓
+Vector Search
+      ↓
+Relevant Transaction Documents
+      ↓
+Response Generator
+      ↓
+Groq
+      ↓
+Final Answer</code></pre>
+<hr>
+<p>For:</p>
+<pre class="text"><code>Which transactions are unusual?</code></pre>
+<p>the flow becomes:</p>
+<pre class="text"><code>User Question
+      ↓
+Query Router
+      ↓
+ML
+      ↓
+Isolation Forest
+      ↓
+Anomalous Transactions
+      ↓
+Response Generator
+      ↓
+Groq
+      ↓
+Final Answer</code></pre>
+<hr>
+<p>For:</p>
+<pre class="text"><code>Why did my spending increase?</code></pre>
+<p>the query can use:</p>
+<pre class="text"><code>HYBRID</code></pre>
+<p>so the system can combine financial analysis with transaction-level evidence.</p>
+<hr>
+<h2 id="10-configuration">10. Configuration</h2>
+<p>Configuration is centralized under:</p>
+<pre class="text"><code>src/utils/config.py</code></pre>
+<p>The project defines paths relative to the project root:</p>
+<pre class="text"><code>PROJECT_ROOT
+DATA_DIR
+RAW_DIR
+PROCESSED_DIR
+NOTEBOOK_DIR
+VECTORSTORE_DIR</code></pre>
+<p>This avoids hard-coding absolute machine-specific paths.</p>
+<p>The vector database location is:</p>
+<pre class="text"><code>vectorstore/chroma</code></pre>
+<p>This makes the project easier to move between development environments.</p>
+<hr>
+<h2 id="environment-variables">Environment Variables</h2>
+<p>Create a local:</p>
+<pre class="text"><code>.env</code></pre>
+<p>based on:</p>
+<pre class="text"><code>.env.example</code></pre>
+<p>The primary LLM credential currently used by the application is:</p>
+<pre class="env"><code>GROQ_API_KEY=your_groq_api_key</code></pre>
+<h4 id="never-commit-your-actual-env">Never commit your actual <code>.env</code></h4>
+<p>The <code>.gitignore</code> file should ensure that secrets are not pushed to GitHub.</p>
+<hr>
+<h2 id="11-dependencies">11. Dependencies</h2>
+<p>The project uses a broad data/AI stack.</p>
+<h4 id="data-processing">Data Processing</h4>
+<pre class="text"><code>pandas
+numpy
+scipy
+openpyxl
+xlsxwriter</code></pre>
+<h4 id="machine-learning">Machine Learning</h4>
+<pre class="text"><code>scikit-learn
+joblib</code></pre>
+<h4 id="embeddings--nlp">Embeddings / NLP</h4>
+<pre class="text"><code>sentence-transformers
+transformers
+torch</code></pre>
+<h4 id="vector-search">Vector Search</h4>
+<pre class="text"><code>chromadb
+faiss-cpu</code></pre>
+<h4 id="langchain">LangChain</h4>
+<pre class="text"><code>langchain
+langchain-community
+langchain-core
+langchain-text-splitters</code></pre>
+<h4 id="llm-providers">LLM Providers</h4>
+<pre class="text"><code>openai
+google-generativeai
+groq</code></pre>
+<h4 id="application">Application</h4>
+<pre class="text"><code>streamlit</code></pre>
+<h4 id="data-visualization">Data Visualization</h4>
+<pre class="text"><code>matplotlib
+plotly
+seaborn</code></pre>
+<h4 id="additional-infrastructure">Additional Infrastructure</h4>
+<p>The requirements file also includes packages for:</p>
+<pre class="text"><code>PDF processing
+OCR
+FastAPI
+Uvicorn
+ReportLab
+statistics
+HTTP utilities
+cryptography</code></pre>
+<p>Not every listed dependency is required by every current execution path; the requirements file is broader than the currently demonstrated Streamlit workflow.</p>
+<hr>
+<h2 id="12-installation">12. Installation</h2>
+<h3 id="clone-the-repository">Clone the repository</h3>
+<pre class="bash"><code>git clone https://github.com/ImNirajsingh/FinNexus.git</code></pre>
+<pre class="bash"><code>cd FinNexus</code></pre>
+<p>Navigate to the Bank Statement Analyzer project directory if it is maintained as a subproject inside the repository.</p>
+<hr>
+<h3 id="create-a-virtual-environment">Create a virtual environment</h3>
+<h4 id="windows">Windows</h4>
+<pre class="bash"><code>python -m venv .venv</code></pre>
+<p>Activate it:</p>
+<pre class="powershell"><code>.venv\Scripts\Activate.ps1</code></pre>
+<h4 id="linux--macos">Linux / macOS</h4>
+<pre class="bash"><code>python3 -m venv .venv</code></pre>
+<pre class="bash"><code>source .venv/bin/activate</code></pre>
+<hr>
+<h2 id="install-dependencies">Install Dependencies</h2>
+<pre class="bash"><code>pip install -r requirements.txt</code></pre>
+<hr>
+<h2 id="configure-environment-variables">Configure Environment Variables</h2>
+<p>Create:</p>
+<pre class="text"><code>.env</code></pre>
+<p>and add:</p>
+<pre class="env"><code>GROQ_API_KEY=your_groq_api_key</code></pre>
+<hr>
+<h2 id="13-run-the-application">13. Run the Application</h2>
+<p>From the project root:</p>
+<pre class="bash"><code>streamlit run app/streamlit_app.py</code></pre>
+<p>The Streamlit application will open in the browser.</p>
+<hr>
+<h2 id="upload-a-statement">Upload a Statement</h2>
+<p>Once the application starts:</p>
+<ol type="1">
+<li>Open the Streamlit application.</li>
+<li>Upload a bank statement.</li>
+<li>The statement is loaded.</li>
+<li>The schema is normalized.</li>
+<li>Features are generated.</li>
+<li>A statement-specific vector store is created.</li>
+<li>Financial metrics are calculated.</li>
+<li>The dashboard is displayed.</li>
+<li>You can ask questions through the AI assistant.</li>
+</ol>
+<hr>
+<h2 id="14-notebooks">14. Notebooks</h2>
+<p>The repository contains a progressive notebook workflow:</p>
+<pre class="text"><code>notebooks/
+│
+├── 01_preprocessing.ipynb
+├── 02_feature_engineering.ipynb
+├── 03_eda.ipynb
+├── 04_ml_anomaly_detection.ipynb
+└── 05_rag_evaluation.ipynb</code></pre>
+<p>The naming suggests the intended analytical progression:</p>
+<pre class="text"><code>01 → Preprocessing
+02 → Feature Engineering
+03 → Exploratory Data Analysis
+04 → Machine Learning / Anomaly Detection
+05 → RAG Evaluation</code></pre>
+<p>This provides a research/development workflow separate from the production-oriented Streamlit application.</p>
+<hr>
+<h2 id="15-testing">15. Testing</h2>
+<p>The repository includes:</p>
+<pre class="text"><code>tests/test_analytics.py</code></pre>
+<p>The test layer is intended to validate the deterministic analytics components independently from the UI and LLM layers.</p>
+<p>This separation is important because financial calculations should be testable without depending on:</p>
+<ul>
+<li>Streamlit</li>
+<li>Vector databases</li>
+<li>LLM responses</li>
+<li>External API calls</li>
+</ul>
+<p>A strong testing strategy for this architecture should focus particularly on:</p>
+<pre class="text"><code>Income calculations
+Expense calculations
+Net cash flow
+Monthly aggregation
+Category aggregation
+Transaction filtering
+Recurring transaction detection</code></pre>
+<hr>
+<h2 id="16-vector-store-diagnostics">16. Vector Store Diagnostics</h2>
+<p>The project contains:</p>
+<pre class="text"><code>src/rag/check_vectorstore.py</code></pre>
+<p>This is a diagnostic utility for inspecting the Chroma vector store.</p>
+<p>It can inspect:</p>
+<pre class="text"><code>Document count
+Collection information
+Stored documents
+Metadata</code></pre>
+<p>This is useful when debugging RAG problems such as:</p>
+<pre class="text"><code>No documents retrieved
+Unexpected search results
+Incorrect metadata
+Empty collection
+Incorrect embedding/indexing</code></pre>
+<hr>
+<h2 id="17-design-philosophy">17. Design Philosophy</h2>
+<p>The architecture intentionally separates:</p>
+<pre class="text"><code>Computation</code></pre>
+<p>from:</p>
+<pre class="text"><code>Language generation</code></pre>
+<p>Instead of asking the LLM:</p>
+<pre class="text"><code>"Calculate my total expenses."</code></pre>
+<p>the system prefers:</p>
+<pre class="text"><code>DataFrame
+    ↓
+Python Analytics
+    ↓
+Verified Expense
+    ↓
+LLM Explanation</code></pre>
+<p>This creates a more reliable architecture for financial data.</p>
+<hr>
+<h2 id="deterministic-layer-vs-ai-layer">Deterministic Layer vs AI Layer</h2>
+<div class="wide-table" tabindex="0" role="region" aria-label="Scrollable data table"><table>
+<thead>
+<tr class="header">
+<th>Task</th>
+<th>Preferred Component</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Total income</td>
+<td>Python/Pandas</td>
+</tr>
+<tr class="even">
+<td>Total expenses</td>
+<td>Python/Pandas</td>
+</tr>
+<tr class="odd">
+<td>Net cash flow</td>
+<td>Python/Pandas</td>
+</tr>
+<tr class="even">
+<td>Monthly totals</td>
+<td>Python/Pandas</td>
+</tr>
+<tr class="odd">
+<td>Category aggregation</td>
+<td>Python/Pandas</td>
+</tr>
+<tr class="even">
+<td>Largest transaction</td>
+<td>Python/Pandas</td>
+</tr>
+<tr class="odd">
+<td>Recurring transaction detection</td>
+<td>Python</td>
+</tr>
+<tr class="even">
+<td>Anomaly detection</td>
+<td>Isolation Forest</td>
+</tr>
+<tr class="odd">
+<td>Finding semantically related transactions</td>
+<td>RAG</td>
+</tr>
+<tr class="even">
+<td>Understanding user intent</td>
+<td>Query Router</td>
+</tr>
+<tr class="odd">
+<td>Combining analytical evidence</td>
+<td>Hybrid execution</td>
+</tr>
+<tr class="even">
+<td>Natural-language explanation</td>
+<td>LLM</td>
+</tr>
+</tbody>
+</table>
+</div><p>This architecture reduces the amount of reasoning that must be delegated to the language model.</p>
+<hr>
+<h2 id="18-privacy-and-security-considerations">18. Privacy and Security Considerations</h2>
+<p>Bank statements contain sensitive financial information.</p>
+<p>Important considerations include:</p>
+<ul>
+<li>Do not commit bank statements to Git.</li>
+<li>Do not commit <code>.env</code> files.</li>
+<li>Never expose API keys.</li>
+<li>Avoid logging complete transaction records unnecessarily.</li>
+<li>Be careful when sharing screenshots containing account information.</li>
+<li>Treat vector stores containing transaction embeddings as sensitive data.</li>
+<li>Do not assume embeddings are anonymous simply because the original text is not displayed.</li>
+</ul>
+<p>For production deployment, additional controls should be considered:</p>
+<pre class="text"><code>Authentication
+Authorization
+Encryption at rest
+Encryption in transit
+Secure secret management
+Data retention policies
+Audit logging
+Tenant isolation</code></pre>
+<hr>
+<h2 id="19-current-limitations">19. Current Limitations</h2>
+<p>The current implementation has several areas that should be understood before treating the project as a production financial platform.</p>
+<h4 id="1-pdf-ingestion">1. PDF ingestion</h4>
+<p>The current Streamlit uploader supports:</p>
+<pre class="text"><code>CSV
+XLSX
+XLS</code></pre>
+<p>PDF support is not part of the current uploaded-statement workflow.</p>
+<p>Although PDF/OCR dependencies exist in <code>requirements.txt</code>, installing those packages alone does not mean PDF ingestion is implemented.</p>
+<hr>
+<h4 id="2-anomaly-detection-is-not-fraud-detection">2. Anomaly detection is not fraud detection</h4>
+<p>Isolation Forest identifies statistical outliers.</p>
+<p>It does not establish:</p>
+<pre class="text"><code>fraud
+theft
+unauthorized transaction
+criminal activity</code></pre>
+<p>Human or domain-specific investigation is required for such conclusions.</p>
+<hr>
+<h4 id="3-anomaly-contamination-is-configurable">3. Anomaly contamination is configurable</h4>
+<p>The current implementation uses:</p>
+<pre class="text"><code>contamination = 0.42</code></pre>
+<p>This is a model configuration choice and should be evaluated against the actual distribution of the target dataset.</p>
+<hr>
+<h4 id="4-rule-based-query-routing">4. Rule-based query routing</h4>
+<p>The current router primarily uses keyword-based rules.</p>
+<p>This means some complex or ambiguously worded questions may be routed incorrectly.</p>
+<p>For example, a user may phrase an analytical question without using one of the router's known keywords.</p>
+<hr>
+<h4 id="5-rag-retrieval-quality-depends-on-descriptions">5. RAG retrieval quality depends on descriptions</h4>
+<p>Semantic retrieval depends heavily on the quality of:</p>
+<pre class="text"><code>description
+counterparty
+merchant
+payment mode
+transaction metadata</code></pre>
+<p>Poor or highly abbreviated bank descriptions can reduce retrieval quality.</p>
+<hr>
+<h4 id="6-bank-formats-vary">6. Bank formats vary</h4>
+<p>Different banks may use different:</p>
+<pre class="text"><code>Column names
+Date formats
+Debit/credit conventions
+Description structures
+Reference formats</code></pre>
+<p>The ingestion layer handles multiple patterns, but complete bank-universal compatibility cannot be assumed.</p>
+<hr>
+<h4 id="7-some-legacy-preprocessing-modules-are-placeholders">7. Some legacy preprocessing modules are placeholders</h4>
+<p>The repository contains modules such as:</p>
+<pre class="text"><code>cleaning.py
+feature_engineering.py</code></pre>
+<p>whose current implementations are minimal placeholders.</p>
+<p>The actively used uploaded-statement processing path is centered around:</p>
+<pre class="text"><code>statement_loader.py
+uploaded_statement_features.py
+description_features.py</code></pre>
+<p>This distinction is important when extending the project.</p>
+<hr>
+<h2 id="20-future-improvements">20. Future Improvements</h2>
+<p>The architecture provides a foundation for several future improvements.</p>
+<h3 id="advanced-statement-ingestion">Advanced Statement Ingestion</h3>
+<p>Potential additions:</p>
+<pre class="text"><code>PDF bank statements
+Scanned PDFs
+OCR
+Multi-page statements
+Automatic bank detection</code></pre>
+<hr>
+<h3 id="multi-bank-schema-detection">Multi-Bank Schema Detection</h3>
+<p>A future ingestion system could automatically detect:</p>
+<pre class="text"><code>Bank
+Statement format
+Column structure
+Debit/credit convention
+Date format</code></pre>
+<p>and apply a bank-specific adapter.</p>
+<hr>
+<h3 id="better-query-understanding">Better Query Understanding</h3>
+<p>The keyword router could eventually be replaced or augmented with:</p>
+<pre class="text"><code>LLM-based intent classification
+Structured query parsing
+Tool calling
+Semantic routing</code></pre>
+<p>while retaining deterministic execution functions.</p>
+<hr>
+<h3 id="advanced-financial-intelligence">Advanced Financial Intelligence</h3>
+<p>Possible future analytics:</p>
+<pre class="text"><code>Budget tracking
+Cash-flow forecasting
+Income stability
+Expense forecasting
+Subscription detection
+Spending behavior analysis
+Financial health indicators
+Savings rate
+Category trends
+Merchant concentration</code></pre>
+<hr>
+<h3 id="more-advanced-anomaly-detection">More Advanced Anomaly Detection</h3>
+<p>Future versions could combine:</p>
+<pre class="text"><code>Isolation Forest
+Local Outlier Factor
+Autoencoders
+Time-series models
+Behavioral baselines
+Merchant-specific thresholds</code></pre>
+<p>rather than relying on a single global anomaly model.</p>
+<hr>
+<h3 id="better-rag-evaluation">Better RAG Evaluation</h3>
+<p>The existing:</p>
+<pre class="text"><code>05_rag_evaluation.ipynb</code></pre>
+<p>provides a natural place to evaluate:</p>
+<pre class="text"><code>Retrieval precision
+Retrieval recall
+Top-k accuracy
+Metadata filtering
+Semantic similarity
+Answer grounding</code></pre>
+<hr>
+<h2 id="21-example-questions">21. Example Questions</h2>
+<p>Once a statement has been uploaded, examples of useful questions include:</p>
+<h4 id="financial-summary">Financial Summary</h4>
+<pre class="text"><code>What is my total income?</code></pre>
+<pre class="text"><code>What is my total expense?</code></pre>
+<pre class="text"><code>What is my net cash flow?</code></pre>
+<pre class="text"><code>What was my average transaction amount?</code></pre>
+<hr>
+<h4 id="transaction-analysis">Transaction Analysis</h4>
+<pre class="text"><code>Show my largest expenses.</code></pre>
+<pre class="text"><code>Show my largest transactions.</code></pre>
+<pre class="text"><code>Find transactions involving Amazon.</code></pre>
+<pre class="text"><code>Show transactions related to a specific merchant.</code></pre>
+<hr>
+<h4 id="time-analysis">Time Analysis</h4>
+<pre class="text"><code>How much did I spend in September?</code></pre>
+<pre class="text"><code>What was my income in August?</code></pre>
+<pre class="text"><code>Compare my monthly spending.</code></pre>
+<hr>
+<h4 id="anomaly-analysis">Anomaly Analysis</h4>
+<pre class="text"><code>Which transactions look unusual?</code></pre>
+<pre class="text"><code>Find anomalous transactions.</code></pre>
+<pre class="text"><code>Show unexpected payments.</code></pre>
+<hr>
+<h4 id="recurring-transactions">Recurring Transactions</h4>
+<pre class="text"><code>What payments appear to be recurring?</code></pre>
+<pre class="text"><code>Which expenses occur regularly?</code></pre>
+<pre class="text"><code>What are my major recurring transactions?</code></pre>
+<hr>
+<h4 id="hybrid-questions">Hybrid Questions</h4>
+<pre class="text"><code>Why did my spending increase?</code></pre>
+<pre class="text"><code>What caused my expenses to increase?</code></pre>
+<pre class="text"><code>Which recurring expenses contribute significantly to my spending?</code></pre>
+<hr>
+<h2 id="22-important-implementation-concepts">22. Important Implementation Concepts</h2>
+<p>The project demonstrates several important concepts that are useful beyond this specific application.</p>
+<h4 id="etl--data-engineering">ETL / Data Engineering</h4>
+<pre class="text"><code>Extract
+  ↓
+Transform
+  ↓
+Load / Analyze</code></pre>
+<h4 id="feature-engineering">Feature Engineering</h4>
+<p>Transforming raw transaction records into useful numerical and categorical features.</p>
+<h4 id="statistical-analysis">Statistical Analysis</h4>
+<p>Using deterministic aggregation to calculate financial metrics.</p>
+<h4 id="machine-learning-1">Machine Learning</h4>
+<p>Using Isolation Forest for unsupervised anomaly detection.</p>
+<h4 id="natural-language-processing">Natural Language Processing</h4>
+<p>Extracting structured information from transaction descriptions.</p>
+<h4 id="vector-search-1">Vector Search</h4>
+<p>Representing transactions as embeddings and retrieving semantically similar records.</p>
+<h4 id="retrieval-augmented-generation">Retrieval-Augmented Generation</h4>
+<p>Providing retrieved financial evidence to the LLM before response generation.</p>
+<h4 id="agentic-architecture">Agentic Architecture</h4>
+<p>Using LangGraph to route questions to specialized execution paths.</p>
+<h4 id="grounded-generation">Grounded Generation</h4>
+<p>Constraining the LLM to verified financial context.</p>
+<hr>
+<h2 id="23-architectural-separation">23. Architectural Separation</h2>
+<p>One of the most important properties of the project is the separation of concerns.</p>
+<pre class="text"><code>                ┌─────────────────┐
+                │   Streamlit UI  │
+                └────────┬────────┘
+                         │
+                         ▼
+                ┌─────────────────┐
+                │   LangGraph     │
+                │   Orchestrator  │
+                └────────┬────────┘
+                         │
+          ┌──────────────┼──────────────┐
+          ▼              ▼              ▼
+     Analytics          RAG             ML
+          │              │              │
+          └──────────────┼──────────────┘
+                         ▼
+                ┌─────────────────┐
+                │ Verified Context│
+                └────────┬────────┘
+                         ▼
+                ┌─────────────────┐
+                │  Response       │
+                │  Generator      │
+                └────────┬────────┘
+                         ▼
+                    ┌─────────┐
+                    │  Groq   │
+                    └─────────┘</code></pre>
+<p>This makes the system easier to:</p>
+<ul>
+<li>Test</li>
+<li>Debug</li>
+<li>Extend</li>
+<li>Replace individual components</li>
+<li>Add new analytical tools</li>
+<li>Change LLM providers</li>
+<li>Improve retrieval</li>
+<li>Scale the application</li>
+</ul>
+<hr>
+<h2 id="24-development-workflow">24. Development Workflow</h2>
+<p>A practical development workflow is:</p>
+<pre class="text"><code>1. Ingest statement
+        ↓
+2. Normalize schema
+        ↓
+3. Engineer features
+        ↓
+4. Validate data
+        ↓
+5. Develop analytics
+        ↓
+6. Evaluate anomaly detection
+        ↓
+7. Build transaction documents
+        ↓
+8. Create vector store
+        ↓
+9. Test retrieval
+        ↓
+10. Implement query routing
+        ↓
+11. Add LLM response generation
+        ↓
+12. Integrate Streamlit
+        ↓
+13. Test end-to-end</code></pre>
+<hr>
+<h2 id="25-repository-organization-principles">25. Repository Organization Principles</h2>
+<p>The repository follows a modular Python structure:</p>
+<pre class="text"><code>src/
+├── analytics/       → deterministic financial calculations
+├── graph/           → agent orchestration and routing
+├── ingestion/       → statement loading and normalization
+├── llm/             → LLM client and response generation
+├── ml/              → machine-learning functionality
+├── preprocessing/   → transaction feature engineering
+├── rag/             → embeddings, documents and retrieval
+└── utils/           → shared configuration</code></pre>
+<p>This is preferable to placing the entire application inside a single Python file because each component has a clear responsibility.</p>
+<hr>
+<h2 id="26-project-status">26. Project Status</h2>
+<p>The current implementation provides an end-to-end prototype covering:</p>
+<pre class="text"><code>✅ Statement upload
+✅ CSV/XLSX/XLS ingestion
+✅ Statement normalization
+✅ Transaction feature engineering
+✅ Financial metrics
+✅ Monthly analysis
+✅ Category analysis
+✅ Recurring transaction detection
+✅ Isolation Forest anomaly detection
+✅ Transaction embeddings
+✅ Chroma vector search
+✅ LangGraph query routing
+✅ Analytics execution
+✅ RAG execution
+✅ ML execution
+✅ Hybrid execution
+✅ Grounded LLM responses
+✅ Streamlit dashboard</code></pre>
+<p>The project is therefore structured as more than a simple chatbot: it is a <strong>financial data processing and intelligence pipeline with an AI interface</strong>.</p>
+<hr>
+<h2 id="27-technology-stack">27. Technology Stack</h2>
+<div class="wide-table" tabindex="0" role="region" aria-label="Scrollable data table"><table>
+<thead>
+<tr class="header">
+<th>Layer</th>
+<th>Technology</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Language</td>
+<td>Python</td>
+</tr>
+<tr class="even">
+<td>Data Processing</td>
+<td>Pandas, NumPy</td>
+</tr>
+<tr class="odd">
+<td>Statistical Analysis</td>
+<td>SciPy / Statsmodels</td>
+</tr>
+<tr class="even">
+<td>Machine Learning</td>
+<td>Scikit-learn</td>
+</tr>
+<tr class="odd">
+<td>Anomaly Detection</td>
+<td>Isolation Forest</td>
+</tr>
+<tr class="even">
+<td>NLP</td>
+<td>Sentence Transformers</td>
+</tr>
+<tr class="odd">
+<td>Embeddings</td>
+<td><code>all-MiniLM-L6-v2</code></td>
+</tr>
+<tr class="even">
+<td>Vector Database</td>
+<td>ChromaDB</td>
+</tr>
+<tr class="odd">
+<td>Vector Search</td>
+<td>FAISS / Chroma</td>
+</tr>
+<tr class="even">
+<td>Agent Framework</td>
+<td>LangGraph</td>
+</tr>
+<tr class="odd">
+<td>LLM Framework</td>
+<td>LangChain</td>
+</tr>
+<tr class="even">
+<td>LLM Provider</td>
+<td>Groq</td>
+</tr>
+<tr class="odd">
+<td>LLM</td>
+<td><code>openai/gpt-oss-20b</code></td>
+</tr>
+<tr class="even">
+<td>UI</td>
+<td>Streamlit</td>
+</tr>
+<tr class="odd">
+<td>Excel Processing</td>
+<td>OpenPyXL</td>
+</tr>
+<tr class="even">
+<td>Visualization</td>
+<td>Matplotlib / Plotly / Streamlit charts</td>
+</tr>
+<tr class="odd">
+<td>Environment Management</td>
+<td>python-dotenv</td>
+</tr>
+<tr class="even">
+<td>Testing</td>
+<td>Pytest-compatible project structure</td>
+</tr>
+</tbody>
+</table>
+</div><hr>
+<h2 id="author">Author</h2>
+<p><strong>Niraj Singh</strong></p>
+<p>Founder / Developer / Data Science &amp; AI Student</p>
+<p>GitHub:</p>
+<p><strong><a href="https://github.com/ImNirajsingh">@ImNirajsingh</a></strong></p>
+<p>Main repository:</p>
+<p><strong><a href="https://github.com/ImNirajsingh/FinNexus">FinNexus</a></strong></p>
+<hr>
+<h2 id="why-this-project-matters">Why This Project Matters</h2>
+<p>Bank statements are fundamentally structured financial data, but users naturally want to interact with them using natural language.</p>
+<p>This project bridges those two worlds:</p>
+<pre class="text"><code>Structured Financial Data
+          +
+Deterministic Analytics
+          +
+Machine Learning
+          +
+Semantic Retrieval
+          +
+LLM Reasoning
+          ↓
+Natural-Language Financial Intelligence</code></pre>
+<p>Rather than relying on an LLM to perform every operation, the architecture assigns each task to the component best suited for it:</p>
+<pre class="text"><code>Numbers       → Python
+Aggregations  → Pandas
+Patterns      → ML
+Retrieval     → Vector Search
+Routing       → LangGraph
+Explanation   → LLM
+Interface     → Streamlit</code></pre>
+<p>That separation makes the system easier to reason about, test, and extend while providing a practical foundation for a more advanced personal-finance intelligence platform.</p>
+</article><details class="project-note"><summary>Portfolio notes</summary><section class="entry" id="s0"><h2>The problem</h2><p>A bank statement mixes dates, references, free-text descriptions, and running balances. Searching the description can find a merchant, but a reliable answer to “What did I spend last month?” needs arithmetic over every relevant debit. I built FinNexus to support both kinds of question.</p></section><section class="entry" id="s1"><h2>From statement to ledger</h2><p>I normalized 1,793 transactions into a common schema and engineered more than 20 features. Transaction direction, time, amount, and cleaned narration give the analytics and retrieval components a shared record. Keeping a reference to the source row makes a surprising result easier to investigate.</p></section><section class="entry" id="s2"><h2>How a question travels</h2><p>LangGraph routes each question to financial analytics, semantic retrieval, machine learning, or a hybrid of those paths. The analytics path calculates aggregates. The retrieval path embeds descriptions and searches ChromaDB for similar records. An Isolation Forest adds an exploratory signal for unusual activity.</p></section><section class="entry" id="s3"><h2>A worked example</h2><p>Consider “Which month had the highest spending, and what were the biggest payments that month?” The first part calls for grouping debits by month. The second needs transaction-level evidence from that month. The hybrid design allows the response layer to explain a computed result alongside the records that support it.</p></section><section class="entry" id="s4"><h2>Engineering judgment</h2><p>An unusual transaction can be legitimate. The anomaly score helps prioritize records for inspection. Similarly, transfers and sweep entries need context before interpreting an account movement as spending. I keep these interpretation steps separate from the underlying calculations.</p></section></details><div class="article-end"><a href="#main">Back to top</a><a href="projects.html">All projects</a></div></div></div></main>
+<footer class="wrap"><span>© 2026 Niraj Singh</span><div><a href="contact.html">Contact</a> · <a href="https://github.com/ImNirajsingh">GitHub</a> · <a href="https://www.linkedin.com/in/infoniraj/">LinkedIn</a></div></footer>
+</body>
+</html>

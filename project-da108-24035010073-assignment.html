@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A strategy for QuantStorm’s simulated trading game, where players price a hidden asset from partially revealed fair coins.">
+<title>Divided Oracle | Niraj Singh</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap nav"><a class="brand" href="index.html"><b>NS</b> Niraj Singh</a><nav aria-label="Primary"><a href="projects.html" aria-current="page">Projects</a><a href="about.html">About</a><a href="education.html">Education</a><a href="skills.html">Skills &amp; tools</a><a href="contact.html">Contact</a></nav><a class="resume" href="Niraj-Singh-Resume.pdf" download>Download CV</a></div></header>
+<main id="main"><div class="casehead wrap"><a class="crumb" href="projects.html">Projects</a> / <a class="crumb" href="projects.html#algorithms-coursework">Algorithms &amp; coursework</a><h1>Divided Oracle<span>.</span></h1><p class="deck">A strategy for QuantStorm’s simulated trading game, where players price a hidden asset from partially revealed fair coins.</p></div><div class="wrap reader doc-reader"><aside class="rail docrail"><div class="article-index"><b>Contents</b><nav aria-label="Article contents"><a href="#divided-oracle-line-by-line-code--strategy-explanation">Divided Oracle: Line-by-Line Code &amp; Strategy Explanation</a><a href="#1-high-level-concept-what-is-divided-oracle">1. High-Level Concept: What is Divided Oracle?</a><a href="#2-line-by-line-code-walkthrough">2. Line-by-Line Code Walkthrough</a><a href="#3-summary-of-competitive-edges">3. Summary of Competitive Edges</a></nav></div><a class="read-source" href="markdown/da108-24035010073-assignment.md" download>Download Markdown</a><a class="read-source" href="https://github.com/ImNirajsingh/DA108_24035010073_Assignment/blob/main/EXPLANATION.md">Original on GitHub</a></aside><div class="reading-column"><article class="markdown-body" id="documentation"><h2 id="divided-oracle-line-by-line-code--strategy-explanation">Divided Oracle: Line-by-Line Code &amp; Strategy Explanation</h2>
+<p><strong>Bot Name:</strong> <code>OracleMaster</code> (<code>strategies/oracle_master.py</code>)<br>
+<strong>Author:</strong> Niraj Singh (IIT Guwahati)<br>
+<strong>Target:</strong> QuantStorm 2026 Round 1</p>
+<hr>
+<h3 id="1-high-level-concept-what-is-divided-oracle">1. High-Level Concept: What is Divided Oracle?</h3>
+<p>In this game, there are <strong>40 fair coins</strong> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>1</mn></msub><mo>,</mo><msub><mi>c</mi><mn>2</mn></msub><mo>,</mo><mi>…</mi><mo>,</mo><msub><mi>c</mi><mn>40</mn></msub></mrow><annotation encoding="application/x-tex">c_1, c_2, \dots, c_{40}</annotation></semantics></math>), where each coin is either <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math> with equal 50% probability. The hidden asset value is: <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mn>40</mn></munderover><msub><mi>c</mi><mi>i</mi></msub><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><mn>40</mn><mo>,</mo><mi>+</mi><mn>40</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">S = \sum_{i=1}^{40} c_i \in [-40, +40]</annotation></semantics></math></p>
+<ul>
+<li><strong>20 coins</strong> are dealt privately to you, and <strong>20 coins</strong> to your opponent.</li>
+<li>A <strong>deal</strong> lasts <strong>5 rounds</strong>.</li>
+<li>In each round <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo>,</mo><mn>5</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">r \in \{1, 2, 3, 4, 5\}</annotation></semantics></math>:
+<ol type="1">
+<li><strong>Reveal:</strong> 4 more of your own coins are revealed to you (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">4r</annotation></semantics></math> revealed so far).</li>
+<li><strong>Auction:</strong> 1 power is put on the block. Both players submit blind bids using <strong>Tactical Energy (TE)</strong> (24 TE total budget per deal).</li>
+<li><strong>Negotiation:</strong> Maker quotes an opening <code>[bid, ask]</code>. Up to 6 turns of alternating counters/accepts happen. If no deal is made by Turn 6, a forced trade occurs at the midpoint.</li>
+<li><strong>Settlement:</strong> At the end of round 5, all 40 coins are revealed and PnL is calculated.</li>
+</ol></li>
+</ul>
+<hr>
+<h3 id="2-line-by-line-code-walkthrough">2. Line-by-Line Code Walkthrough</h3>
+<hr>
+<h4 id="lines-120-header--permitted-imports">Lines 1–20: Header &amp; Permitted Imports</h4>
+<pre class="python"><code># Name: Niraj Singh
+# College: IIT Guwahati
+# Roll Number: 24035010073</code></pre>
+<ul>
+<li><strong>Lines 1–3:</strong> The 3 mandatory header lines required by the tournament validator.</li>
+<li><strong>Lines 5–13:</strong> Docstring summarizing the 4 core mathematical pillars of the bot.</li>
+</ul>
+<pre class="python"><code>from __future__ import annotations
+
+import math
+import random
+from typing import NamedTuple</code></pre>
+<ul>
+<li><strong>Why this works:</strong> The tournament strictly allows only a specific list of standard library modules (<code>math</code>, <code>random</code>, <code>typing</code>, etc.). No third-party packages like <code>numpy</code> or <code>pandas</code> are allowed.</li>
+<li><code>from __future__ import annotations</code> ensures fast and clean type annotation evaluation.</li>
+</ul>
+<hr>
+<h4 id="lines-2237-lattice-straddle-probability-calculator">Lines 22–37: Lattice Straddle Probability Calculator</h4>
+<pre class="python"><code>def compute_lattice_straddle(m: int, w: int) -&gt; float:
+    if m &lt;= 0:
+        return 1.0
+    total = 0
+    lo = -(w // 2)
+    hi = w - w // 2
+    for j in range(lo, hi + 1):
+        if (j - m) % 2 != 0:
+            continue
+        k = (j + m) // 2
+        if 0 &lt;= k &lt;= m:
+            total += math.comb(m, k)
+    return total / (1 &lt;&lt; m)</code></pre>
+<h5 id="what-this-does">What this does:</h5>
+<p>Calculates the exact probability that a quote window of width <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math>, centered on your expected score, contains the true score <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>.</p>
+<h5 id="why-it-works-like-that">Why it works like that:</h5>
+<ul>
+<li><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> is the number of unrevealed coins.</li>
+<li>Each coin is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>±</mi><mn>1</mn></mrow><annotation encoding="application/x-tex">\pm 1</annotation></semantics></math>, so the sum <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>m</mi></msubsup><msub><mi>c</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">X = \sum_{i=1}^m c_i</annotation></semantics></math> can only take values with the <strong>same parity</strong> as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>.</li>
+<li>For example, if <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">m=4</annotation></semantics></math>, possible sums are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>4</mn><mo>,</mo><mi>−</mi><mn>2</mn><mo>,</mo><mn>0</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">-4, -2, 0, 2, 4</annotation></semantics></math> (all even). An odd number like <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math> is mathematically impossible.</li>
+<li><code>(j - m) % 2 != 0: continue</code> skips impossible parity points.</li>
+<li><code>math.comb(m, k)</code> counts how many coin combinations produce that exact sum, divided by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>m</mi></msup><annotation encoding="application/x-tex">2^m</annotation></semantics></math> (<code>1 &lt;&lt; m</code>).</li>
+<li><strong>Why this gives an edge:</strong> Most naive bots use a continuous normal distribution approximation (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtext mathvariant="normal">erf</mtext><annotation encoding="application/x-tex">\text{erf}</annotation></semantics></math>), which has a discrete lattice error of up to 7%. Exact combinatorics eliminates this error completely.</li>
+</ul>
+<hr>
+<h4 id="lines-3947-base-power-valuation-table">Lines 39–47: Base Power Valuation Table</h4>
+<pre class="python"><code>POWER_BASE_VALUES = {
+    "FORESIGHT":    {1: 0.85, 2: 1.25, 3: 1.60, 4: 2.05, 5: 2.15},
+    "TRICK_ROOM":   {1: 0.90, 2: 0.70, 3: 0.65, 4: 0.60, 5: 0.55},
+    "SUBSTITUTE":   {1: 1.55, 2: 1.20, 3: 0.90, 4: 0.55, 5: 0.30},
+    "STEALTH_ROCK": {1: 1.80, 2: 1.20, 3: 0.75, 4: 0.40, 5: 0.00},
+    "TRANSFORM":    {1: 1.65, 2: 1.35, 3: 1.20, 4: 0.00, 5: 0.00},
+}</code></pre>
+<h5 id="what-this-does-1">What this does:</h5>
+<p>Defines the calibrated value (in profit ticks) of each superpower for each round <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>…</mi><mn>5</mn></mrow><annotation encoding="application/x-tex">1 \dots 5</annotation></semantics></math>.</p>
+<h5 id="why-the-values-change-by-round">Why the values change by round:</h5>
+<ol type="1">
+<li><strong><code>FORESIGHT</code> (Leaks opponent's revealed coins):</strong>
+<ul>
+<li>In Round 1, opponent has only 4 revealed coins <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> value is lower (+0.85).</li>
+<li>By Round 5, opponent has 20 revealed coins <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> seeing 16 of them gives near-total certainty <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> value surges to +2.15 ticks!</li>
+</ul></li>
+<li><strong><code>SUBSTITUTE</code> (Caps your loss at 2 ticks):</strong>
+<ul>
+<li>In Round 1, uncertainty is huge (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo>=</mo><msqrt><mn>36</mn></msqrt><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">\sigma = \sqrt{36} = 6</annotation></semantics></math>) <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> loss protection is extremely valuable (+1.55 ticks).</li>
+<li>In Round 5, uncertainty is tiny <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> value drops to +0.30 ticks.</li>
+</ul></li>
+<li><strong><code>STEALTH_ROCK</code> (Persistent 2-tick shift on all future forced midpoint fills):</strong>
+<ul>
+<li>Won in Round 1 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> affects up to 5 rounds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> worth +1.80 ticks.</li>
+<li>In Round 5 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> no future rounds left <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> worth 0.0 ticks.</li>
+</ul></li>
+<li><strong><code>TRANSFORM</code> (Option to swap private hands):</strong>
+<ul>
+<li>Only eligible in rounds 1–3.</li>
+</ul></li>
+</ol>
+<hr>
+<h4 id="lines-4965-bot-class--reset-method">Lines 49–65: Bot Class &amp; <code>reset()</code> Method</h4>
+<pre class="python"><code>class Bot:
+    name = "OracleMaster"
+
+    def reset(self, seat: int, config, seed: int) -&gt; None:
+        self.seat = seat
+        self.config = config
+        self.rng = random.Random(seed)
+
+        # Inferred opponent revealed sum by round: {round: float}
+        self.opp_quote_mid = {}
+        self.my_quote_mid = {}
+        # Foresight leaks seen across rounds: {round: tuple}
+        self.foresight_history = {}
+        self.transform_done = False</code></pre>
+<h5 id="what-this-does-2">What this does:</h5>
+<p><code>reset()</code> is called once before every deal (5 rounds).</p>
+<ul>
+<li><code>self.opp_quote_mid</code>: Remembers the midpoint of opponent's opening quotes when they were Maker in earlier rounds.</li>
+<li><code>self.transform_done</code>: Tracks if a hand swap occurred.</li>
+</ul>
+<h5 id="why-this-gives-an-edge">Why this gives an edge:</h5>
+<p>Naive and reference bots only look at the current round and forget what the opponent quoted in previous rounds. <code>OracleMaster</code> carries memory across all 5 rounds of the deal!</p>
+<hr>
+<h4 id="lines-76147-bayesian-estimation-of-opponent-hand--hidden-score-s">Lines 76–147: Bayesian Estimation of Opponent Hand &amp; Hidden Score <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math></h4>
+<pre class="python"><code>def _estimate_opponent_revealed(self, obs) -&gt; tuple[float, float]:
+    r = obs.round
+    n_revealed = 4 * r
+
+    # 1. Direct FORESIGHT in current round
+    if obs.foresight:
+        leak = obs.foresight
+        n_leak = len(leak)
+        leak_sum = sum(leak)
+        if n_leak &gt;= n_revealed:
+            return float(leak_sum), 0.0
+        else:
+            rem = n_revealed - n_leak
+            earlier_r = [k for k in self.opp_quote_mid if k &lt;= r]
+            if earlier_r:
+                best_r = max(earlier_r)
+                mid = self.opp_quote_mid[best_r]
+                return float(leak_sum + (rem / n_revealed) * mid), float(rem * 0.5)
+            return float(leak_sum), float(rem)</code></pre>
+<h5 id="how-it-works">How it works:</h5>
+<ul>
+<li>If we hold <code>FORESIGHT</code>, we see a sample of opponent's coins.</li>
+<li>In rounds 1–4, we see <strong>all</strong> <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>r</mi></mrow><annotation encoding="application/x-tex">4r</annotation></semantics></math> of their revealed coins! Variance is <code>0.0</code> (exact certainty).</li>
+<li>If only partial leak, we blend the leak with earlier quote midpoints.</li>
+</ul>
+<pre class="python"><code>    # 2. As Taker in current round with quote on table
+    if not obs.is_maker and r in self.opp_quote_mid:
+        mid = self.opp_quote_mid[r]
+        return float(mid), 1.0
+
+    # 3. Read from previous rounds where opponent was Maker
+    earlier_r = [k for k in self.opp_quote_mid if k &lt; r]
+    if earlier_r:
+        best_r = max(earlier_r)
+        mid = self.opp_quote_mid[best_r]
+        new_coins = 4 * (r - best_r)
+        return float(mid), float(new_coins)
+
+    # 4. No quote read yet (e.g. Round 1 Maker without foresight)
+    return 0.0, float(n_revealed)</code></pre>
+<h5 id="why-step-3-is-a-massive-competitive-advantage">Why step 3 is a massive competitive advantage:</h5>
+<p>Suppose you are Maker in Round 3:</p>
+<ul>
+<li>In Round 2, you were Taker and saw the opponent quote with midpoint <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">+6</annotation></semantics></math>.</li>
+<li>You know their first 8 coins summed to approximately <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">+6</annotation></semantics></math>!</li>
+<li>In Round 3, they received 4 new coins (mean 0).</li>
+<li>Standard bots assume opponent revealed sum is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>. <code>OracleMaster</code> knows it is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>+</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">+6</annotation></semantics></math> with variance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math>. This gives vastly superior pricing accuracy!</li>
+</ul>
+<pre class="python"><code>def _estimate_score(self, obs, quote=None) -&gt; tuple[float, float]:
+    r = obs.round
+    k_mine = obs.k_mine
+    n_unseen_both = obs.n_unknown_both  # 40 - 8r
+
+    if not obs.is_maker and quote is not None and r not in self.opp_quote_mid:
+        self.opp_quote_mid[r] = (quote[0] + quote[1]) / 2.0
+
+    opp_mean, opp_var = self._estimate_opponent_revealed(obs)
+    e_s = k_mine + opp_mean
+    var_s = opp_var + float(n_unseen_both)
+    return float(e_s), float(var_s)</code></pre>
+<ul>
+<li>Total estimated score <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">[</mo><mi>S</mi><mo stretchy="true" form="postfix">]</mo></mrow><mo>=</mo><msub><mi>k</mi><mtext mathvariant="normal">mine</mtext></msub><mo>+</mo><mi>E</mi><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>k</mi><mtext mathvariant="normal">opp</mtext></msub><mo stretchy="true" form="postfix">]</mo></mrow><mo>+</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">E[S] = k_{\text{mine}} + E[k_{\text{opp}}] + 0</annotation></semantics></math>.</li>
+<li>Total variance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Var</mtext><mrow><mo stretchy="true" form="prefix">(</mo><mi>S</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mtext mathvariant="normal">Var</mtext><mrow><mo stretchy="true" form="prefix">(</mo><msub><mi>k</mi><mtext mathvariant="normal">opp</mtext></msub><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>40</mn><mo>−</mo><mn>8</mn><mi>r</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\text{Var}(S) = \text{Var}(k_{\text{opp}}) + (40 - 8r)</annotation></semantics></math>.</li>
+</ul>
+<hr>
+<h4 id="lines-149233-auction-bidding-strategy-bid">Lines 149–233: Auction Bidding Strategy (<code>bid</code>)</h4>
+<pre class="python"><code>def bid(self, obs, offered: list) -&gt; dict:
+    if not offered or obs.te_mine &lt;= 0:
+        return {}
+
+    out = {}
+    r = obs.round
+    rem_rounds = self.config.N_ROUNDS - r + 1
+    te_salvage = self.config.TE_SALVAGE  # 0.08 tick / TE</code></pre>
+<pre class="python"><code>    for name in offered:
+        tick_val = self._value_power(obs, name)
+        if tick_val &lt;= 0:
+            continue
+
+        # Fair TE value = ticks / te_salvage
+        fair_te = tick_val / te_salvage
+
+        # Shading: In first-price auction, bidding full value yields 0 surplus.
+        # Shading at ~0.62 captures optimal expected surplus.
+        shade = 0.62
+        bid_amount = int(fair_te * shade)
+
+        # Snipe logic: If opponent cannot afford our bid, bid te_theirs + 1
+        if obs.te_theirs &lt; bid_amount:
+            bid_amount = min(bid_amount, obs.te_theirs + 1)
+
+        # Budget pacing: Don't blow all TE in early rounds
+        if rem_rounds &gt; 1 and name not in ("TRANSFORM", "STEALTH_ROCK"):
+            max_alloc = max(4, int(obs.te_mine * (1.5 / rem_rounds)))
+            bid_amount = min(bid_amount, max_alloc)
+
+        bid_amount = max(0, min(bid_amount, obs.te_mine))
+        if bid_amount &gt; 0:
+            out[name] = bid_amount</code></pre>
+<h5 id="key-auction-mechanics">Key Auction Mechanics:</h5>
+<ol type="1">
+<li><strong>Bid Shading (<code>0.62</code>):</strong> In a first-price auction, if you bid your exact fair value, you make 0 profit even if you win. Shading bids at 62% of fair value maximizes expected profit (Win Probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>×</mi><annotation encoding="application/x-tex">\times</annotation></semantics></math> Margin).</li>
+<li><strong>Snipe Logic:</strong> If your fair shaded bid is 10 TE, but opponent only has 4 TE left, bidding 10 TE wastes 5 TE! We bid <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">4 + 1 = 5</annotation></semantics></math> TE to win with 100% certainty while saving 5 TE.</li>
+<li><strong>Budget Smoothing:</strong> Allocates energy across rounds so you never run out of TE before high-value rounds 4 &amp; 5.</li>
+</ol>
+<hr>
+<h4 id="lines-235253-maker-opening-quote-quote">Lines 235–253: Maker Opening Quote (<code>quote</code>)</h4>
+<pre class="python"><code>def quote(self, obs) -&gt; tuple:
+    r = obs.round
+    e_s, _ = self._estimate_score(obs)
+
+    # Quote at the tightest legal width (final_cap)
+    w = obs.final_cap
+    centre = round(e_s)
+
+    lo = centre - w // 2
+    hi = lo + w
+
+    self.my_quote_mid[r] = (lo + hi) / 2.0
+    return (lo, hi)</code></pre>
+<h5 id="why-we-quote-at-final_cap-floor-width">Why we quote at <code>final_cap</code> (Floor width):</h5>
+<ul>
+<li>Rulebook §7.2 states: Maker pays Taker a width penalty of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.22</mn><mo>×</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>w</mi><mo>−</mo><mtext mathvariant="normal">final_cap</mtext><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">0.22 \times (w - \text{final\_cap})</annotation></semantics></math>.</li>
+<li>By opening at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>=</mo><mtext mathvariant="normal">final_cap</mtext></mrow><annotation encoding="application/x-tex">w = \text{final\_cap}</annotation></semantics></math>, the penalty is <strong><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.00</mn><annotation encoding="application/x-tex">0.00</annotation></semantics></math></strong>!</li>
+<li>Furthermore, when your center is accurate, quoting tight maximizes the <strong>Maker obligation payout</strong> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>×</mo><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>w</mi></msub><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\lambda \times (1 - p_w)</annotation></semantics></math> where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mo>=</mo><mn>3.0</mn></mrow><annotation encoding="application/x-tex">\lambda = 3.0</annotation></semantics></math>).</li>
+</ul>
+<hr>
+<h4 id="lines-255339-6-turn-negotiation--turn-6-fee-arbitrage-respond">Lines 255–339: 6-Turn Negotiation &amp; Turn 6 Fee Arbitrage (<code>respond</code>)</h4>
+<pre class="python"><code>def respond(self, obs, quote: tuple, turn: int):
+    bid, ask = quote
+    r = obs.round
+    e_s, var_s = self._estimate_score(obs, quote)</code></pre>
+<pre class="python"><code>    # Calculate power adjustments
+    my_powers = obs.powers_mine
+    opp_powers = obs.powers_theirs
+    has_sub = "SUBSTITUTE" in my_powers
+    opp_sub = "SUBSTITUTE" in opp_powers
+
+    # Shift calculation for forced midpoint fill
+    shift_short = 0
+    if "TRICK_ROOM" in my_powers:   shift_short += 3
+    if "STEALTH_ROCK" in my_powers: shift_short += 2
+    if "TRICK_ROOM" in opp_powers:  shift_short -= 3
+    if "STEALTH_ROCK" in opp_powers: shift_short -= 2</code></pre>
+<pre class="python"><code>    edge_buy = e_s - ask
+    edge_sell = bid - e_s
+
+    if has_sub:
+        edge_buy += 0.8
+        edge_sell += 0.8
+    if opp_sub:
+        edge_buy -= 0.4
+        edge_sell -= 0.4</code></pre>
+<ul>
+<li>When you have <code>SUBSTITUTE</code>, your downside is capped at 2.0 ticks <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>→</mo><annotation encoding="application/x-tex">\rightarrow</annotation></semantics></math> you can trade more aggressively (+0.8 edge boost).</li>
+</ul>
+<h5 id="turns-2-to-5-standard-negotiation">Turns 2 to 5 (Standard Negotiation):</h5>
+<pre class="python"><code>    if turn &lt; self.config.N_TURNS:
+        if edge_buy &gt; accept_thresh and edge_buy &gt;= edge_sell:
+            return "ACCEPT_BUY"
+        if edge_sell &gt; accept_thresh and edge_sell &gt; edge_buy:
+            return "ACCEPT_SELL"
+
+        # Counter towards our estimated mean
+        w = max(0, (ask - bid) - self.config.MIN_REDUCTION)
+        w = max(w, obs.final_cap)
+        target_centre = max(bid, min(round(e_s), ask - w))
+        return ("COUNTER", target_centre, target_centre + w)</code></pre>
+<h5 id="turn-6-the-critical-decision-asymmetric-fee-arbitrage">Turn 6: The Critical Decision (Asymmetric Fee Arbitrage)</h5>
+<pre class="python"><code>    # ── TURN 6: FINAL TURN (AS TAKER) ──
+    # Option 1: Buy at ask -&gt; EV = e_s - ask
+    # Option 2: Sell at bid -&gt; EV = bid - e_s
+    # Option 3: Counter -&gt; Forces midpoint fill at P_forced = (bid+ask)//2 + shift_short
+    #           Taker is SHORT and pays 2.0 FORCING FEE!
+    #           EV = (P_forced - e_s) - 2.0
+    p_forced = (bid + ask) // 2 + shift_short
+    ev_forced = (p_forced - e_s) - self.config.FORCED_FILL_FEE
+    ev_buy = edge_buy
+    ev_sell = edge_sell
+
+    best_ev = max(ev_buy, ev_sell, ev_forced)
+
+    if best_ev == ev_buy and ev_buy &gt;= ev_sell:
+        return "ACCEPT_BUY"
+    elif best_ev == ev_sell:
+        return "ACCEPT_SELL"
+    else:
+        # Force midpoint
+        w = max(0, (ask - bid) - self.config.MIN_REDUCTION)
+        w = max(w, obs.final_cap)
+        target_centre = max(bid, min(round(e_s), ask - w))
+        return ("COUNTER", target_centre, target_centre + w)</code></pre>
+<h5 id="why-this-is-a-game-winner">Why this is a game-winner:</h5>
+<ul>
+<li>Most bots blindly counter on Turn 6, incurring a <strong>2.0 tick forcing fee penalty</strong>.</li>
+<li><code>OracleMaster</code> calculates whether accepting <code>bid</code> or <code>ask</code> produces higher PnL than paying the 2.0 forcing fee. If accepting <code>bid</code> is better than paying the fee, it accepts <code>bid</code> instead of blindly forcing!</li>
+</ul>
+<hr>
+<h4 id="lines-341347-transform-decision-use_transform">Lines 341–347: Transform Decision (<code>use_transform</code>)</h4>
+<pre class="python"><code>def use_transform(self, obs) -&gt; bool:
+    """Swap if our revealed hand is near flat (|k_mine| &lt;= 1)."""
+    return abs(obs.k_mine) &lt;= 1</code></pre>
+<h5 id="why-it-works">Why it works:</h5>
+<ul>
+<li>If your 20-coin hand is <strong>flat</strong> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mtext mathvariant="normal">mine</mtext></msub><mo>≈</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">k_{\text{mine}} \approx 0</annotation></semantics></math>), your hand provides 0 informational edge. Swapping for the opponent's hand has positive EV because the opponent's hand is likely more decisive (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><mrow><mo stretchy="true" form="prefix">[</mo><mrow><mo stretchy="true" form="prefix">|</mo><mi>k</mi><mo stretchy="true" form="postfix">|</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mo>≈</mo><mn>3.6</mn></mrow><annotation encoding="application/x-tex">E[|k|] \approx 3.6</annotation></semantics></math>).</li>
+<li>If your hand is <strong>decisive</strong> (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>k</mi><mtext mathvariant="normal">mine</mtext></msub><mo>=</mo><mi>+</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">k_{\text{mine}} = +6</annotation></semantics></math> or <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">-6</annotation></semantics></math>), you keep your hand and decline the swap (buying TRANSFORM served as a defense so the opponent couldn't take your good hand).</li>
+</ul>
+<hr>
+<h3 id="3-summary-of-competitive-edges">3. Summary of Competitive Edges</h3>
+<div class="wide-table" tabindex="0" role="region" aria-label="Scrollable data table"><table>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Feature</th>
+<th style="text-align: left;">Baseline Bots (<code>rational.py</code> / <code>adaptive_bidder.py</code>)</th>
+<th style="text-align: left;"><code>OracleMaster</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Cross-Round Memory</strong></td>
+<td style="text-align: left;">Discards opponent quotes from earlier rounds when Maker</td>
+<td style="text-align: left;">Retains full Bayesian belief state across rounds 1–5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Maker Width</strong></td>
+<td style="text-align: left;">Quotes wide (pays <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0.22</mn><annotation encoding="application/x-tex">0.22</annotation></semantics></math> penalty/tick)</td>
+<td style="text-align: left;">Quotes at floor (0 penalty, max obligation payout)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Turn 6 Decision</strong></td>
+<td style="text-align: left;">Blindly counters and pays 2.0 forcing fee</td>
+<td style="text-align: left;">Mathematically chooses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>max</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtext mathvariant="normal">Buy</mtext><mo>,</mo><mtext mathvariant="normal">Sell</mtext><mo>,</mo><mtext mathvariant="normal">Force</mtext><mo>−</mo><mn>2.0</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\max(\text{Buy}, \text{Sell}, \text{Force} - 2.0)</annotation></semantics></math></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Auction Bidding</strong></td>
+<td style="text-align: left;">Static/rigid bids without opponent awareness</td>
+<td style="text-align: left;">Dynamic budget pacing + opponent TE sniping</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Substitute Pricing</strong></td>
+<td style="text-align: left;">Simple linear shift</td>
+<td style="text-align: left;">Asymmetric downside option pricing</td>
+</tr>
+</tbody>
+</table>
+</div></article><details class="project-note"><summary>Portfolio notes</summary><section class="entry" id="s0"><h2>The game</h2><p>Forty coins with values of +1 or −1 determine an asset’s final value. Each player privately holds twenty. Four more of the player’s coins are revealed each round, creating a changing estimate of the eventual sum.</p></section><section class="entry" id="s1"><h2>Pricing uncertainty</h2><p>The OracleMaster strategy explanation derives possible sums from the remaining coins. Binomial coefficients assign probabilities to reachable outcomes. Their parity matters because each coin changes the sum by a discrete amount.</p></section><section class="entry" id="s2"><h2>Acting over five rounds</h2><p>Players budget tactical energy for blind bids and negotiate bid–ask quotes before settlement. A narrower range can express higher confidence as evidence accumulates. The code walkthrough ties this reasoning to a standard-library Python implementation.</p></section></details><div class="article-end"><a href="#main">Back to top</a><a href="projects.html">All projects</a></div></div></div></main>
+<footer class="wrap"><span>© 2026 Niraj Singh</span><div><a href="contact.html">Contact</a> · <a href="https://github.com/ImNirajsingh">GitHub</a> · <a href="https://www.linkedin.com/in/infoniraj/">LinkedIn</a></div></footer>
+</body>
+</html>
